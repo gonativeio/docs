@@ -3,6 +3,7 @@
 # Words added here are also enforced as written by Vale.Terms (e.g. "OneSignal", not "Onesignal").
 
 # Median and partner products
+AdServices
 Replit
 Replit['’]s
 Repl
