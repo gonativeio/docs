@@ -18,20 +18,6 @@ Display our demo page in your app to test during development [https://median.dev
 
 </Check>
 
-## Attribution
- 
-Attribution lets RevenueCat associate purchases with the campaigns that drove them. The plugin supports Apple Ads (AdServices) attribution on iOS.
- 
-<Info>
-  **Platform support**
-  The `enableAdServices()` and `getStatus()` methods are available on both iOS and Android, so you can call them without checking the platform first. Apple Search Ads attribution is iOS-only, so on Android these calls respond that attribution is not supported instead of leaving the call hanging.
-</Info>
- 
-You can enable AdServices attribution in either of two ways:
- 
-* Pass `enableAdServicesAttribution: true` to [`median.revenueCat.configure()`](#sdk-initialization) when initializing the SDK.
-* Call `median.revenueCat.attribution.enableAdServices()` after the SDK has been initialized.
-
 ## Implementation guide
 
 ### RevenueCat setup
@@ -309,15 +295,36 @@ median.revenueCat.attribution.getStatus();
 }
 ```
 
+## Ad Attribution
+ 
+Attribution lets RevenueCat associate purchases with the campaigns that drove them. The plugin supports Apple Ads (AdServices) attribution on iOS.
+ 
+<Info>
+  **Platform support**
+  The `enableAdServices()` and `getStatus()` methods are available on both iOS and Android, so you can call them without checking the platform first. 
+  
+  Apple Search Ads attribution is iOS-only, so on Android these calls respond that attribution is not supported instead of leaving the call hanging.
+</Info>
+ 
+You can enable AdServices attribution in either of two ways:
+ 
+* Pass `enableAdServicesAttribution: true` to [`median.revenueCat.configure()`](#sdk-initialization) when initializing the SDK.
+* Call `median.revenueCat.attribution.enableAdServices()` after the SDK has been initialized.
+
 ## Frequently asked questions
  
 <AccordionGroup>
   <Accordion title="Can Median manage my RevenueCat configuration?">
-    Median maintains its own RevenueCat account for development and QA purposes only. Median does not manage your RevenueCat configuration, product setup, or App Store or Google Play metadata.
+    Median maintains its own RevenueCat account for development and QA purposes only. 
+    
+    Median does not manage your RevenueCat configuration, product setup, or App Store or Google Play metadata.
     If you run into issues, consult RevenueCat's official troubleshooting documentation: [RevenueCat: Troubleshooting the SDKs](https://www.revenuecat.com/docs/test-and-launch/debugging/troubleshooting-the-sdks)
   </Accordion>
   <Accordion title="What are the App Review implications when using paywalls?">
-    Paywalls are often one of the most closely reviewed parts of an app during App Store and Google Play review. Both platforms require apps to clearly communicate what users receive before they are asked to pay, ensuring expectations are transparent and not misleading.
+    Paywalls are often one of the most closely reviewed parts of an app during App Store and Google Play review. 
+    
+    Both platforms require apps to clearly communicate what users receive before they are asked to pay, ensuring expectations are transparent and not misleading.
+
     When configuring your payment options and paywalls, carefully follow RevenueCat's guidance to improve your chances of approval: [RevenueCat: Getting your paywall approved through app review](https://www.revenuecat.com/docs/tools/paywalls/creating-paywalls/app-review)
   </Accordion>
 </AccordionGroup>
