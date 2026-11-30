@@ -229,7 +229,7 @@ Use this checklist to ensure Iterable is working correctly in your app:
 
 Confirm the JavaScript Bridge is enabled in App Studio, call JavaScript Bridge APIs after the `median_library_ready()` event, and verify Iterable is enabled under **Native Plugins**.
 
-### Why is isInitialized false, or why does initialize keep failing?
+### Why is `isInitialized` false, or why does initialize keep failing?
 
 Check that the **API key** and optional **data region** match your Iterable project. If you rely on runtime initialization, ensure `median.iterable.initialize()` runs before other Iterable calls and that network access is available.
 
