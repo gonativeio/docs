@@ -157,6 +157,20 @@ median.statusbar.set({ style: "dark", color: "80ff0000" });
 - `<Prompt description="...">` for AI prompts readers should copy. The description says what the prompt does. Don't repeat the prompt text elsewhere.
 - `<AppetizeEmbed iosEmbedCode="..." androidEmbedCode="..." />` from `/snippets/appetize-embed.jsx` for live simulators. Pass only the platforms you have.
 - `<InstantPreviewCTAInline articleType="lovable" />` from `/snippets/instant-preview-cta-inline.jsx` on website builder pages. Always set `articleType` (`replit`, `lovable`, `base44`, `salesforce`, `bolt`).
+- `<McpCallout task="..." />` from `/snippets/mcp-callout.jsx` on pages for settings the Median MCP server can change. See [MCP callouts](#mcp-callouts).
+
+### MCP callouts
+
+Pages for an App Studio setting that the [Median MCP server](/docs/mcp-server) can change use the `McpCallout` snippet after the App Studio steps for that setting:
+
+```mdx
+<McpCallout task="add a bottom tab bar with Home, Shop, and Account tabs" />
+```
+
+- `task` completes the sentence "Use the Median MCP with your AI agent to ...". Write it as a lowercase verb phrase with no final period, specific to the page.
+- Only add the callout for settings the MCP can change. Check the tools table on the Median MCP server page first. Today the MCP can't change the context menu, auto new windows, Web Credentials domains, or the search form URL.
+- When the MCP can't read a setting, such as custom CSS, custom JavaScript, or the offline page, say so between the opening and closing tags. Closing tags start at column 1.
+- Call the tool that connects to the MCP an "AI agent", not an "AI assistant".
 
 ### Diagrams
 

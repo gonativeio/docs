@@ -1,11 +1,11 @@
 ---
 title: "Median MCP server"
-description: "Connect Claude, Cursor, VS Code, and other AI assistants to Median App Studio through the Model Context Protocol to manage and build your apps."
-keywords: ["MCP", "Model Context Protocol", "AI assistants", "Claude", "Cursor", "App Studio"]
+description: "Connect Claude, Cursor, VS Code, and other AI agents to Median App Studio through the Model Context Protocol to manage and build your apps."
+keywords: ["MCP", "Model Context Protocol", "AI agents", "AI assistants", "Claude", "Cursor", "App Studio"]
 searchable: true
 ---
 
-The Median MCP server connects AI assistants to the [Median App Studio](https://median.co/app) using the [Model Context Protocol](https://modelcontextprotocol.io) (MCP). Once connected, you can manage your apps by asking your assistant in plain language. For example:
+The Median MCP server connects AI agents to the [Median App Studio](https://median.co/app) using the [Model Context Protocol](https://modelcontextprotocol.io) (MCP). Once connected, you can manage your apps by asking your agent in plain language. For example:
 
 - "List my apps"
 - "Create a new app called MyShop from `https://myshop.com`"
@@ -14,9 +14,9 @@ The Median MCP server connects AI assistants to the [Median App Studio](https://
 - "Build my app for iOS and Android and tell me when it's done"
 
 <Warning>
-  **Your assistant has full access to your Median account**
+  **Your agent has full access to your Median account**
 
-The assistant can view and change every app you have access to, including apps in your organizations. Its changes are saved the same way as edits you make in App Studio, so review what it plans to do before you approve changes or builds.
+The agent can view and change every app you have access to, including apps in your organizations. Its changes are saved the same way as edits you make in App Studio, so review what it plans to do before you approve changes or builds.
 
 </Warning>
 
@@ -129,13 +129,13 @@ https://mcp.median.co/mcp
 
 ## Test the connection
 
-Start a new chat and send this prompt to your assistant:
+Start a new chat and send this prompt to your agent:
 
-<Prompt description="Check that your assistant can reach your Median account.">
+<Prompt description="Check that your agent can reach your Median account.">
   List my Median apps.
 </Prompt>
 
-If the assistant returns your apps, the server is connected. If it can't find the Median tools:
+If the agent returns your apps, the server is connected. If it can't find the Median tools:
 
 - Check that the server is enabled in your client.
 - Check that you completed the Median sign-in.
@@ -143,20 +143,18 @@ If the assistant returns your apps, the server is connected. If it can't find th
 
 ## Available tools
 
-| Area          | What the assistant can do                                                                   |
-| ------------- | ------------------------------------------------------------------------------------------- |
-| Account       | Look up your user and organizations                                                         |
-| Apps          | List, view, create, and clone apps                                                          |
-| Navigation    | Read and update the top navigation bar, tab bar, and sidebar menu                           |
-| Branding      | Read and update colors, icons, splash screen, and status bar                                |
-| Link handling | Read and update link rules, deep links, and URL schemes                                     |
-| Plugins       | Browse the plugin catalog and enable or disable plugins on an app                           |
-| Builds        | Start iOS and Android builds, check build status, and get a link to the build in App Studio |
+| Area              | What your agent can do                                                                                                   |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Account           | Look up your user and organizations                                                                                      |
+| Apps              | List, view, create, and clone apps                                                                                       |
+| Navigation        | Read and update the top navigation bar, tab bar, sidebar menu, and iOS toolbar, and create instances for groups of pages |
+| Branding          | Read and update the app icon, splash screen, theme colors, and status bar, and upload new icon and splash images         |
+| Link handling     | Read and update link rules, deep link domains, and Android App Links, and set the custom URL scheme and new windows      |
+| Website overrides | Replace custom CSS, custom JavaScript, and the offline page                                                              |
+| Plugins           | Browse the plugin catalog, enable or disable plugins, change their settings, and add Firebase configuration files        |
+| Builds            | Start iOS and Android builds, check build status, and get a link to the build in App Studio                              |
 
-<Note>
-  **File uploads and downloads**
+### Uploads and downloads
 
-  You can't upload files, such as icons, or download builds through the
-  assistant. Do these in App Studio. The assistant gives you a link to the right
-  page.
-</Note>
+- **Uploads:** to use an image from your computer, such as a new app icon, your agent runs a command that sends the file to Median. If your agent can't run commands on your computer, it gives you the command to run in a terminal.
+- **Downloads:** you can't download builds through your agent. It gives you a link to the build page in App Studio.
