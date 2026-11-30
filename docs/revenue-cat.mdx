@@ -7,9 +7,9 @@ searchable: true
 
 import { MedianLogo } from "/snippets/median-logo.jsx";
 
-The RevenueCat plugin simplifies the integration of in-app purchases and subscriptions by leveraging RevenueCat’s backend and SDKs for iOS and Android.
-
-This plugin provides a streamlined approach to fetching products, processing purchases, and restoring past transactions, reducing the complexity of implementing Apple’s StoreKit and Google Play Billing.
+The RevenueCat plugin simplifies the integration of in-app purchases and subscriptions by leveraging RevenueCat's backend and SDKs for iOS and Android.
+ 
+This plugin provides a streamlined approach to fetching products, processing purchases, and restoring past transactions, reducing the complexity of implementing Apple's StoreKit and Google Play Billing.
 
 <Check>
 **Developer Demo**
@@ -86,17 +86,38 @@ Provide a callback function or return a promise.
 
 <MedianLogo />
 <CodeGroup>
-  ```javascript JavaScript
-  median.revenueCat.configure({
-    'apiKey': '<my_api_key>',
-    'appUserID': '<my_app_user_id>'
-  })
-  // Return value:
-  {
-    "success": true | false
-  }
-  ```
+```javascript JavaScript
+median.revenueCat.configure({
+  apiKey: '<my_api_key>',
+  appUserID: '<my_app_user_id>',
+  enableAdServicesAttribution: true
+});
+```
 </CodeGroup>
+
+**Parameters**
+ 
+<ParamField body="apiKey" type="string" required>
+  Your RevenueCat public SDK API key. RevenueCat provides a test API key by default so you can validate purchases before going live.
+</ParamField>
+<ParamField body="appUserID" type="string">
+  A unique identifier for the user in RevenueCat. Use this to reference the user in the RevenueCat dashboard, REST API, webhooks, and other integrations.
+</ParamField>
+<ParamField body="enableAdServicesAttribution" type="boolean">
+  Enables Apple Ads (AdServices) attribution collection when the SDK is configured. See [Attribution](#attribution) for details and for the option to enable attribution after initialization.
+  <Note>Apple Search Ads attribution is iOS-only. On Android this parameter has no effect.</Note>
+</ParamField>
+
+**Response**
+ 
+<ResponseField name="success" type="boolean" required>
+  `true` if the SDK was configured successfully, otherwise `false`.
+</ResponseField>
+```json Response
+{
+  "success": true
+}
+```
 
 #### Verify SDK initialization
 
@@ -106,30 +127,45 @@ Verify the SDK is initialized before calling any other methods. Provide a callba
 <CodeGroup>
   ```javascript JavaScript
   median.revenueCat.isInitialized({'callback': function});
-  // Return value:
-  {
-    'initialized': true | false,
-    'apiKey': STRING // available only if initialized is true
-  }
   ```
 </CodeGroup>
+
+**Response**
+ 
+<ResponseField name="initialized" type="boolean" required>
+  `true` if the SDK has been initialized, otherwise `false`.
+</ResponseField>
+<ResponseField name="apiKey" type="string">
+  The API key used to initialize the SDK. Only returned when `initialized` is `true`.
+</ResponseField>
+```json Response
+{
+  "initialized": true,
+  "apiKey": "<my_api_key>"
+}
+```
 
 #### Retrieve offerings
 
 Fetch available in-app products, subscriptions, and offerings from RevenueCat.
 
-Provide a callback function or return a promise.
-
 <MedianLogo />
 <CodeGroup>
   ```javascript JavaScript
   median.revenueCat.getOfferings()
-  // Return value:
-  {
-    "identifiers": ["$subscription_monthly","$subscription_annual","$subscription_lifetime"]
-  }
   ```
 </CodeGroup>
+
+**Response**
+ 
+<ResponseField name="identifiers" type="string[]" required>
+  The identifiers of the packages available in the current offering.
+</ResponseField>
+```json Response
+{
+  "identifiers": ["$subscription_monthly", "$subscription_annual", "$subscription_lifetime"]
+}
+```
 
 #### Make a purchase
 
@@ -140,13 +176,26 @@ Provide a callback function or return a promise.
 <MedianLogo />
 <CodeGroup>
   ```javascript JavaScript
-  median.revenueCat.purchase({'identifier':STRING})
-  // Return value:
-  {
-    "success": true | false
-  }
+  median.revenueCat.purchase({ identifier: '<product_identifier>' });
   ```
 </CodeGroup>
+
+**Parameters**
+ 
+<ParamField body="identifier" type="string" required>
+  The identifier of the product to purchase, as returned by `getOfferings()`.
+</ParamField>
+
+**Response**
+ 
+<ResponseField name="success" type="boolean" required>
+  `true` if the purchase completed successfully, otherwise `false`.
+</ResponseField>
+```json Response
+{
+  "success": true
+}
+```
 
 #### Restore purchases
 
@@ -158,12 +207,19 @@ Provide a callback function or return a promise.
 <CodeGroup>
   ```javascript JavaScript
   median.revenueCat.restorePurchases()
-  // Return value:
-  {
-    "success": true | false
-  }
   ```
 </CodeGroup>
+
+**Response**
+ 
+<ResponseField name="success" type="boolean" required>
+  `true` if purchases were restored successfully, otherwise `false`.
+</ResponseField>
+```json Response
+{
+  "success": true
+}
+```
 
 #### Present a paywall
 
@@ -178,20 +234,97 @@ median.revenueCat.presentPaywall();
 
 This function provides a callback and will return an error if the user cancels the paywall.
 
-## Troubleshooting
+#### Enable AdServices attribution
+ 
+Enable Apple Ads (AdServices) attribution collection after the SDK has been initialized.
+ 
+On Android, this call returns a "not supported" response because Apple Search Ads attribution is iOS-only.
+ 
+```javascript JavaScript
+median.revenueCat.attribution.enableAdServices();
+```
+ 
+**Response**
+ 
+<ResponseField name="success" type="boolean" required>
+  `true` if AdServices attribution was enabled successfully, otherwise `false`. Always `false` on Android, where attribution is not supported.
+</ResponseField>
+<ResponseField name="error" type="object">
+  Returned when `success` is `false`.
+  <Expandable title="properties">
+    <ResponseField name="code" type="string" required>
+      The error code.
+    </ResponseField>
+    <ResponseField name="message" type="string" required>
+      A description of the error.
+    </ResponseField>
+ 
+    <ResponseField name="underlyingErrorMessage" type="string">
+      The underlying error message from the native SDK, when available.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+```json Response
+{
+  "success": true
+}
+```
+ 
+#### Get attribution status
+ 
+Check whether AdServices attribution is supported on the current device and whether it is currently enabled.
+ 
+On Android, this call responds with `supported: false` because Apple Search Ads attribution is iOS-only.
+ 
+```javascript JavaScript
+median.revenueCat.attribution.getStatus();
+```
+ 
+**Response**
+ 
+<ResponseField name="supported" type="boolean" required>
+  `true` if AdServices attribution is supported on the current device or platform, otherwise `false`. Always `false` on Android.
+</ResponseField>
+<ResponseField name="enabled" type="boolean" required>
+  `true` if AdServices attribution is currently enabled, otherwise `false`.
+</ResponseField>
+```json Response
+{
+  "supported": true,
+  "enabled": true
+}
+```
 
-### Can Median manage my RevenueCat configuration?
+## Ad Attribution
+ 
+Attribution lets RevenueCat associate purchases with the campaigns that drove them. The plugin supports Apple Ads (AdServices) attribution on iOS.
+ 
+<Info>
+  **Platform support**
+  The `enableAdServices()` and `getStatus()` methods are available on both iOS and Android, so you can call them without checking the platform first. 
+  
+  Apple Search Ads attribution is iOS-only, so on Android these calls respond that attribution is not supported instead of leaving the call hanging.
+</Info>
+ 
+You can enable AdServices attribution in either of two ways:
+ 
+* Pass `enableAdServicesAttribution: true` to [`median.revenueCat.configure()`](#sdk-initialization) when initializing the SDK.
+* Call `median.revenueCat.attribution.enableAdServices()` after the SDK has been initialized.
 
-Median maintains its own RevenueCat account for development and QA purposes only. However, Median does not manage your RevenueCat configuration, product setup, or App Store or Google Play metadata.
+## Frequently asked questions
+ 
+<AccordionGroup>
+  <Accordion title="Can Median manage my RevenueCat configuration?">
+    Median maintains its own RevenueCat account for development and QA purposes only. 
+    
+    Median does not manage your RevenueCat configuration, product setup, or App Store or Google Play metadata.
+    If you run into issues, consult RevenueCat's official troubleshooting documentation: [RevenueCat: Troubleshooting the SDKs](https://www.revenuecat.com/docs/test-and-launch/debugging/troubleshooting-the-sdks)
+  </Accordion>
+  <Accordion title="What are the App Review implications when using paywalls?">
+    Paywalls are often one of the most closely reviewed parts of an app during App Store and Google Play review. 
+    
+    Both platforms require apps to clearly communicate what users receive before they are asked to pay, ensuring expectations are transparent and not misleading.
 
-If you run into issues, consult RevenueCat’s official troubleshooting documentation:
-
-[RevenueCat: Troubleshooting the SDKs](https://www.revenuecat.com/docs/test-and-launch/debugging/troubleshooting-the-sdks)
-
-### What are the App Review implications when using paywalls?
-
-Paywalls are often one of the most closely reviewed parts of an app during App Store and Google Play review. Both platforms require apps to clearly communicate what users receive before they are asked to pay, ensuring expectations are transparent and not misleading.
-
-When configuring your payment options and paywalls, carefully follow RevenueCat’s guidance to improve your chances of approval:
-
-[RevenueCat: Getting your paywall approved through app review](https://www.revenuecat.com/docs/tools/paywalls/creating-paywalls/app-review)
+    When configuring your payment options and paywalls, carefully follow RevenueCat's guidance to improve your chances of approval: [RevenueCat: Getting your paywall approved through app review](https://www.revenuecat.com/docs/tools/paywalls/creating-paywalls/app-review)
+  </Accordion>
+</AccordionGroup>
