@@ -137,7 +137,9 @@ median.statusbar.set({ style: "dark", color: "80ff0000" });
 
 - Use lowercase language tags (`javascript`, `json`, `bash`) with a title after them. Use `text` for AI prompts and plain output.
 - Put related variants (for example Set / Get, or Subscribe / Unsubscribe) as tabs in one `CodeGroup`.
-- Examples must be valid code readers can copy. Don't use pseudo-syntax like `stop(true | false)`. Show real values and explain the options in a table.
+- Examples must be valid code readers can copy. Don't use pseudo-syntax like `stop(true | false)`. Show real values, and explain the options in the parameter fields.
+- After a method's example, list its parameters under a bold **Parameters** label, one `<ParamField body="name" type="string">` per parameter. Add `required` only when the method fails without the parameter. Put an object's properties in an `<Expandable title="properties">` inside its field.
+- When you know what a method returns, list the result under a bold **Response** label with `<ResponseField>`, and the error object under a bold **Error** label. Don't guess a response.
 - Guard calls that only work in the app: `if (typeof median !== 'undefined')` for the injected library, or `Median.isNativeApp()` for the npm package. Prefer `median_library_ready()` for code that runs on page load.
 - Use `console.log` in example handlers, not `window.alert()`.
 

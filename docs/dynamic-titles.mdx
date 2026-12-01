@@ -88,7 +88,33 @@ Create your navigation title structure, and then run the `median.navigationTitle
   ```
 </CodeGroup>
 
-Setting `persist: true` saves the navigation titles for the next time the app launches. Otherwise, they only take effect for the current session.
+**Parameters**
+
+<ParamField body="persist" type="boolean">
+  Set to `true` to save the navigation titles for the next time the app launches. Otherwise, they only take effect for the current session.
+</ParamField>
+<ParamField body="data" type="object">
+  The navigation titles. Leave it out to go back to the titles configured at build time, as shown below.
+  <Expandable title="properties">
+    <ParamField body="active" type="boolean">
+      Set to `true` to use these titles.
+    </ParamField>
+    <ParamField body="titles" type="object[]">
+      The title rules, checked from top to bottom.
+      <Expandable title="properties">
+        <ParamField body="regex" type="string">
+          Regular expression matched against the page URL.
+        </ParamField>
+        <ParamField body="title" type="string">
+          Text to show as the title.
+        </ParamField>
+        <ParamField body="showImage" type="boolean">
+          Set to `true` to show the top navigation bar image instead of text.
+        </ParamField>
+      </Expandable>
+    </ParamField>
+  </Expandable>
+</ParamField>
 
 To revert the navigation titles to the configuration set at build time, run the following command:
 
@@ -116,14 +142,26 @@ For a one-off setting of the current page's title, URL encode the desired title 
 ```
 </CodeGroup>
 
+**Parameters**
+
+<ParamField body="title" type="string">
+  The title for the current page, URL encoded.
+</ParamField>
+
 ### Set a title image at runtime
 
-Show an image in place of the title, such as a logo for the signed-in user's organization. Pass either:
+Show an image in place of the title, such as a logo for the signed-in user's organization.
 
-| Parameter | Description |
-| --------- | ----------- |
-| `url` | Image URL. The app downloads it, so the server doesn't need to allow cross-origin requests. Relative URLs are resolved against the current page. |
-| `image` | Image data from your page: a `Blob`, a data URL, or a base64 string. |
+**Parameters**
+
+Pass either `url` or `image`.
+
+<ParamField body="url" type="string">
+  Image URL. The app downloads it, so the server doesn't need to allow cross-origin requests. Relative URLs are resolved against the current page.
+</ParamField>
+<ParamField body="image" type="Blob | string">
+  Image data from your page: a `Blob`, a data URL, or a base64 string.
+</ParamField>
 
 Use a PNG, JPEG, or WebP image. SVG images aren't supported.
 
@@ -165,7 +203,22 @@ median.navigation.resetTitleImage();
 
 `resetTitleImage()` goes back to the title or image configured at build time.
 
-Both methods return a promise that resolves with `{ success: true }`. If setting the image fails, the promise rejects with an error object:
+Both methods return a promise. It resolves when the call succeeds, and rejects with an error object if setting the image fails.
+
+**Response**
+
+<ResponseField name="success" type="boolean" required>
+  `true` when the call succeeds.
+</ResponseField>
+
+**Error**
+
+<ResponseField name="code" type="string" required>
+  The error code. See the table below.
+</ResponseField>
+<ResponseField name="message" type="string" required>
+  A description of the error.
+</ResponseField>
 
 ```json JSON
 {
