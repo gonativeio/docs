@@ -61,7 +61,8 @@ Use **Median** for the company and product in prose. `Median.co` is the domain a
 - US English: "behavior", "color", "practices".
 - Active voice and second person ("you").
 - Short sentences, one idea per sentence. Prefer a colon or a new sentence to an em dash, and use at most one em dash per sentence.
-- Keep paragraphs short. Start a new paragraph after three or four sentences, or when the topic changes. Split a sentence that runs past about 40 words into two.
+- Keep sentences to 15–20 words on average, and split sentences over 25 words when you can. Vale warns about sentences over 40 words.
+- Give each paragraph one idea, and put the main point in the first sentence. Keep paragraphs to three or four sentences, and start a new paragraph when the topic changes. Vale warns about paragraphs over five sentences.
 - Oxford comma, always: "iOS, Android, and the web".
 - **Sentence case for page titles, sidebar titles, headings, and card titles.** Capitalize only proper nouns: Median product names (App Studio, JavaScript Bridge, Publishing Service), third-party brands (OneSignal, Google Sign-In), and platform names. Generic features are lowercase: "Share button", "Getting started with Replit", "Pull-to-refresh".
 - Use imperative headings for tasks: "Create an instance", "Send to a topic".
@@ -314,7 +315,7 @@ vale --minAlertLevel=suggestion docs/    # also show suggestions
 | `Median.Marketing`       | warning    | Marketing language, such as "powerful" and "seamlessly"                                                 |
 | `Median.EmDash`          | warning    | More than one em dash in a sentence                                                                     |
 | `Median.SentenceLength`  | warning    | Sentences longer than 40 words                                                                          |
-| `Median.ParagraphLength` | warning    | Paragraphs longer than four sentences                                                                   |
+| `Median.ParagraphLength` | warning    | Paragraphs longer than five sentences                                                                   |
 | `Median.Contractions`    | suggestion | "do not", "is not", "you will", and other phrases that read better as contractions                      |
 | `Median.OxfordComma`     | suggestion | Lists without the Oxford comma                                                                          |
 

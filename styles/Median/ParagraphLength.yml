@@ -1,7 +1,7 @@
 extends: occurrence
-message: "Keep paragraphs to three or four sentences. Start a new paragraph."
+message: "Keep paragraphs to three or four sentences, with one idea each. Split this one."
 link: https://github.com/gonativeio/docs/blob/main/AGENTS.md#style
 level: warning
 scope: paragraph
-max: 4
+max: 5
 token: '[.!?](?=\s|$)'
