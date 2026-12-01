@@ -22,6 +22,12 @@ A default tab menu can be defined in the app configuration and can be overwritte
 
 **Note:** Tabs are 0-indexed, so `median.tabNavigation.selectTab(1)` selects the second tab.
 
+**Parameters**
+
+<ParamField body="index" type="number" required>
+  Position of the tab to select, starting at `0`. Pass it as the only argument.
+</ParamField>
+
 ### Deselect all tabs
 
 <MedianLogo />
@@ -52,6 +58,26 @@ A default tab menu can be defined in the app configuration and can be overwritte
   median.tabNavigation.setTabs({'enabled': true, 'items': tabItems});
   ```
 </CodeGroup>
+
+**Parameters**
+
+<ParamField body="enabled" type="boolean">
+  Set to `true` to show the tab menu, or `false` to hide it.
+</ParamField>
+<ParamField body="items" type="object[]">
+  The tabs to show. These replace the current tabs.
+  <Expandable title="properties">
+    <ParamField body="label" type="string" required>
+      Text shown on the tab.
+    </ParamField>
+    <ParamField body="url" type="string" required>
+      Page to open when the user taps the tab, or a `javascript:` URL to run code instead.
+    </ParamField>
+    <ParamField body="icon" type="string">
+      A Font Awesome icon class, for example `fas fa-globe`.
+    </ParamField>
+  </Expandable>
+</ParamField>
 
 ### Hide the tab menu
 

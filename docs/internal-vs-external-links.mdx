@@ -13,6 +13,7 @@ searchable: true
 ---
 
 import { DeveloperDemo } from "/snippets/developer-demo.jsx";
+import { McpCallout } from "/snippets/mcp-callout.jsx";
 import { MedianLogo } from "/snippets/median-logo.jsx";
 
 URLs in your app can be loaded in three ways:
@@ -146,6 +147,8 @@ To match arbitrary domains with a query flag, use a URL pattern such as `https?:
 Lookahead and lookbehind expressions, including negative variants, **are not supported on Android** and are only available **on iOS 14 and later**. Rules using these patterns will silently fail to match on unsupported platforms. Use simple, positive regular expressions to ensure consistent behavior across both platforms.
 
 </Warning>
+
+<McpCallout task="add link handling rules to your app" />
 
 #### Changing rules at runtime
 

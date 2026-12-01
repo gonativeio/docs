@@ -22,7 +22,7 @@ The Sendbird plugin adds in-app messaging and push notifications to your app usi
 | Use case                    | Example                                                                              |
 | --------------------------- | ------------------------------------------------------------------------------------ |
 | **In-app messaging**        | Let users chat in group channels using Sendbird’s native messaging UI.               |
-| **Push notifications**      | Deliver Sendbird push notifications via APNs (iOS) and FCM (Android).                |
+| **Push notifications**      | Deliver Sendbird push notifications via APNS (iOS) and FCM (Android).                |
 | **User sessions**           | Sign users in with `userId`, update profile info, disconnect, or sign out as needed. |
 | **Channel creation**        | Create group channels programmatically and open them in the Sendbird UI.             |
 | **Demo-driven development** | Load the developer demo in your app to test integration during development.          |
@@ -31,7 +31,7 @@ The Sendbird plugin adds in-app messaging and push notifications to your app usi
 
 Use this section as a fast navigation map into the full setup and implementation details:
 
-1. **Configure Sendbird and push**: Complete [plugin platform setup](#plugin-platform-setup): retrieve your Application ID, gather APNs (iOS) and FCM (Android) credentials, and enable push with those credentials in the Sendbird dashboard.
+1. **Configure Sendbird and push**: Complete [plugin platform setup](#plugin-platform-setup): retrieve your Application ID, gather APNS (iOS) and FCM (Android) credentials, and enable push with those credentials in the Sendbird dashboard.
 2. **Enable and configure in Median**: In [Median App Studio configuration](#median-app-studio-configuration), [enable the plugin](#enable-the-plugin), review the [configuration options](#configuration-options) (including the optional **Advanced Configuration**), and for Android, upload `google-services.json` as described under **Android: `google-services.json`** in that section.
 3. **Implement the bridge**: Use [website configuration (JavaScript Bridge)](#website-configuration-javascript-bridge) for SDK initialization, push permission, users, channels, and Sendbird UI (`showUI` / `showChannelUI` / close callback).
 4. **Validate your flow**: Use [create group channel](#create-group-channel) and [show channels UI and enter channel](#show-channels-ui-and-enter-channel) to confirm end-to-end behavior.
@@ -43,7 +43,7 @@ Use this section as a fast navigation map into the full setup and implementation
 
 - A Median app with the JavaScript Bridge enabled
 - A Sendbird application and its **Application ID** (from the Sendbird dashboard)
-- For **Apple Push Notification service (iOS)**: App Bundle ID (see Median [iOS Bundle ID](/docs/app-identifiers#ios-bundle-id)), `.p8` or `.p12` authentication token ([Register iOS app with APNs <Icon icon="arrow-up-right-from-square" size={12} />](https://developer.apple.com/documentation/usernotifications/registering-your-app-with-apns)), Key ID, Team ID, and SSL certificate type
+- For **Apple Push Notification service (iOS)**: App Bundle ID (see Median [iOS Bundle ID](/docs/app-identifiers#ios-bundle-id)), `.p8` or `.p12` authentication token ([Register iOS app with APNS <Icon icon="arrow-up-right-from-square" size={12} />](https://developer.apple.com/documentation/usernotifications/registering-your-app-with-apns)), Key ID, Team ID, and SSL certificate type
 - For **Firebase Cloud Messaging (Android)**: FCM **service account key (HTTP v1)** (generate a new private key under **Project settings → Service accounts** in the Firebase console)
 - For Android push: `google-services.json` uploaded in Median App Studio (**Build & Deploy**), and the FCM service account key (HTTP v1) configured in the Sendbird dashboard (see setup steps below)
 
@@ -53,7 +53,7 @@ The following terms will help you implement Sendbird effectively:
 
 **Sendbird Application ID (`appId`)**: Identifies your Sendbird application. The SDK needs it to initialize; it is shown in your Sendbird dashboard (see Sendbird setup).
 
-**Push credentials (APNs / FCM)**: Values you add in the Sendbird dashboard under **Settings → Push Notifications** so Sendbird can send pushes to your iOS and Android apps.
+**Push credentials (APNS / FCM)**: Values you add in the Sendbird dashboard under **Settings → Push Notifications** so Sendbird can send pushes to your iOS and Android apps.
 
 **Group channel**: A channel where multiple users chat. Creating one returns a `channelUrl` you can use to open the channel in the UI.
 
@@ -83,14 +83,14 @@ Sendbird’s SDK requires the **Application ID** of your Sendbird application to
   />
 </Frame>
 
-#### Set up Sendbird push notifications (APNs and FCM)
+#### Set up Sendbird push notifications (APNS and FCM)
 
 To deliver Sendbird push notifications to an app, you need the following credentials.
 
 **For Apple Push Notification service (iOS):**
 
 - App Bundle ID: Median [iOS Bundle ID](/docs/app-identifiers#ios-bundle-id)
-- `.p8` or `.p12` authentication token — [Register iOS app with APNs <Icon icon="arrow-up-right-from-square" size={12} />](https://developer.apple.com/documentation/usernotifications/registering-your-app-with-apns)
+- `.p8` or `.p12` authentication token — [Register iOS app with APNS <Icon icon="arrow-up-right-from-square" size={12} />](https://developer.apple.com/documentation/usernotifications/registering-your-app-with-apns)
 - Key ID
 - Team ID
 - SSL certificate type
@@ -112,7 +112,7 @@ In the dashboard of your Sendbird app:
 <Frame caption="Sendbird – push notification settings">
   <img
     src="/images/docs/6f38aed3d9dd08ec859009e072fe1ca8a4577d7e51289efc34dae67b4be34e6f-Screenshot_2026-03-13_at_2.41.34_PM.png"
-    alt="Sendbird Settings, Chat, Push notifications page with push turned on and Add credential buttons for APNs and FCM highlighted"
+    alt="Sendbird Settings, Chat, Push notifications page with push turned on and Add credential buttons for APNS and FCM highlighted"
   />
 </Frame>
 
@@ -469,7 +469,7 @@ Use this checklist to ensure Sendbird is working correctly in your app:
 
 - [ ] `promptNotification` shows a permission dialog on iOS and Android 13+ where applicable
 - [ ] `notificationEnabled` reflects the system permission state after the user responds
-- [ ] Sendbird dashboard push settings include the correct APNs and/or FCM credentials
+- [ ] Sendbird dashboard push settings include the correct APNS and/or FCM credentials
 - [ ] Android: `google-services.json` is present via App Studio **Build & Deploy**
 
 ### Channels and UI
@@ -487,8 +487,8 @@ Use this checklist to ensure Sendbird is working correctly in your app:
 ### Troubleshooting
 
 <AccordionGroup>
-  <Accordion title="Where do I get APNs or Firebase / FCM values?">
-    For iOS follow [Apple’s APNs registration guide <Icon icon="arrow-up-right-from-square" size={12} />](https://developer.apple.com/documentation/usernotifications/registering-your-app-with-apns), and for Android, go to **Project settings → Service accounts** to generate your credentials in your Firebase account.
+  <Accordion title="Where do I get APNS or Firebase / FCM values?">
+    For iOS follow [Apple’s APNS registration guide <Icon icon="arrow-up-right-from-square" size={12} />](https://developer.apple.com/documentation/usernotifications/registering-your-app-with-apns), and for Android, go to **Project settings → Service accounts** to generate your credentials in your Firebase account.
   </Accordion>
 
 <Accordion title="Push notifications are not arriving">

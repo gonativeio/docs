@@ -5,6 +5,7 @@ keywords: ["iOS", "contextual navigation toolbar", "back button", "forward butto
 searchable: true
 ---
 
+import { McpCallout } from "/snippets/mcp-callout.jsx";
 import { MedianLogo } from "/snippets/median-logo.jsx";
 
 <Warning>
@@ -56,6 +57,8 @@ By default, the toolbar includes a Back button with a text label (\< Back). You 
   - Hide text labels for Back and Forward buttons
   - Use custom text labels
 
+<McpCallout task="turn the iOS toolbar on or off and choose its buttons in your mobile app" />
+
 ### Dynamic visibility
 
 The iOS Contextual Navigation Toolbar can be dynamically enabled or disabled using the Median JavaScript Bridge.
@@ -78,6 +81,12 @@ Conditions for toolbar display:
   median.ios.contextualNavToolbar.set({"enabled":false});
   ```
 </CodeGroup>
+
+**Parameters**
+
+<ParamField body="enabled" type="boolean" required>
+  Set to `true` to show the toolbar when the conditions above are met, or `false` to keep it hidden.
+</ParamField>
 
 ## Implementation examples
 

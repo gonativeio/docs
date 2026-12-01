@@ -67,7 +67,25 @@ To configure auto new windows settings, define your navigation levels structure 
   ```
 </CodeGroup>
 
-Setting `persist: true` will save the navigation levels for use the next time the app is launched, otherwise, the changes will only take effect for the current app session.
+**Parameters**
+
+<ParamField body="active" type="boolean">
+  Set to `true` to use these rules.
+</ParamField>
+<ParamField body="persist" type="boolean">
+  Set to `true` to save the navigation levels for the next time the app launches. Otherwise, the changes only take effect for the current app session.
+</ParamField>
+<ParamField body="levels" type="object[]">
+  The rules, checked from top to bottom. Leave it out to go back to the rules built into your app, as shown below.
+  <Expandable title="properties">
+    <ParamField body="regex" type="string">
+      Regular expression matched against the URL of the link.
+    </ParamField>
+    <ParamField body="level" type="number">
+      Navigation level for matching pages. A page that matches a higher level than the current page opens in a new window.
+    </ParamField>
+  </Expandable>
+</ParamField>
 
 To revert to the appConfig.json definition built into your app, run the following command:
 

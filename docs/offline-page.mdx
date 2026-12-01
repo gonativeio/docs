@@ -5,6 +5,7 @@ keywords: ["offline page", "offline", "no connection", "timeout", "custom offlin
 searchable: true
 ---
 
+import { McpCallout } from "/snippets/mcp-callout.jsx";
 import { MedianLogo } from "/snippets/median-logo.jsx";
 
 By default, the offline timeout is set to 10 seconds, but you can customize this value to suit your needs. However, increasing the timeout duration may degrade user experience, as it will delay visual feedback when the app is trying to establish a connection.
@@ -24,6 +25,10 @@ Instead of using the default offline page, you can configure a custom offline pa
 
 - Inline all CSS and JavaScript
 - Use Base64-encoded or SVG images
+
+<McpCallout task="replace the offline page with your own HTML">
+  The MCP can't read your current offline page, so give your agent the complete HTML you want.
+</McpCallout>
 
 ## Custom offline page as initial URL
 

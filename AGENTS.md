@@ -13,6 +13,7 @@
 - Use the Mintlify MCP server, `https://mcp.mintlify.com`, to edit content and settings via MCP.
 - Use the Mintlify docs MCP server, `https://www.mintlify.com/docs/mcp`, to look up how Mintlify works.
 - The writing and visual rules below follow the Median Brand Guidelines (version 1.0, December 2023). When this file and the brand guidelines disagree, ask the user instead of guessing.
+- Many of the writing rules below are enforced by Vale. See [Spelling and style checks](#spelling-and-style-checks-vale).
 
 ## Files you must not edit by hand
 
@@ -54,12 +55,15 @@ Use **Median** for the company and product in prose. `Median.co` is the domain a
 - Service names keep the capitalization the brand uses: Self-Service, Assisted App Development, Concierge App Development, Full-Service, and Enterprise. Only mention a service if an existing page or the user confirms it's current.
 - `median.*` methods come from the library injected into the app. `Median.*` methods come from the `median-js-bridge` npm package. Don't mix them in one example.
 - Keep official third-party names as written: Firebase Cloud Messaging, OneSignal, App Store Connect, Google Play Console, Microsoft Entra ID, Microsoft Dynamics 365.
+- Vale enforces this table through `styles/Median/Terms.yml` (always wrong) and `styles/Median/TermsSuggest.yml` (usually wrong, but correct in some contexts, such as "emulator" for Android Studio's emulator). When you change the table, update those rules in the same change.
 
 ## Style
 
 - US English: "behavior", "color", "practices".
 - Active voice and second person ("you").
 - Short sentences, one idea per sentence. Prefer a colon or a new sentence to an em dash, and use at most one em dash per sentence.
+- Keep sentences to 15–20 words on average, and split sentences over 25 words when you can. Vale warns about sentences over 40 words.
+- Give each paragraph one idea, and put the main point in the first sentence. Keep paragraphs to three or four sentences, and start a new paragraph when the topic changes. Vale warns about paragraphs over five sentences.
 - Oxford comma, always: "iOS, Android, and the web".
 - **Sentence case for page titles, sidebar titles, headings, card titles, and the bold first line of callouts.** Capitalize only proper nouns: Median product names (App Studio, JavaScript Bridge, Publishing Service), third-party brands (OneSignal, Google Sign-In), and platform names. Generic features are lowercase: "Share button", "Getting started with Replit", "Pull-to-refresh".
 - Use imperative headings for tasks: "Create an instance", "Send to a topic".
@@ -159,8 +163,10 @@ if (typeof median !== "undefined") {
 
 - Use lowercase language tags (`javascript`, `json`, `bash`) with a title after them. Use `text` for plain output and for prompts shown alongside code. Use `<Prompt>` for standalone AI prompts readers should copy (see [Other components](#other-components)).
 - Put related variants (for example Set / Get, or Subscribe / Unsubscribe) as tabs in one `CodeGroup`.
-- Examples must be valid code readers can copy. Don't use pseudo-syntax like `stop(true | false)`. Show real values and explain the options in a table.
-- Guard calls that only work in the app: `if (typeof median !== 'undefined')` for the injected library, or `Median.isNativeApp()` for the npm package. For code that runs on page load, define a `median_library_ready()` function, which the library calls once it's ready.
+- Examples must be valid code readers can copy. Don't use pseudo-syntax like `stop(true | false)`. Show real values, and explain the options in the parameter fields.
+- After a method's example, list its parameters under a bold **Parameters** label, one `<ParamField body="name" type="string">` per parameter. Add `required` only when the method fails without the parameter. Put an object's properties in an `<Expandable title="properties">` inside its field.
+- When you know what a method returns, list the result under a bold **Response** label with `<ResponseField>`, and the error object under a bold **Error** label. Don't guess a response.
+- Guard calls that only work in the app: `if (typeof median !== 'undefined')` for the injected library, or `Median.isNativeApp()` for the npm package. Prefer `median_library_ready()` for code that runs on page load.
 - Use `console.log` in example handlers, not `window.alert()`.
 
 ### Cards
@@ -180,6 +186,20 @@ if (typeof median !== "undefined") {
 - `<DeveloperDemo path="..." />` from `/snippets/developer-demo.jsx` for demo pages. See [Developer demo callouts](#developer-demo-callouts).
 - `<AppetizeEmbed iosEmbedCode="..." androidEmbedCode="..." />` from `/snippets/appetize-embed.jsx` for live simulators. Pass only the platforms you have.
 - `<InstantPreviewCTAInline articleType="lovable" />` from `/snippets/instant-preview-cta-inline.jsx` on website builder pages. Always set `articleType` (`replit`, `lovable`, `base44`, `salesforce`, `bolt`).
+- `<McpCallout task="..." />` from `/snippets/mcp-callout.jsx` on pages for settings the Median MCP server can change. See [MCP callouts](#mcp-callouts).
+
+### MCP callouts
+
+Pages for an App Studio setting that the [Median MCP server](/docs/mcp-server) can change use the `McpCallout` snippet after the App Studio steps for that setting:
+
+```mdx
+<McpCallout task="add a bottom tab bar with Home, Shop, and Account tabs" />
+```
+
+- `task` completes the sentence "Use the Median MCP with your AI agent to ...". Write it as a lowercase verb phrase with no final period, specific to the page.
+- Only add the callout for settings the MCP can change. Check the tools table on the Median MCP server page first. Today the MCP can't change the context menu, auto new windows, Web Credentials domains, or the search form URL.
+- When the MCP can't read a setting, such as custom CSS, custom JavaScript, or the offline page, say so between the opening and closing tags. Closing tags start at column 1.
+- Call the tool that connects to the MCP an "AI agent", not an "AI assistant".
 
 ### Diagrams
 
@@ -283,9 +303,72 @@ Before committing:
 ```bash
 npx mint validate      # MDX parse errors and content checks
 npx mint broken-links  # internal links
+vale docs/             # spelling, terminology, and style (see below)
 ```
 
 `mint validate` catches closing tags that break the build. To find closing tags indented directly under a list item, check the lines just before them rather than every indented tag, because tags indented inside components such as `<Steps>` are valid.
+
+### Spelling and style checks (Vale)
+
+[Vale](https://vale.sh) checks spelling and many of the rules in this file. The same configuration runs on pull requests, so fix alerts before you open one.
+
+| File                                           | Contains                                                    |
+| ---------------------------------------------- | ----------------------------------------------------------- |
+| `.vale.ini`                                    | Which rules run on which files, and the minimum alert level |
+| `styles/Median/`                               | Median rules, one YAML file per rule                        |
+| `styles/config/vocabularies/Median/accept.txt` | Accepted product names and technical terms                  |
+
+Run Vale on the pages you changed, or on all of `docs/`:
+
+```bash
+vale docs/status-bar.mdx                 # one page
+vale docs/                               # all pages: warnings and errors, as CI reports them
+vale --minAlertLevel=suggestion docs/    # also show suggestions
+```
+
+#### What Vale checks
+
+| Rule                     | Level      | Checks                                                                                                  |
+| ------------------------ | ---------- | ------------------------------------------------------------------------------------------------------- |
+| `Vale.Spelling`          | error      | US English spelling, code identifiers outside backticks, and lowercase acronyms such as `url` or `http` |
+| `Vale.Terms`             | error      | Words in `accept.txt` written exactly as listed                                                         |
+| `Vale.Repetition`        | error      | Repeated words, such as "to to"                                                                         |
+| `Median.Terms`           | error      | Terms from the [terminology](#terminology) table that are always wrong                                  |
+| `Median.LinkText`        | error      | "here" and "click here" as link text                                                                    |
+| `Median.Emoji`           | error      | Emoji                                                                                                   |
+| `Median.TermsSuggest`    | warning    | Terms that are usually wrong, such as "emulator", "extension", "add-on", "logout", and "support plan"   |
+| `Median.Headings`        | warning    | Sentence case in headings                                                                               |
+| `Median.Marketing`       | warning    | Marketing language, such as "powerful" and "seamlessly"                                                 |
+| `Median.EmDash`          | warning    | More than one em dash in a sentence                                                                     |
+| `Median.SentenceLength`  | warning    | Sentences longer than 40 words                                                                          |
+| `Median.ParagraphLength` | warning    | Paragraphs longer than five sentences                                                                   |
+| `Median.Contractions`    | suggestion | "do not", "is not", "you will", and other phrases that read better as contractions                      |
+| `Median.OxfordComma`     | suggestion | Lists without the Oxford comma                                                                          |
+
+Vale skips code blocks, inline code, URLs, and frontmatter. It doesn't check `docs/changelog.mdx` or `docs/changelog-archive.mdx`, which are generated, and it doesn't check spelling on `docs/localization.mdx`, which lists button labels in many languages.
+
+#### Fixing alerts
+
+Fix the text first. Most alerts are real: a typo, a term from the terminology table, or an identifier that belongs in backticks. Don't reword correct text just to make an alert go away.
+
+- **Code identifiers:** Put method names, parameters, values, and file names in backticks, as the [Style](#style) rules require. Vale skips code, so this fixes the alert. Don't add identifiers to `accept.txt`.
+- **Product and brand names:** Add them to `accept.txt` in the right group, one per line. Entries are case-sensitive regular expressions. Add the possessive as its own line (`Klaviyo['’]s`) so alerts show the plain name. `Vale.Terms` then enforces that spelling on every page, so use the official capitalization. Never add a misspelling or a term the terminology table rejects.
+- **Proper nouns in headings:** Add them to `exceptions` in `styles/Median/Headings.yml`. Add multi-word names as one entry, such as `App Store Connect`. Don't add generic features: they stay lowercase.
+- **Intentional exceptions:** When text is correct but breaks a rule, such as a historical reference to GoNative or an error message quoted exactly, turn off only that rule around it with MDX comments:
+
+```mdx
+{/* vale Median.Terms = NO */}
+GoNative.io was rebranded to Median in September 2023.
+{/* vale Median.Terms = YES */}
+```
+
+Keep exceptions as small as possible. Don't use `{/* vale off */}` or turn off a rule for a whole page.
+
+#### Changing the rules
+
+- When you change the terminology table or a style rule in this file, update the matching Vale rule in the same change. Each Median rule links back to its section here.
+- After changing a rule, the vocabulary, or `.vale.ini`, run `vale docs/` and check that the new alerts are real before committing.
+- Keep `error` for rules with no legitimate exceptions. Use `warning` for rules that need judgment, and `suggestion` for rules that would flag too many existing pages.
 
 ## Content boundaries
 

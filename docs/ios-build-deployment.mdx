@@ -5,6 +5,8 @@ keywords: ["iOS", "build", "deployment", "TestFlight", "App Store Connect", "Xco
 searchable: true
 ---
 
+import { McpCallout } from "/snippets/mcp-callout.jsx";
+
 You need an active Apple Developer account to build and distribute an iOS app. Apple manages provisioning and code signing through App Store Connect.
 
 Most apps never need a Mac or Xcode. You can build your app in Median App Studio, test it in TestFlight, and submit it to the App Store from App Store Connect.
@@ -42,7 +44,11 @@ Most apps never need a Mac or Xcode. You can build your app in Median App Studio
   </Card>
 </CardGroup>
 
-## Optional: build from source
+<McpCallout task="start an iOS build and check its status">
+  Your agent can't download builds. It gives you a link to the build page in App Studio.
+</McpCallout>
+
+## Build from source (optional)
 
 Build from source only if you need to inspect or change the native iOS code. This requires a Mac with the latest release of Xcode.
 

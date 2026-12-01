@@ -8,6 +8,7 @@ searchable: true
 
 import { DeveloperDemo } from "/snippets/developer-demo.jsx";
 
+import { McpCallout } from "/snippets/mcp-callout.jsx";
 import { MedianLogo } from "/snippets/median-logo.jsx";
 
 Your app can show pages in multiple webview windows that are stacked on top of each other. Opening a page in a new window keeps the previous page in its current state underneath, so when the user closes the new window, they return to exactly where they were. This is useful for detail pages, checkout flows, or any page the user opens from a list and then leaves.
@@ -24,6 +25,8 @@ By default, when your website calls the standard JavaScript `window.open()` func
 | **Blocked**             | `window.open()` opens the URL in the current window instead. |
 
 Choose **Blocked** if your website uses `window.open()` for links that should stay in the same window, or if you want to keep users in a single window. Rebuild your app after changing this setting.
+
+<McpCallout task="allow or block new windows in your mobile app" />
 
 ## Open a new window with the JavaScript Bridge
 

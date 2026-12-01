@@ -19,7 +19,7 @@ import { MedianLogo } from "/snippets/median-logo.jsx";
 
 The Native Contacts plugin lets users sync their device contacts with your app, enabling form completion and data enrichment based on lookup fields such as email or phone number. You can retrieve all contacts in bulk or prompt the user to select specific contacts through a native UI without building any contact infrastructure yourself.
 
-Common use cases include CRM data entry, field service lookups, social connection suggestions, and eCommerce address autofill.
+Common use cases include CRM data entry, field service lookups, social connection suggestions, and E-commerce address autofill.
 
 <DeveloperDemo path="native-contacts" />
 
@@ -27,7 +27,7 @@ Common use cases include CRM data entry, field service lookups, social connectio
 
 - **CRM integration**: Sync device contacts directly into your app's workflow, eliminating manual data entry for sales and support teams.
 - **Field service and operations**: Look up and act on contact data in real time for scheduling, dispatch, and on-site workflows.
-- **Social and eCommerce features**: Enable social networking platforms and eCommerce shipping solutions to access contact data natively for connection recommendations or address autofill.
+- **Social and E-commerce features**: Enable social networking platforms and E-commerce shipping solutions to access contact data natively for connection recommendations or address autofill.
 
 ## Implementation guide
 
@@ -115,7 +115,6 @@ Display the device's native contact selection UI, allowing the user to choose on
 
   // Promise style
   const result = await median.contacts.pickContact({ multiple: false });
-
   ```
 </CodeGroup>
 
@@ -126,7 +125,7 @@ Display the device's native contact selection UI, allowing the user to choose on
 When permission is granted, all contact methods return an object in the following shape:
 
 <CodeGroup>
-```javascript JavaScript
+```json JSON
 {
   success: true,
   contacts: [] // array of contact objects

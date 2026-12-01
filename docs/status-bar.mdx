@@ -8,6 +8,7 @@ searchable: true
 
 import { DeveloperDemo } from "/snippets/developer-demo.jsx";
 
+import { McpCallout } from "/snippets/mcp-callout.jsx";
 import { MedianLogo } from "/snippets/median-logo.jsx";
 
 Set default styling options and the light or dark style for the device status bar while your app is open. In Light mode, the status bar displays black text. In Dark mode, it displays white text. In Auto mode, it follows the device's light or dark mode setting.
@@ -35,6 +36,8 @@ With the Overlay setting enabled on Android, the keyboard overlays your web cont
 1. Disable the Overlay setting via the JavaScript Bridge when showing a page that includes forms.
 2. Make use of the [keyboard listener functions](/docs/keyboard-state-tracking) to disable/enable the Overlay setting via the JavaScript Bridge when the keyboard is active/inactive.
 </Warning>
+
+<McpCallout task="change the status bar style and background colors" />
 
 ## Setting the status bar at runtime
 

@@ -51,10 +51,6 @@
   "search": {
     "prompt": "Search the Median docs..."
   },
-  "banner": {
-    "content": "📚 **Welcome to the new Median docs!** We've moved to a new documentation platform and some page URLs have changed, so please update your bookmarks. Spot a broken link or missing page? [Contact support](https://median.co/contact) or [raise an issue on GitHub](https://github.com/gonativeio/docs/issues).",
-    "dismissible": true
-  },
   "navigation": {
     "tabs": [
       {
@@ -180,6 +176,7 @@
             "pages": [
               "docs/native-navigation-overview",
               "docs/navigation-instances",
+              "docs/navigation-runtime-api",
               "docs/native-navigation-changes",
               "docs/native-page-transitions",
               {
@@ -587,7 +584,13 @@
     "links": [
       {
         "label": "Support",
+        "icon": "handshake",
         "href": "/docs/support"
+      },
+      {
+        "label": "Talk to Us",
+        "icon": "headset",
+        "href": "https://median.co/contact?topic=general-inquiry&utm_source=docs&utm_medium=navbar"
       }
     ],
     "primary": {
@@ -704,6 +707,34 @@
     {
       "source": "/docs/revenuecat",
       "destination": "/docs/revenue-cat"
+    },
+    {
+      "source": "/docs/webauthn",
+      "destination": "/docs/passkey-authentication"
+    },
+    {
+      "source": "/docs/microsoft-dynamics-365",
+      "destination": "/docs/ms-dynamics"
+    },
+    {
+      "source": "/docs/google-firebase-crashlytics",
+      "destination": "/docs/crashlytics"
+    },
+    {
+      "source": "/docs/masterlock",
+      "destination": "/docs/master-lock"
+    },
+    {
+      "source": "/docs/native-media-player-background-mode",
+      "destination": "/docs/native-media-player#background-mode"
+    },
+    {
+      "source": "/docs/tags-json-url",
+      "destination": "/docs/identifying-targeting-users#method-1-native-ui"
+    },
+    {
+      "source": "/docs/development-tools",
+      "destination": "/docs/debug-tools"
     }
   ],
   "integrations": {

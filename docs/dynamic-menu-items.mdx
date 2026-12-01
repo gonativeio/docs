@@ -66,23 +66,34 @@ if (typeof median !== "undefined") {
 The `typeof median` check makes sure the code only runs inside your Median app. In a regular browser, the call is skipped.
 </Info>
 
-### Parameters
+**Parameters**
 
-| Parameter | Type | Description |
-| --- | --- | --- |
-| `items` | Array | The menu items to show in the sidebar. These replace the current items. |
-| `enabled` | Boolean | Set to `true` to show the sidebar if it's hidden. |
-| `persist` | Boolean | Set to `true` to keep your changes after the app is closed and reopened. If `false`, the menu returns to your App Studio configuration on the next launch. |
-
-### Menu item properties
-
-| Property | Type | Description |
-| --- | --- | --- |
-| `label` | String | The text shown in the menu. |
-| `url` | String | The page to open when the item is tapped. Use an absolute URL, or a `javascript:` URL to run code instead of opening a page. |
-| `icon` | String | Optional. A Font Awesome icon class, for example `fas fa-home`. |
-| `isGrouping` | Boolean | Optional. Set to `true` to create an expandable group instead of a link. |
-| `subLinks` | Array | The menu items inside a group. Each one uses the same properties as a top-level item. |
+<ParamField body="items" type="object[]" required>
+  The menu items to show in the sidebar. These replace the current items.
+  <Expandable title="properties">
+    <ParamField body="label" type="string" required>
+      The text shown in the menu.
+    </ParamField>
+    <ParamField body="url" type="string" required>
+      The page to open when the item is tapped. Use an absolute URL, or a `javascript:` URL to run code instead of opening a page. Leave it out for a group.
+    </ParamField>
+    <ParamField body="icon" type="string">
+      A Font Awesome icon class, for example `fas fa-home`.
+    </ParamField>
+    <ParamField body="isGrouping" type="boolean">
+      Set to `true` to create an expandable group instead of a link.
+    </ParamField>
+    <ParamField body="subLinks" type="object[]">
+      The menu items inside a group. Each one uses the same properties as a top-level item.
+    </ParamField>
+  </Expandable>
+</ParamField>
+<ParamField body="enabled" type="boolean">
+  Set to `true` to show the sidebar if it's hidden.
+</ParamField>
+<ParamField body="persist" type="boolean">
+  Set to `true` to keep your changes after the app is closed and reopened. If `false`, the menu returns to your App Studio configuration on the next launch.
+</ParamField>
 
 ## Testing checklist
 
