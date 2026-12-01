@@ -36,6 +36,8 @@ Your app must use [navigation instances](/docs/navigation-instances), otherwise 
 
 `setTopItems` and `setBottomItems` take an array of items. Each item can have these fields:
 
+**Parameters**
+
 <ParamField body="label" type="string" required>
   Text shown for the item. Not needed for a top bar item with `system`.
 </ParamField>
@@ -342,6 +344,8 @@ Replacing an instance removes the runtime changes made to it. `getInstance` and 
   }
 }
 ```
+
+**Parameters**
 
 <ParamField body="id" type="string" required>
   Identifies the instance. `setInstance` replaces the instance with the same `id`, and every `id` in `setInstances` must be unique.
