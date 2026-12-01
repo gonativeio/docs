@@ -1,0 +1,7 @@
+extends: occurrence
+message: "Keep paragraphs to three or four sentences. Start a new paragraph."
+link: https://github.com/gonativeio/docs/blob/main/AGENTS.md#style
+level: warning
+scope: paragraph
+max: 4
+token: '[.!?](?=\s|$)'

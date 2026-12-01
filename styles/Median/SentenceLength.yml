@@ -1,0 +1,7 @@
+extends: occurrence
+message: "Keep sentences to about 40 words. Split this one into two."
+link: https://github.com/gonativeio/docs/blob/main/AGENTS.md#style
+level: warning
+scope: sentence
+max: 40
+token: \b(\w+)\b

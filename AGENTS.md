@@ -61,7 +61,7 @@ Use **Median** for the company and product in prose. `Median.co` is the domain a
 - US English: "behavior", "color", "practices".
 - Active voice and second person ("you").
 - Short sentences, one idea per sentence. Prefer a colon or a new sentence to an em dash, and use at most one em dash per sentence.
-- Keep paragraphs short. Start a new paragraph after three or four sentences, or when the topic changes. Split a sentence that runs past about 25 words into two.
+- Keep paragraphs short. Start a new paragraph after three or four sentences, or when the topic changes. Split a sentence that runs past about 40 words into two.
 - Oxford comma, always: "iOS, Android, and the web".
 - **Sentence case for page titles, sidebar titles, headings, and card titles.** Capitalize only proper nouns: Median product names (App Studio, JavaScript Bridge, Publishing Service), third-party brands (OneSignal, Google Sign-In), and platform names. Generic features are lowercase: "Share button", "Getting started with Replit", "Pull-to-refresh".
 - Use imperative headings for tasks: "Create an instance", "Send to a topic".
@@ -301,20 +301,22 @@ vale --minAlertLevel=suggestion docs/    # also show suggestions
 
 #### What Vale checks
 
-| Rule                  | Level      | Checks                                                                                                  |
-| --------------------- | ---------- | ------------------------------------------------------------------------------------------------------- |
-| `Vale.Spelling`       | error      | US English spelling, code identifiers outside backticks, and lowercase acronyms such as `url` or `http` |
-| `Vale.Terms`          | error      | Words in `accept.txt` written exactly as listed                                                         |
-| `Vale.Repetition`     | error      | Repeated words, such as "to to"                                                                         |
-| `Median.Terms`        | error      | Terms from the [terminology](#terminology) table that are always wrong                                  |
-| `Median.LinkText`     | error      | "here" and "click here" as link text                                                                    |
-| `Median.Emoji`        | error      | Emoji                                                                                                   |
-| `Median.TermsSuggest` | warning    | Terms that are usually wrong, such as "emulator", "extension", "add-on", "logout", and "support plan"   |
-| `Median.Headings`     | warning    | Sentence case in headings                                                                               |
-| `Median.Marketing`    | warning    | Marketing language, such as "powerful" and "seamlessly"                                                 |
-| `Median.EmDash`       | warning    | More than one em dash in a sentence                                                                     |
-| `Median.Contractions` | suggestion | "do not", "is not", "you will", and other phrases that read better as contractions                      |
-| `Median.OxfordComma`  | suggestion | Lists without the Oxford comma                                                                          |
+| Rule                     | Level      | Checks                                                                                                  |
+| ------------------------ | ---------- | ------------------------------------------------------------------------------------------------------- |
+| `Vale.Spelling`          | error      | US English spelling, code identifiers outside backticks, and lowercase acronyms such as `url` or `http` |
+| `Vale.Terms`             | error      | Words in `accept.txt` written exactly as listed                                                         |
+| `Vale.Repetition`        | error      | Repeated words, such as "to to"                                                                         |
+| `Median.Terms`           | error      | Terms from the [terminology](#terminology) table that are always wrong                                  |
+| `Median.LinkText`        | error      | "here" and "click here" as link text                                                                    |
+| `Median.Emoji`           | error      | Emoji                                                                                                   |
+| `Median.TermsSuggest`    | warning    | Terms that are usually wrong, such as "emulator", "extension", "add-on", "logout", and "support plan"   |
+| `Median.Headings`        | warning    | Sentence case in headings                                                                               |
+| `Median.Marketing`       | warning    | Marketing language, such as "powerful" and "seamlessly"                                                 |
+| `Median.EmDash`          | warning    | More than one em dash in a sentence                                                                     |
+| `Median.SentenceLength`  | warning    | Sentences longer than 40 words                                                                          |
+| `Median.ParagraphLength` | warning    | Paragraphs longer than four sentences                                                                   |
+| `Median.Contractions`    | suggestion | "do not", "is not", "you will", and other phrases that read better as contractions                      |
+| `Median.OxfordComma`     | suggestion | Lists without the Oxford comma                                                                          |
 
 Vale skips code blocks, inline code, URLs, and frontmatter. It doesn't check `docs/changelog.mdx` or `docs/changelog-archive.mdx`, which are generated, and it doesn't check spelling on `docs/localization.mdx`, which lists button labels in many languages.
 
