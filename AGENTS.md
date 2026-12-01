@@ -126,7 +126,6 @@ Median hosts prebuilt demo pages on `median.dev` that call a feature through the
 | `showNote` | No       | Shows the note that the demo page only works inside a Median app. Defaults to `true`. Set `{false}` only if that isn't true. |
 
 - Set `feature` when the name contains a brand or proper noun, or when the slug doesn't read naturally in a sentence: `<DeveloperDemo feature="AdMob" path="admob" />`.
-- Put feature-specific follow-up steps between the opening and closing tags, in one or two sentences with descriptive link text. Closing tags start at column 1.
 
 ```mdx
 <DeveloperDemo path="deep-linking">
@@ -135,7 +134,7 @@ Median hosts prebuilt demo pages on `median.dev` that call a feature through the
 </DeveloperDemo>
 ```
 
-- Use one demo callout per page, placed after the introduction.
+- Place the demo callout after the introduction.
 - Only add a callout for a demo page that exists. Open the URL to check it before you commit. Don't invent demo pages or slugs.
 
 ### JavaScript Bridge code

@@ -53,42 +53,66 @@ The following concepts will help you implement Health Bridge:
 
 <AccordionGroup>
   <Accordion title="Activity features" icon="person-running">
-    | Data type | Description | Unit | | --- | --- | --- | | `steps` | Number of
-    steps taken | count | | `distance` | Distance walked or run | meters (m) | |
-    `activeEnergy` | Active calories burned | kilocalories (kcal) | |
-    `totalCaloriesBurned` | Total calories burned | kilocalories (kcal) | |
-    `exerciseTime` | Time spent exercising | minutes (min) | | `elevationGain` |
-    Elevation gain | meters (m) | | `speed` | Speed | meters per second (m/s) |
+
+    | Data type | Description | Unit |
+    | --- | --- | --- |
+    | `steps` | Number of steps taken | count |
+    | `distance` | Distance walked or run | meters (m) |
+    | `activeEnergy` | Active calories burned | kilocalories (kcal) |
+    | `totalCaloriesBurned` | Total calories burned | kilocalories (kcal) |
+    | `exerciseTime` | Time spent exercising | minutes (min) |
+    | `elevationGain` | Elevation gain | meters (m) |
+    | `speed` | Speed | meters per second (m/s) |
+
   </Accordion>
   <Accordion title="Body measurements" icon="weight-scale">
-    | Data type | Description | Unit | | --- | --- | --- | | `height` | User's
-    height | meters (m) | | `weight` | User's weight | kilograms (kg) | | `bmi`
-    | Body mass index | unitless | | `bodyFat` | Body fat | percent (%) | |
-    `bodyTemperature` | Body temperature | degrees Celsius (°C) |
+
+    | Data type | Description | Unit |
+    | --- | --- | --- |
+    | `height` | User's height | meters (m) |
+    | `weight` | User's weight | kilograms (kg) |
+    | `bmi` | Body mass index | unitless |
+    | `bodyFat` | Body fat | percent (%) |
+    | `bodyTemperature` | Body temperature | degrees Celsius (°C) |
+
   </Accordion>
   <Accordion title="Cycle tracking" icon="calendar-days">
-    | Data type | Description | Unit | | --- | --- | --- | | `menstruation` |
-    Menstruation | |
+
+    | Data type | Description | Unit |
+    | --- | --- | --- |
+    | `menstruation` | Menstruation | — |
+
   </Accordion>
   <Accordion title="Nutrition" icon="apple-whole">
-    | Data type | Description | Unit | | --- | --- | --- | | `calorieIntake` |
-    Dietary calorie intake | kilocalories (kcal) | | `waterIntake` | Water
-    consumed | milliliters (ml) | | `nutrition` | Nutrition | |
+
+    | Data type | Description | Unit |
+    | --- | --- | --- |
+    | `calorieIntake` | Dietary calorie intake | kilocalories (kcal) |
+    | `waterIntake` | Water consumed | milliliters (ml) |
+    | `nutrition` | Nutrition | — |
+
   </Accordion>
   <Accordion title="Sleep" icon="moon">
-    | Data type | Description | Unit | | --- | --- | --- | | `sleep` | Sleep
-    duration | minutes (min) |
+
+    | Data type | Description | Unit |
+    | --- | --- | --- |
+    | `sleep` | Sleep duration | minutes (min) |
+
   </Accordion>
   <Accordion title="Vitals" icon="heart-pulse">
-    | Data type | Description | Unit | | --- | --- | --- | | `heartRate` | Heart
-    rate | beats per minute (bpm) | | `restingHeartRate` | Resting heart rate |
-    beats per minute (bpm) | | `heartRateVariability` | Heart rate variability |
-    milliseconds (ms) | | `bloodPressure` | Blood pressure | millimeters of
-    mercury (mmHg) | | `bloodGlucose` | Blood glucose | millimoles per liter
-    (mmol/L) | | `oxygenSaturation` | Oxygen saturation | percent (%) | |
-    `bodyTemperature` | Body temperature | degrees Celsius (°C) | |
-    `respiratoryRate` | Respiratory rate | breaths per minute | | `vo2Max` | VO2
-    max | milliliters per minute per kilogram (ml/kg/min) |
+
+    | Data type | Description | Unit |
+    | --- | --- | --- |
+    | `heartRate` | Heart rate | beats per minute (bpm) |
+    | `restingHeartRate` | Resting heart rate | beats per minute (bpm) |
+    | `heartRateVariability` | Heart rate variability | milliseconds (ms) |
+    | `bloodPressure` | Blood pressure | millimeters of mercury (mmHg) |
+    | `bloodGlucose` | Blood glucose | millimoles per liter (mmol/L) |
+    | `oxygenSaturation` | Oxygen saturation | percent (%) |
+    | `bodyTemperature` | Body temperature | degrees Celsius (°C) |
+    | `respiratoryRate` | Respiratory rate | breaths per minute |
+    | `vo2Max` | VO2 max | milliliters per minute per kilogram (ml/kg/min) |
+
   </Accordion>
 </AccordionGroup>
 
@@ -135,8 +159,8 @@ Although not required, we recommend calling `requestPermissions()` upfront as it
 
 <MedianLogo />
 <CodeGroup>
-  ```javascript JavaScript await
-  median.healthBridge.requestPermissions(["steps", "sleep", "calorieIntake"]);
+  ```javascript JavaScript 
+  await median.healthBridge.requestPermissions(["steps", "sleep", "calorieIntake"]);
   ```
 </CodeGroup>
 

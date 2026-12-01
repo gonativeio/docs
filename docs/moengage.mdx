@@ -50,7 +50,7 @@ MoEngage is a good fit for apps that need to:
 
 - Android push permission dialogs appear on Android 13 and above; on Android 12 and below, permission is always granted without user interaction.
 - Deep linking must be configured separately in Median App Studio for in-app notification routing to work.
-  </Info>
+</Info>
 
 ## Integration guide
 
@@ -152,7 +152,11 @@ Updates the existing user unique ID with a new alias. Use when a user's identifi
 Resets unique ID and all data for the current user. Call on logout to disassociate the device from a user account.
 
 <MedianLogo />
-<CodeGroup>```javascript JavaScript median.moengage.resetUser(); ```</CodeGroup>
+<CodeGroup>
+```javascript JavaScript 
+median.moengage.resetUser(); 
+```
+</CodeGroup>
 
 #### Log event with or without data
 
