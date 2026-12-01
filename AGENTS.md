@@ -61,6 +61,7 @@ Use **Median** for the company and product in prose. `Median.co` is the domain a
 - US English: "behavior", "color", "practices".
 - Active voice and second person ("you").
 - Short sentences, one idea per sentence. Prefer a colon or a new sentence to an em dash, and use at most one em dash per sentence.
+- Keep paragraphs short. Start a new paragraph after three or four sentences, or when the topic changes. Split a sentence that runs past about 25 words into two.
 - Oxford comma, always: "iOS, Android, and the web".
 - **Sentence case for page titles, sidebar titles, headings, and card titles.** Capitalize only proper nouns: Median product names (App Studio, JavaScript Bridge, Publishing Service), third-party brands (OneSignal, Google Sign-In), and platform names. Generic features are lowercase: "Share button", "Getting started with Replit", "Pull-to-refresh".
 - Use imperative headings for tasks: "Create an instance", "Send to a topic".
