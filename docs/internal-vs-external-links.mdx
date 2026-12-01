@@ -4,6 +4,7 @@ description: "Control whether links open inside your app, in an in-app browser, 
 keywords: ["link behavior", "internal links", "external links", "in-app browser", "URL pattern"]
 searchable: true
 ---
+import { McpCallout } from "/snippets/mcp-callout.jsx";
 import { MedianLogo } from "/snippets/median-logo.jsx";
 
 URLs in your app can be loaded in three ways:
@@ -117,6 +118,8 @@ To match arbitrary domains with a query flag, use a URL pattern such as `https?:
 
   Lookahead and lookbehind expressions, including negative variants, **are not supported on Android** and are only available **on iOS 14 and later**. Rules using these patterns will silently fail to match on unsupported platforms. Use simple, positive regular expressions to ensure consistent behavior across both platforms.
 </Warning>
+
+<McpCallout task="add link handling rules to your app" />
 
 #### Changing rules at runtime
 

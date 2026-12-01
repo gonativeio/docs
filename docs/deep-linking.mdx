@@ -5,6 +5,8 @@ keywords: ["deep linking", "Universal Links", "App Links", "Web Credentials", "p
 searchable: true
 ---
 
+import { McpCallout } from "/snippets/mcp-callout.jsx";
+
 **Universal Links** (iOS) and **App Links** (Android), often grouped as **deep links**, let `http://` and `https://` URLs open in your Median app instead of the mobile browser when users tap them in email, SMS, or other apps. When configured, they provide a smoother, more native experience.
 
 Enable Universal Links, App Links, and optional URL schemes in Median App Studio. When a user opens a matching link on a device, the configured link type determines whether the URL opens in your app instead of the mobile browser.
@@ -55,6 +57,10 @@ Add both your **root domain** and the **`www`** host (for example, `median.co` a
     Your domains are added to your app when it's built, so rebuild after you change them. Then check your setup with the [Deep Linking Validator](/docs/deep-linking-validator).
   </Step>
 </Steps>
+
+<McpCallout task="add domains for Universal Links and Deep Links in your app">
+  You still host the association files on each domain, as described in the steps above.
+</McpCallout>
 
 ## Platform configuration
 

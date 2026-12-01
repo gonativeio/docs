@@ -61,6 +61,8 @@ Use **Median** for the company and product in prose. `Median.co` is the domain a
 - US English: "behavior", "color", "practices".
 - Active voice and second person ("you").
 - Short sentences, one idea per sentence. Prefer a colon or a new sentence to an em dash, and use at most one em dash per sentence.
+- Keep sentences to 15–20 words on average, and split sentences over 25 words when you can. Vale warns about sentences over 40 words.
+- Give each paragraph one idea, and put the main point in the first sentence. Keep paragraphs to three or four sentences, and start a new paragraph when the topic changes. Vale warns about paragraphs over five sentences.
 - Oxford comma, always: "iOS, Android, and the web".
 - **Sentence case for page titles, sidebar titles, headings, and card titles.** Capitalize only proper nouns: Median product names (App Studio, JavaScript Bridge, Publishing Service), third-party brands (OneSignal, Google Sign-In), and platform names. Generic features are lowercase: "Share button", "Getting started with Replit", "Pull-to-refresh".
 - Use imperative headings for tasks: "Create an instance", "Send to a topic".
@@ -137,7 +139,9 @@ median.statusbar.set({ style: "dark", color: "80ff0000" });
 
 - Use lowercase language tags (`javascript`, `json`, `bash`) with a title after them. Use `text` for AI prompts and plain output.
 - Put related variants (for example Set / Get, or Subscribe / Unsubscribe) as tabs in one `CodeGroup`.
-- Examples must be valid code readers can copy. Don't use pseudo-syntax like `stop(true | false)`. Show real values and explain the options in a table.
+- Examples must be valid code readers can copy. Don't use pseudo-syntax like `stop(true | false)`. Show real values, and explain the options in the parameter fields.
+- After a method's example, list its parameters under a bold **Parameters** label, one `<ParamField body="name" type="string">` per parameter. Add `required` only when the method fails without the parameter. Put an object's properties in an `<Expandable title="properties">` inside its field.
+- When you know what a method returns, list the result under a bold **Response** label with `<ResponseField>`, and the error object under a bold **Error** label. Don't guess a response.
 - Guard calls that only work in the app: `if (typeof median !== 'undefined')` for the injected library, or `Median.isNativeApp()` for the npm package. Prefer `median_library_ready()` for code that runs on page load.
 - Use `console.log` in example handlers, not `window.alert()`.
 
@@ -157,6 +161,20 @@ median.statusbar.set({ style: "dark", color: "80ff0000" });
 - `<Prompt description="...">` for AI prompts readers should copy. The description says what the prompt does. Don't repeat the prompt text elsewhere.
 - `<AppetizeEmbed iosEmbedCode="..." androidEmbedCode="..." />` from `/snippets/appetize-embed.jsx` for live simulators. Pass only the platforms you have.
 - `<InstantPreviewCTAInline articleType="lovable" />` from `/snippets/instant-preview-cta-inline.jsx` on website builder pages. Always set `articleType` (`replit`, `lovable`, `base44`, `salesforce`, `bolt`).
+- `<McpCallout task="..." />` from `/snippets/mcp-callout.jsx` on pages for settings the Median MCP server can change. See [MCP callouts](#mcp-callouts).
+
+### MCP callouts
+
+Pages for an App Studio setting that the [Median MCP server](/docs/mcp-server) can change use the `McpCallout` snippet after the App Studio steps for that setting:
+
+```mdx
+<McpCallout task="add a bottom tab bar with Home, Shop, and Account tabs" />
+```
+
+- `task` completes the sentence "Use the Median MCP with your AI agent to ...". Write it as a lowercase verb phrase with no final period, specific to the page.
+- Only add the callout for settings the MCP can change. Check the tools table on the Median MCP server page first. Today the MCP can't change the context menu, auto new windows, Web Credentials domains, or the search form URL.
+- When the MCP can't read a setting, such as custom CSS, custom JavaScript, or the offline page, say so between the opening and closing tags. Closing tags start at column 1.
+- Call the tool that connects to the MCP an "AI agent", not an "AI assistant".
 
 ### Diagrams
 
@@ -284,20 +302,22 @@ vale --minAlertLevel=suggestion docs/    # also show suggestions
 
 #### What Vale checks
 
-| Rule                  | Level      | Checks                                                                                                  |
-| --------------------- | ---------- | ------------------------------------------------------------------------------------------------------- |
-| `Vale.Spelling`       | error      | US English spelling, code identifiers outside backticks, and lowercase acronyms such as `url` or `http` |
-| `Vale.Terms`          | error      | Words in `accept.txt` written exactly as listed                                                         |
-| `Vale.Repetition`     | error      | Repeated words, such as "to to"                                                                         |
-| `Median.Terms`        | error      | Terms from the [terminology](#terminology) table that are always wrong                                  |
-| `Median.LinkText`     | error      | "here" and "click here" as link text                                                                    |
-| `Median.Emoji`        | error      | Emoji                                                                                                   |
-| `Median.TermsSuggest` | warning    | Terms that are usually wrong, such as "emulator", "extension", "add-on", "logout", and "support plan"   |
-| `Median.Headings`     | warning    | Sentence case in headings                                                                               |
-| `Median.Marketing`    | warning    | Marketing language, such as "powerful" and "seamlessly"                                                 |
-| `Median.EmDash`       | warning    | More than one em dash in a sentence                                                                     |
-| `Median.Contractions` | suggestion | "do not", "is not", "you will", and other phrases that read better as contractions                      |
-| `Median.OxfordComma`  | suggestion | Lists without the Oxford comma                                                                          |
+| Rule                     | Level      | Checks                                                                                                  |
+| ------------------------ | ---------- | ------------------------------------------------------------------------------------------------------- |
+| `Vale.Spelling`          | error      | US English spelling, code identifiers outside backticks, and lowercase acronyms such as `url` or `http` |
+| `Vale.Terms`             | error      | Words in `accept.txt` written exactly as listed                                                         |
+| `Vale.Repetition`        | error      | Repeated words, such as "to to"                                                                         |
+| `Median.Terms`           | error      | Terms from the [terminology](#terminology) table that are always wrong                                  |
+| `Median.LinkText`        | error      | "here" and "click here" as link text                                                                    |
+| `Median.Emoji`           | error      | Emoji                                                                                                   |
+| `Median.TermsSuggest`    | warning    | Terms that are usually wrong, such as "emulator", "extension", "add-on", "logout", and "support plan"   |
+| `Median.Headings`        | warning    | Sentence case in headings                                                                               |
+| `Median.Marketing`       | warning    | Marketing language, such as "powerful" and "seamlessly"                                                 |
+| `Median.EmDash`          | warning    | More than one em dash in a sentence                                                                     |
+| `Median.SentenceLength`  | warning    | Sentences longer than 40 words                                                                          |
+| `Median.ParagraphLength` | warning    | Paragraphs longer than five sentences                                                                   |
+| `Median.Contractions`    | suggestion | "do not", "is not", "you will", and other phrases that read better as contractions                      |
+| `Median.OxfordComma`     | suggestion | Lists without the Oxford comma                                                                          |
 
 Vale skips code blocks, inline code, URLs, and frontmatter. It doesn't check `docs/changelog.mdx` or `docs/changelog-archive.mdx`, which are generated, and it doesn't check spelling on `docs/localization.mdx`, which lists button labels in many languages.
 

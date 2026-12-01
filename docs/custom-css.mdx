@@ -5,6 +5,8 @@ keywords: ["custom CSS", "styling", "hide elements", "web overrides", "webview"]
 searchable: true
 ---
 
+import { McpCallout } from "/snippets/mcp-callout.jsx";
+
 Custom CSS lets you modify the appearance of your website when it renders inside your Median app's webview. Common uses include hiding elements that don't make sense in a native app context, like footer menus, chat widgets, and cookie banners, or adapting styling for smaller mobile screens.
 
 CSS rules you configure can be applied globally across both iOS and Android, or distinct for each platform.
@@ -40,6 +42,10 @@ margin-bottom: 0px !important;
 
 We recommend using the `!important` flag as shown in the above examples to prevent flicker. `!important` ensures your app's custom CSS rules always take priority and override any other CSS rules on your website or external files which may load and be processed subsequently.
 </Warning>
+
+<McpCallout task="replace your app's custom CSS">
+  The MCP can't read your current CSS, so give your agent the complete set of rules you want.
+</McpCallout>
 
 ### Apply conditional CSS using JavaScript
 
@@ -82,7 +88,7 @@ Learn how to detect Median app requests using a [custom user agent](/docs/custom
 
 Custom CSS becomes part of your app's build, not your live website. CSS entered under Web Overrides is compiled into your app's configuration at publish time and does not update live the way a change to your actual website does.
 
-To change or remove a Custom CSS rule after your app is live, you need to update the configuration in App Studio and republish to the App Store / Google Play, which is subject to each store's review process and rollout time.
+To change or remove a Custom CSS rule after your app is live, update the configuration in App Studio and republish your app to the App Store and Google Play. Each store then reviews and rolls out the update, which takes time.
 
 This has a few practical consequences worth planning around:
 

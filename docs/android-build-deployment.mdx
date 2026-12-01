@@ -5,6 +5,8 @@ keywords: ["Android", "build", "deployment", "APK", "AAB", "Android Studio"]
 searchable: true
 ---
 
+import { McpCallout } from "/snippets/mcp-callout.jsx";
+
 This section covers the core steps for building and deploying your Android app: installing APKs, managing Android App Bundles, publishing to Google Play, and, if you need it, building from source and testing with a localhost website.
 
 ## Build, test, and publish
@@ -33,7 +35,11 @@ This section covers the core steps for building and deploying your Android app: 
   Google Play.
 </Tip>
 
-## Optional: build from source
+<McpCallout task="start an Android build and check its status">
+  Your agent can't download builds. It gives you a link to the build page in App Studio.
+</McpCallout>
+
+## Build from source (optional)
 
 Build from source only if you need to inspect or change the native Android code. This requires Android Studio on your computer.
 
