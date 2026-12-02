@@ -107,18 +107,20 @@ The `typeof median` check makes sure the code only runs inside your Median app. 
 
 ## Troubleshooting
 
-### The sidebar doesn't appear
+<AccordionGroup>
+  <Accordion title="The sidebar doesn't appear" id="the-sidebar-doesn’t-appear">
+    Pass `enabled: true` in the call. Without it, the new items are set but a hidden sidebar stays hidden.
+  </Accordion>
 
-Pass `enabled: true` in the call. Without it, the new items are set but a hidden sidebar stays hidden.
+  <Accordion title="My changes disappear after restarting the app" id="my-changes-disappear-after-restarting-the-app">
+    Pass `persist: true`. Otherwise, the app loads your App Studio sidebar configuration on the next launch.
+  </Accordion>
 
-### My changes disappear after restarting the app
+  <Accordion title="`median.sidebar` is undefined" id="median-sidebar-is-undefined">
+    The JavaScript Bridge is only available inside your Median app. Make sure you're testing in the app, not in a desktop browser, and that the call runs after the page has loaded.
+  </Accordion>
 
-Pass `persist: true`. Otherwise, the app loads your App Studio sidebar configuration on the next launch.
-
-### `median.sidebar` is undefined
-
-The JavaScript Bridge is only available inside your Median app. Make sure you're testing in the app, not in a desktop browser, and that the call runs after the page has loaded.
-
-### Icons don't show up
-
-Use the full Font Awesome class, including the style prefix, for example `fas fa-home` instead of `fa-home`.
+  <Accordion title="Icons don't show up" id="icons-don’t-show-up">
+    Use the full Font Awesome class, including the style prefix, for example `fas fa-home` instead of `fa-home`.
+  </Accordion>
+</AccordionGroup>

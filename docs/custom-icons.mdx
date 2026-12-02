@@ -99,18 +99,20 @@ To add more icons later, repeat the steps above and import the new SVG files in 
 
 ## Troubleshooting
 
-### My custom icon doesn't appear in the app
+<AccordionGroup>
+  <Accordion title="My custom icon doesn't appear in the app" id="my-custom-icon-doesn’t-appear-in-the-app">
+    Check that the font name is set to `custom-icons`, the CSS prefix is set to `icon-`, and **Add after icon name** is unchecked. Then confirm the icon was highlighted when you clicked **Export font**, and rebuild your app.
+  </Accordion>
 
-Check that the font name is set to `custom-icons`, the CSS prefix is set to `icon-`, and **Add after icon name** is unchecked. Then confirm the icon was highlighted when you clicked **Export font**, and rebuild your app.
+  <Accordion title="My icon appears blank, distorted, or as a solid shape" id="my-icon-appears-blank-distorted-or-as-a-solid-shape">
+    This usually means the SVG uses strokes, masks, or overlapping shapes that Fontello can't convert. Open the file in a vector editor, convert strokes to outlines, combine shapes into a single compound path, and import it again.
+  </Accordion>
 
-### My icon appears blank, distorted, or as a solid shape
+  <Accordion title="My icon shows the wrong color" id="my-icon-shows-the-wrong-color">
+    Icon fonts are single-color. Colors defined in the SVG are ignored, and the icon uses the color set for the navigation component in App Studio. Adjust the component's icon color settings instead.
+  </Accordion>
 
-This usually means the SVG uses strokes, masks, or overlapping shapes that Fontello can't convert. Open the file in a vector editor, convert strokes to outlines, combine shapes into a single compound path, and import it again.
-
-### My icon shows the wrong color
-
-Icon fonts are single-color. Colors defined in the SVG are ignored, and the icon uses the color set for the navigation component in App Studio. Adjust the component's icon color settings instead.
-
-### Previously uploaded icons disappeared
-
-Only icons that are highlighted at export are included in the font. Reopen Fontello, select all the icons you want to keep, and export again.
+  <Accordion title="Previously uploaded icons disappeared" id="previously-uploaded-icons-disappeared">
+    Only icons that are highlighted at export are included in the font. Reopen Fontello, select all the icons you want to keep, and export again.
+  </Accordion>
+</AccordionGroup>
