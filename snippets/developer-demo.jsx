@@ -38,7 +38,7 @@ export const DeveloperDemo = ({
       <p>
         We host a ready-made demo page at{" "}
         <a href={href} target="_blank" rel="noopener noreferrer">
-          {label}
+          {label} <Icon icon="arrow-up-right-from-square" size={12} />
         </a>{" "}
         that calls the {feature} features through the Median JavaScript Bridge.
         Load it inside your Median app during development, either by setting it
