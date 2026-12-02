@@ -180,8 +180,9 @@ Pauses an active recording without releasing the background session. This method
 
 <MedianLogo />
 <CodeGroup>
-  ```javascript JavaScript const status = await median.backgroundAudio.pause();
-  console.log("Recording paused"); 
+  ```javascript JavaScript
+  const status = await median.backgroundAudio.pause();
+  console.log("Recording paused");
   ```
 </CodeGroup>
 
@@ -195,8 +196,9 @@ Resumes a paused session. This method returns a promise.
 
 <MedianLogo />
 <CodeGroup>
-  ```javascript JavaScript const status = await median.backgroundAudio.resume();
-  console.log("Recording resumed"); 
+  ```javascript JavaScript
+  const status = await median.backgroundAudio.resume();
+  console.log("Recording resumed");
   ```
 </CodeGroup>
 
@@ -249,8 +251,10 @@ Returns the current recording state and elapsed time. Pass a callback function t
 
 <MedianLogo />
 <CodeGroup>
-  ```javascript JavaScript // Using promises (recommended) const status = await
-  median.backgroundAudio.getStatus(); console.log(JSON.stringify(status)); 
+  ```javascript JavaScript
+  // Using promises (recommended)
+  const status = await median.backgroundAudio.getStatus();
+  console.log(JSON.stringify(status));
   ```
 </CodeGroup>
 

@@ -60,14 +60,14 @@ Add JavaScript to a login success page to retrieve the `oneSignalInfo` object. T
   function yourLoginFunction(){
     if(gn_oneSignalUserId){
       $.ajax({
-      url: updateUserRecord,
-      type: "POST",
-      data: {
-      yourAppUserId: userId,
-      oneSignalUserId: gn_oneSignalUserId
-    },
-      contentType: "application/json"
-    });
+        url: updateUserRecord,
+        type: "POST",
+        data: {
+          yourAppUserId: userId,
+          oneSignalUserId: gn_oneSignalUserId
+        },
+        contentType: "application/json"
+      });
     }
   }
   ```
