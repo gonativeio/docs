@@ -9,13 +9,13 @@ import { MedianLogo } from "/snippets/median-logo.jsx";
 
 Change the links in your app's sidebar menu from your website's JavaScript, without rebuilding your app.
 
-The sidebar menu you configure in App Studio is the same for every user. With `median.sidebar.setItems()`, your web code can replace those menu items at runtime. For example, it can show different links to signed-in users, adjust the menu for different user roles, or add a link to a new section of your site. You can also turn the sidebar on if it's hidden and choose whether your changes are kept after the app restarts.
+The sidebar menu you configure in Median App Studio is the same for every user. With the Median JavaScript Bridge method `median.sidebar.setItems()`, your web code can replace those menu items at runtime. For example, it can show different links to signed-in users, adjust the menu for different user roles, or add a link to a new section of your site. You can also turn the sidebar on if it's hidden and choose whether your changes are kept after the app restarts.
 
 ## When to use dynamic menu items
 
 Use dynamic menu items when your menu depends on who is using the app or what they're doing:
 
-- **Signed-in vs. signed-out users:** Show "Account" and "Log out" links after sign-in, and "Sign in" before.
+- **Signed-in vs. signed-out users:** Show "Account" and "Sign out" links after sign-in, and "Sign in" before.
 - **Role-based menus:** Show admin or premium links only to the users who should see them.
 - **Content changes:** Add or remove links without publishing a new app version.
 
@@ -69,7 +69,7 @@ The `typeof median` check makes sure the code only runs inside your Median app. 
 **Parameters**
 
 <ParamField body="items" type="object[]" required>
-  The menu items to show in the sidebar. These replace the current items.
+  The menu items to show in the sidebar. These replace the sidebar items of the [instance](/docs/navigation-instances#change-navigation-at-runtime) that matches the current page.
   <Expandable title="properties">
     <ParamField body="label" type="string" required>
       The text shown in the menu.

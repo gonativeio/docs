@@ -26,8 +26,14 @@ If your app feels slower than your mobile website, your pages may be taking a lo
 
 ### Check whether transitions are the cause
 
-1. Turn off native page transitions in App Studio.
-2. Rebuild your app and compare the speed.
+<Steps>
+  <Step title="Turn off transitions">
+    In Median App Studio, go to **Interface → Native Page Transitions** and set it to **Disable**.
+  </Step>
+  <Step title="Compare the speed">
+    Rebuild your app and compare the speed.
+  </Step>
+</Steps>
 
 If pages appear faster with transitions turned off, your website is likely running long, blocking JavaScript while the page loads.
 
@@ -46,4 +52,4 @@ Scripts that run while the browser parses the HTML, such as `<script>` tags with
 <script src="/analytics.js" defer></script>
 ```
 
-After making changes, turn native page transitions back on and rebuild your app.
+After making changes, enable **Native Page Transitions** and rebuild your app.

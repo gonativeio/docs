@@ -8,11 +8,11 @@ searchable: true
 import { MedianLogo } from "/snippets/median-logo.jsx";
 import { AppetizeEmbed } from "/snippets/appetize-embed.jsx";
 
-Many widely used apps ranging from news apps to banking apps provide a hierarchical or multi-level navigation experience for users. This allows users to view specific page(s) and easily return to the same place on the prior page by way of a "\< Back" button in the top navigation bar.
+Auto new windows opens specific pages in a new window, and adds a **Back** button to the top navigation bar. This gives your app multi-level navigation, like many news and banking apps. Users tap **Back** to return to the same place on the previous page.
 
-For example, a news app may have various categories such as "Local News", "International", "Business", "Sports", "Lifestyle" defined as level 2. When a user clicks a category, they will see news articles in that category which they can open and browse. At any time they can press "\< Back" in the top nav bar to return to the front page.
+For example, a news app may have various categories such as "Local News", "International", "Business", "Sports", and "Lifestyle" defined as level 2. When a user clicks a category, they will see news articles in that category which they can open and browse. They can tap **Back** in the top navigation bar at any time to return to the front page.
 
-Median allows you to configure this user experience easily by assigning individual pages or groups of pages to a Level by creating rules. When clicking a link to a page that has been assigned a higher level, the link will open in a new window within the app. The top navigation bar will show a "\< Back" button on the left to allow easy navigation to the lower level page even if the user has navigated elsewhere in that current level. The top navigation bar will show the page name in the center but this can be changed using the [Dynamic Titles](/docs/dynamic-titles) configuration.
+Median allows you to configure this user experience easily by assigning individual pages or groups of pages to a Level by creating rules. When clicking a link to a page that has been assigned a higher level, the link will open in a new window within the app. The top navigation bar will show a **Back** button on the left to allow easy navigation to the lower level page even if the user has navigated elsewhere in that current level. The top navigation bar shows the page name in the center. You can change it with [dynamic titles](/docs/dynamic-titles).
 
 See below for an example.
 
@@ -23,13 +23,13 @@ See below for an example.
 <Warning>
   **Navigation history**
 
-When a page that is assigned a higher level opens in a new window within your app, it will not have the navigation history of the prior page. This means functionality such as swipe gestures will only take the user back to the originally opened URL for that window.
+When a page that is assigned a higher level opens in a new window within your app, it won't have the navigation history of the prior page. This means functionality such as swipe gestures will only take the user back to the originally opened URL for that window.
 
 </Warning>
 
-## Defining a navigation hierarchy for auto new windows
+## Define a navigation hierarchy for auto new windows
 
-You may define the navigation hierarchy for your app at build time within your app configuration or alternatively at run time from your website via the JavaScript Bridge.
+You may define the navigation hierarchy for your app at build time within your app configuration or alternatively at run time from your website via the Median JavaScript Bridge.
 
 ### App configuration
 
@@ -44,13 +44,13 @@ Auto new windows will load the new page in a new webview, and requires a full pa
 
 ### JavaScript Bridge
 
-Auto new windows can be set dynamically from your website using the Median JavaScript Bridge. A default auto new windows setting can be defined in App Studio that is then overwritten dynamically as required. Or alternatively, the configuration can be left blank in App Studio and the auto new windows configuration set by your website.
+You can also set auto new windows rules at runtime from your website with the JavaScript Bridge. Set default rules in Median App Studio and override them from your website as needed. Or leave them blank in App Studio and set all the rules from your website.
 
 To configure auto new windows settings, define your navigation levels structure as a JSON object and run the following command:
 
 <MedianLogo />
 <CodeGroup>
-  ```javascript JavaScript
+  ```javascript Set
   var autoNewWindowsRules = {
       active: true,
       persist: true,
@@ -63,9 +63,19 @@ To configure auto new windows settings, define your navigation levels structure 
       }]
   };
 
-  median.navigationLevels.set(autoNewWindowsRules);
+  if (typeof median !== 'undefined') {
+    median.navigationLevels.set(autoNewWindowsRules);
+  }
+  ```
+
+  ```javascript Revert
+  if (typeof median !== 'undefined') {
+    median.navigationLevels.set({persist: true});
+  }
   ```
 </CodeGroup>
+
+To revert to the `appConfig.json` definition built into your app, run the command in the **Revert** tab.
 
 **Parameters**
 
@@ -76,7 +86,7 @@ To configure auto new windows settings, define your navigation levels structure 
   Set to `true` to save the navigation levels for the next time the app launches. Otherwise, the changes only take effect for the current app session.
 </ParamField>
 <ParamField body="levels" type="object[]">
-  The rules, checked from top to bottom. Leave it out to go back to the rules built into your app, as shown below.
+  The rules, checked from top to bottom. Leave it out to go back to the rules built into your app, as shown in the **Revert** tab.
   <Expandable title="properties">
     <ParamField body="regex" type="string">
       Regular expression matched against the URL of the link.
@@ -86,15 +96,6 @@ To configure auto new windows settings, define your navigation levels structure 
     </ParamField>
   </Expandable>
 </ParamField>
-
-To revert to the appConfig.json definition built into your app, run the following command:
-
-<MedianLogo />
-<CodeGroup>
-  ```javascript JavaScript
-  median.navigationLevels.set({persist: true});
-  ```
-</CodeGroup>
 
 ## Auto new windows demo app
 
@@ -124,25 +125,27 @@ To revert to the appConfig.json definition built into your app, run the followin
 
 ```javascript Set auto new windows
 /* Set auto new windows */
-median.navigationLevels.set({
-  active: true,
-  levels: [{
-    regex: "https://median.dev/auto-new-windows/index.html/?",
-    level: 1
-  }, {
-    regex: "https://median.dev/auto-new-windows/contact.html/?",
-    level: 1
-  }, {
-    regex: "https://median.dev/auto-new-windows/about.html/?",
-    level: 2
-  }],
-  persist:true
-});
+if (typeof median !== 'undefined') {
+  median.navigationLevels.set({
+    active: true,
+    levels: [{
+      regex: "https://median.dev/auto-new-windows/index.html/?",
+      level: 1
+    }, {
+      regex: "https://median.dev/auto-new-windows/contact.html/?",
+      level: 1
+    }, {
+      regex: "https://median.dev/auto-new-windows/about.html/?",
+      level: 2
+    }],
+    persist:true
+  });
+}
 ```
 
 ```javascript Revert auto new windows
 /* Revert auto new windows */
-if (navigator.userAgent.indexOf('median') > -1) {
+if (typeof median !== 'undefined') {
   median.navigationLevels.set({ persist: true });
 }
 ```

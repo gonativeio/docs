@@ -10,7 +10,7 @@ import { DeveloperDemo } from "/snippets/developer-demo.jsx";
 import { McpCallout } from "/snippets/mcp-callout.jsx";
 import { MedianLogo } from "/snippets/median-logo.jsx";
 
-The top navigation bar is only visible if you're using [sidebar navigation](/docs/sidebar-navigation-menu), [auto new windows](/docs/auto-new-windows), the [search form](/docs/search-bar-form), the [refresh button](/docs/refresh-button), or [custom buttons](/docs/add-custom-buttons).
+The top navigation bar is the native bar at the top of the screen, with the page title, menu button, and action buttons such as refresh, share, and custom buttons. It's only visible if you're using [sidebar navigation](/docs/sidebar-navigation-menu), [auto new windows](/docs/auto-new-windows), the [search form](/docs/search-bar-form), the [refresh button](/docs/refresh-button), or [custom buttons](/docs/add-custom-buttons).
 
 <DeveloperDemo path="top-navigation-bar" />
 
@@ -35,7 +35,7 @@ The top navigation bar is only visible if you're using [sidebar navigation](/doc
 ## Frequently asked questions
 
 <AccordionGroup>
-<Accordion title="How do I change the title text in the top navigation bar?">
+<Accordion title="How do I change the title text in the top navigation bar?" id="how-do-i-change-the-title-text-in-the-top-navigation-bar">
   Add the following to each page where you want to set a title.
 
 <MedianLogo />
@@ -45,7 +45,7 @@ The top navigation bar is only visible if you're using [sidebar navigation](/doc
 ```html HTML
 <script>
   function median_library_ready() {
-    median.navigationTitles.setCurrent({ title: "Your Title" });
+    median.navigationTitles.setCurrent({ title: "Your%20Title" });
   }
 </script>
 ```

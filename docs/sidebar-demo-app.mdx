@@ -49,8 +49,10 @@ import { MedianLogo } from "/snippets/median-logo.jsx";
     label: "Sample Javascript",
     url: "javascript:console.log('test')"
   }];
-  median.sidebar.setItems({
-    'items': items
-  });
+  if (typeof median !== 'undefined') {
+    median.sidebar.setItems({
+      'items': items
+    });
+  }
   ```
 </CodeGroup>

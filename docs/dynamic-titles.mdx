@@ -8,7 +8,7 @@ searchable: true
 import { McpCallout } from "/snippets/mcp-callout.jsx";
 import { MedianLogo } from "/snippets/median-logo.jsx";
 
-Configure the text that shows in the top navigation bar, either at build time through your app configuration or at run time through the JavaScript Bridge.
+Configure the text that shows in the top navigation bar, either at build time through your app configuration or at run time through the Median JavaScript Bridge.
 
 <Frame caption="iOS navigation bar example">
   <img alt="iOS top navigation bar showing a page title" src="/images/docs/assets/-MHABc_2IZgrLlHqPfUS/-MHC8SFE1rWpxISQhUwb/-MHCAGZu9i7szcxvXZAX/Screen-Shot-2020-09-14-at-8.12.54-AM.png" />
@@ -20,7 +20,7 @@ Configure the text that shows in the top navigation bar, either at build time th
 
 You may specify text titles or set image display for different URLs in the **Dynamic Titles** options within the **Native Top Navigation Bar** section of App Studio.
 
-For a given URL rule, if "Text" is selected the text provided will be displayed. Otherwise, if "Image" is selected the top nav bar image will be displayed.
+For each URL rule, select **Text** to show the text you enter, or **Image** to show the top navigation bar image.
 
 Rules are prioritized from top to bottom. If no match is found, your app name will be shown.
 
@@ -61,7 +61,7 @@ An example JSON formatting for BooyaFitness.com is provided below:
   ```
 </CodeGroup>
 
-A default navigation title can be defined in the app configuration that is then overwritten dynamically as required. Or alternatively, the configuration can be left blank and all titles set at runtime by your website.
+You can set default titles in your app configuration and override them from your website at runtime. Or leave the configuration blank and set all titles from your website.
 
 <McpCallout task="show a custom title or your logo in the top navigation bar of your mobile app" />
 
@@ -71,22 +71,28 @@ Create your navigation title structure, and then run the `median.navigationTitle
 
 <MedianLogo />
 <CodeGroup>
-  ```javascript JavaScript
+  ```javascript Set
   var menuItems = {
-      active: true,
-      titles: [{
-        showImage: true,
-        regex: '/home'
-     },{
-        title: 'my title',
-        regex: '.*'
-     }]
+    active: true,
+    titles: [
+      { showImage: true, regex: '/home' },
+      { title: 'my title', regex: '.*' }
+    ]
+  };
+
+  if (typeof median !== 'undefined') {
+    median.navigationTitles.set({ persist: true, data: menuItems });
   }
-  median.navigationTitles.set({
-    'persist':true,
-    'data': menuItems});
+  ```
+
+  ```javascript Revert
+  if (navigator.userAgent.indexOf('median') > -1) {
+      median.navigationTitles.set({'persist':true});
+  }
   ```
 </CodeGroup>
+
+To revert the navigation titles to the configuration set at build time, run the command in the **Revert** tab.
 
 **Parameters**
 
@@ -94,7 +100,7 @@ Create your navigation title structure, and then run the `median.navigationTitle
   Set to `true` to save the navigation titles for the next time the app launches. Otherwise, they only take effect for the current session.
 </ParamField>
 <ParamField body="data" type="object">
-  The navigation titles. Leave it out to go back to the titles configured at build time, as shown below.
+  The navigation titles. Leave it out to go back to the titles configured at build time, as shown in the **Revert** tab.
   <Expandable title="properties">
     <ParamField body="active" type="boolean">
       Set to `true` to use these titles.
@@ -116,16 +122,7 @@ Create your navigation title structure, and then run the `median.navigationTitle
   </Expandable>
 </ParamField>
 
-To revert the navigation titles to the configuration set at build time, run the following command:
-
-<MedianLogo />
-<CodeGroup>
-  ```javascript JavaScript
-  if (navigator.userAgent.indexOf('median') > -1) {
-      median.navigationTitles.set({'persist':true});
-  }
-  ```
-</CodeGroup>
+### Set the current page's title
 
 For a one-off setting of the current page's title, URL encode the desired title and run the following command:
 
@@ -138,7 +135,7 @@ For a one-off setting of the current page's title, URL encode the desired title 
   ```
 
 ```html HTML
-<a onclick="gonative.navigationTitles.setCurrent({'title':'Hello%20World'})">Set Current Page's Title</a>
+<a onclick="median.navigationTitles.setCurrent({'title':'Hello%20World'})">Set Current Page's Title</a>
 ```
 </CodeGroup>
 
@@ -151,17 +148,6 @@ For a one-off setting of the current page's title, URL encode the desired title 
 ### Set a title image at runtime
 
 Show an image in place of the title, such as a logo for the signed-in user's organization.
-
-**Parameters**
-
-Pass either `url` or `image`.
-
-<ParamField body="url" type="string">
-  Image URL. The app downloads it, so the server doesn't need to allow cross-origin requests. Relative URLs are resolved against the current page.
-</ParamField>
-<ParamField body="image" type="Blob | string">
-  Image data from your page: a `Blob`, a data URL, or a base64 string.
-</ParamField>
 
 Use a PNG, JPEG, or WebP image. SVG images aren't supported.
 
@@ -181,27 +167,44 @@ Display our demo page in your app to test during development [https://median.dev
 <CodeGroup>
 
 ```javascript URL
-median.navigation
-  .setTitleImage({ url: "https://example.com/images/logo.png" })
-  .catch((error) => console.log(error.code, error.message));
+if (typeof median !== 'undefined') {
+  median.navigation
+    .setTitleImage({ url: "https://example.com/images/logo.png" })
+    .catch((error) => console.log(error.code, error.message));
+}
 ```
 
 ```javascript Blob
-const response = await fetch("/images/logo.png");
-const blob = await response.blob();
+if (typeof median !== 'undefined') {
+  const response = await fetch("/images/logo.png");
+  const blob = await response.blob();
 
-median.navigation
-  .setTitleImage({ image: blob })
-  .catch((error) => console.log(error.code, error.message));
+  median.navigation
+    .setTitleImage({ image: blob })
+    .catch((error) => console.log(error.code, error.message));
+}
 ```
 
 ```javascript Reset
-median.navigation.resetTitleImage();
+if (typeof median !== 'undefined') {
+  median.navigation.resetTitleImage();
+}
 ```
 
 </CodeGroup>
 
 `resetTitleImage()` goes back to the title or image configured at build time.
+
+**Parameters**
+
+Pass either `url` or `image`.
+
+<ParamField body="url" type="string">
+  Image URL. The app downloads it, so the server doesn't need to allow cross-origin requests. Relative URLs are resolved against the current page.
+</ParamField>
+<ParamField body="image" type="Blob | string">
+  Image data from your page: a `Blob`, a data URL, or a base64 string.
+</ParamField>
 
 Both methods return a promise. It resolves when the call succeeds, and rejects with an error object if setting the image fails.
 

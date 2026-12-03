@@ -7,7 +7,7 @@ searchable: true
 
 import { MedianLogo } from "/snippets/median-logo.jsx";
 
-A default tab menu can be defined in the app configuration and can be overwritten dynamically as required. Alternatively, the configuration can be left blank and all tab menus set by the website. The visibility of the tab menu can also be toggled dynamically at runtime.
+Set a default tab menu in Median App Studio, and replace it from your website at runtime with the Median JavaScript Bridge. You can also leave the tab menu empty in App Studio and set all tabs from your website. To show or hide the tab menu at runtime, use the `enabled` parameter of `median.tabNavigation.setTabs()`.
 
 ## Implementation guide
 
@@ -39,6 +39,8 @@ A default tab menu can be defined in the app configuration and can be overwritte
 
 ### Set or change the tab buttons
 
+Call `median.tabNavigation.setTabs()` with a list of tabs to replace the tabs of the [navigation instance](/docs/navigation-instances#change-navigation-at-runtime) that matches the current page.
+
 <MedianLogo />
 <CodeGroup>
   ```javascript JavaScript
@@ -55,7 +57,9 @@ A default tab menu can be defined in the app configuration and can be overwritte
                 "label": "Tab 3",
                 "url": "javascript:console.log('You selected tab 3')"
             }];
-  median.tabNavigation.setTabs({'enabled': true, 'items': tabItems});
+  if (typeof median !== 'undefined') {
+    median.tabNavigation.setTabs({'enabled': true, 'items': tabItems});
+  }
   ```
 </CodeGroup>
 
@@ -84,6 +88,8 @@ A default tab menu can be defined in the app configuration and can be overwritte
 <MedianLogo />
 <CodeGroup>
   ```javascript JavaScript
-  median.tabNavigation.setTabs({'enabled': false});
+  if (typeof median !== 'undefined') {
+    median.tabNavigation.setTabs({'enabled': false});
+  }
   ```
 </CodeGroup>
