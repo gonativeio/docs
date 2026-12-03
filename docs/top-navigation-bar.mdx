@@ -1,18 +1,15 @@
 ---
 title: "Top navigation bar"
 description: "Show a native top navigation bar in your app for the sidebar menu, search, and other buttons, and set its title text from your website."
-keywords: ["top navigation bar", "title bar", "toolbar", "native navigation"]
+keywords: ["top navigation bar", "title bar", "toolbar", "native navigation", "demo app"]
 searchable: true
 ---
 
-import { DeveloperDemo } from "/snippets/developer-demo.jsx";
-
+import { AppetizeEmbed } from "/snippets/appetize-embed.jsx";
 import { McpCallout } from "/snippets/mcp-callout.jsx";
 import { MedianLogo } from "/snippets/median-logo.jsx";
 
 The top navigation bar is the native bar at the top of the screen, with the page title, menu button, and action buttons such as refresh, share, and custom buttons. It's only visible if you're using [sidebar navigation](/docs/sidebar-navigation-menu), [auto new windows](/docs/auto-new-windows), the [search form](/docs/search-bar-form), the [refresh button](/docs/refresh-button), or [custom buttons](/docs/add-custom-buttons).
-
-<DeveloperDemo path="top-navigation-bar" />
 
 <McpCallout task="add buttons to the top navigation bar or change its colors" />
 
@@ -31,6 +28,88 @@ The top navigation bar is the native bar at the top of the screen, with the page
     alt="Android top navigation bar showing The Mobile Daily logo title and a profile button"
   />
 </Frame>
+
+## Try the demo app
+
+Try the top navigation bar in live iOS and Android demo apps, with dynamic titles and a custom icon button. The code behind them is below.
+
+<AppetizeEmbed iosEmbedCode="aapujrjx6goyr2vgottjbkhldy" androidEmbedCode="kt2gxucvu2nf2bc7jtmzzyqkjy" />
+
+<MedianLogo />
+
+<CodeGroup>
+  ```json title="Dynamic title configuration"
+  [
+    {
+      "regex": "https://median.dev/advanced-navigation/index.html",
+      "title": "Home"
+    },
+    {
+      "regex": "https://median.dev/advanced-navigation/contact.html",
+      "title": "Contact Us"
+    },
+    {
+      "regex": "https://median.dev/advanced-navigation/about.html",
+      "title": "About"
+    }
+  ]
+  ```
+
+  ```javascript title="Set dynamic title"
+  if (typeof median !== 'undefined') {
+    median.navigationTitles.set({
+      active: true,
+      titles: [{
+        title: 'Example Title #1',
+        regex: 'https://median.dev/advanced-navigation/index.html'
+      },
+      { title: 'Example Title #2',
+        regex: 'https://median.dev/advanced-navigation/contact.html'
+      },
+      { title: 'Example Title #3',
+        regex: 'https://median.dev/advanced-navigation/about.html'
+      }],
+      persist: true
+    });
+  }
+  ```
+
+  ```javascript title="Set current page title"
+  if (typeof median !== 'undefined') {
+    median.navigationTitles.setCurrent({
+      title: 'Hello%20World'
+    });
+  }
+  ```
+
+  ```javascript Revert dynamic titles
+  if (typeof median !== 'undefined') {
+    median.navigationTitles.set({
+      persist: true
+    });
+  }
+  ```
+
+  ```json title="Custom icon configuration"
+  "navigation": {
+      "actionConfig": {
+        "actionSelection": [{
+          "id": "cartAction",
+          "regex": ".*"
+        }],
+        "actions": [{
+          "items": [{
+            "url": "javascript:console.log('shopping cart clicked');",
+            "icon": "fas fa-shopping-cart",
+            "label": "Shopping Cart"
+          }],
+          "id": "cartAction"
+        }],
+        "active": true
+      }
+  }
+  ```
+</CodeGroup>
 
 ## Frequently asked questions
 

@@ -188,8 +188,7 @@
                   "docs/search-bar-form",
                   "docs/refresh-button",
                   "docs/share-button",
-                  "docs/add-custom-buttons",
-                  "docs/top-nav-bar-demo-app"
+                  "docs/add-custom-buttons"
                 ]
               },
               {
@@ -735,6 +734,10 @@
     {
       "source": "/docs/development-tools",
       "destination": "/docs/debug-tools"
+    },
+    {
+      "source": "/docs/top-nav-bar-demo-app",
+      "destination": "/docs/top-navigation-bar#try-the-demo-app"
     }
   ],
   "integrations": {
