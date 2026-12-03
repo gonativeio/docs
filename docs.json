@@ -735,6 +735,10 @@
     {
       "source": "/docs/development-tools",
       "destination": "/docs/debug-tools"
+    },
+    {
+      "source": "/docs/android-notification-icon",
+      "destination": "/docs/notification-customization#android-icon-requirements"
     }
   ],
   "integrations": {
