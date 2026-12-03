@@ -1,9 +1,19 @@
 ---
 title: "Apple In-App Purchases"
 description: "Sell digital goods and subscriptions on iOS with Apple In-App Purchases, verify purchases on your server or on-device, and restore them."
-keywords: ["Apple In-App Purchases", "IAP", "StoreKit", "App Store Server API", "receipt validation", "subscriptions"]
+keywords:
+  [
+    "Apple In-App Purchases",
+    "IAP",
+    "StoreKit",
+    "App Store Server API",
+    "receipt validation",
+    "subscriptions",
+  ]
 searchable: true
 ---
+
+import { DeveloperDemo } from "/snippets/developer-demo.jsx";
 
 import { MedianLogo } from "/snippets/median-logo.jsx";
 
@@ -20,12 +30,7 @@ In-app purchases provide additional channels to monetize your app. iOS contains 
 
 Generally, if your app accepts payment for any digital goods or memberships, Apple’s App Store Guidelines require you to accept in-app purchases as the only payment method within your mobile app.
 
-<Check>
-**Developer Demo**
-
-Display our demo page in your app to test during development [https://median.dev/iap](https://median.dev/iap)
-
-</Check>
+<DeveloperDemo path="iap" />
 
 Median's Apple App Store in-app purchase flow has these steps:
 
@@ -140,12 +145,12 @@ When a user decides to purchase an IAP, run the JavaScript function:
     console.log(error);
   }
 
-//Or via a promise
-median.iap.purchase({'productID': 'product_id'}).then(function(purchasesData){
-  console.log(purchasesData);
-    }).catch(function(error){
-      console.log(error);
-    });
+  //Or via a promise
+  median.iap.purchase({'productID': 'product_id'}).then(function(purchasesData){
+    console.log(purchasesData);
+  }).catch(function(error){
+    console.log(error);
+  });
 ```
 </CodeGroup>
 
@@ -330,7 +335,7 @@ To restore purchases, run the JavaScript function:
 <MedianLogo />
 <CodeGroup>
   ```javascript JavaScript 
-  median.iap.restorePurchases();
+  median.iap.restorePurchases(); 
   ```
 </CodeGroup>
 

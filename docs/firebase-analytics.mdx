@@ -12,6 +12,8 @@ keywords:
 searchable: true
 ---
 
+import { DeveloperDemo } from "/snippets/developer-demo.jsx";
+
 import { McpCallout } from "/snippets/mcp-callout.jsx";
 import { MedianLogo } from "/snippets/median-logo.jsx";
 
@@ -33,12 +35,7 @@ Google Firebase Analytics provides insights into user behavior within your app, 
 - [ ] `google-services.json` (Android) and `GoogleService-Info.plist` (iOS) from Firebase after app registration
 - [ ] Plugin enabled in App Studio (Native Plugins > Google Firebase Analytics)
 
-<Check>
-**Developer Demo**
-
-Display our demo page in your app to test during development [https://median.dev/firebase-analytics/](https://median.dev/firebase-analytics/)
-
-</Check>
+<DeveloperDemo path="firebase-analytics" />
 
 ## Implementation guide
 
@@ -171,8 +168,8 @@ Set default event parameters logged alongside other information for log event.
 <MedianLogo />
 <CodeGroup>
   ```javascript JavaScript
-  median.firebaseAnalytics.event.defaultEventParameters(data); //data is an
-  object of key-value pairs converted into bundle params 
+  // data is an object of key-value pairs converted into bundle params
+  median.firebaseAnalytics.event.defaultEventParameters(data);
   ```
 </CodeGroup>
 
@@ -294,9 +291,15 @@ Log remove from cart events
 **Note:** `ProductItem` may include the following fields. All fields are optional though it is recommended to provide at least an `item_id` or `item_name`.
 
 <CodeGroup>
-  ```java ProductItem String item_id String item_name String item_category
-  String item_variant String item_brand String item_list_name String
-  item_list_id double price 
+  ```java ProductItem
+  String item_id
+  String item_name
+  String item_category
+  String item_variant
+  String item_brand
+  String item_list_name
+  String item_list_id
+  double price
   ```
 </CodeGroup>
 

@@ -5,6 +5,7 @@ keywords: ["deep linking", "Universal Links", "App Links", "Web Credentials", "p
 searchable: true
 ---
 
+import { DeveloperDemo } from "/snippets/developer-demo.jsx";
 import { McpCallout } from "/snippets/mcp-callout.jsx";
 
 **Universal Links** (iOS) and **App Links** (Android), often grouped as **deep links**, let `http://` and `https://` URLs open in your Median app instead of the mobile browser when users tap them in email, SMS, or other apps. When configured, they provide a smoother, more native experience.
@@ -13,14 +14,9 @@ Enable Universal Links, App Links, and optional URL schemes in Median App Studio
 
 **Web Credentials** (iOS only) lets your app offer the passwords and passkeys that users saved for your website, so they can sign in without typing them again.
 
-<Check>
-**Developer Demo**
-
-Display our demo page in your app to test during development [https://median.dev/deep-linking/](https://median.dev/deep-linking/)
-
-After setup, validate your implementation using the [Deep Linking Validator](/docs/deep-linking-validator).
-
-</Check>
+<DeveloperDemo path="deep-linking">
+  After setup, validate your implementation using the [Deep Linking Validator](/docs/deep-linking-validator).
+</DeveloperDemo>
 
 ## How deep linking works
 
