@@ -2,12 +2,14 @@
 title: "Sidebar navigation"
 description: "Add a native slide-out sidebar menu to your app, and configure its items in App Studio or update them at runtime with the JavaScript Bridge."
 keywords:
-  ["sidebar navigation", "sidebar menu", "slide-out menu", "native navigation"]
+  ["sidebar navigation", "sidebar menu", "slide-out menu", "native navigation", "demo app"]
 searchable: true
 ---
 
+import { AppetizeEmbed } from "/snippets/appetize-embed.jsx";
 import { DeveloperDemo } from "/snippets/developer-demo.jsx";
 import { McpCallout } from "/snippets/mcp-callout.jsx";
+import { MedianLogo } from "/snippets/median-logo.jsx";
 
 The sidebar navigation menu is a native slide-out menu, opened from the top navigation bar, that gives users quick access to the main sections of your app. Set up the menu items in Median App Studio with the [Sidebar Visual Editor](/docs/sidebar-configuration), or update them at runtime with the [Median JavaScript Bridge](/docs/dynamic-menu-items).
 
@@ -31,3 +33,56 @@ The sidebar navigation menu is a native slide-out menu, opened from the top navi
     />
   </Frame>
 </Columns>
+
+## Try the demo app
+
+Try the sidebar menu in live iOS and Android demo apps. The configuration and JavaScript Bridge code behind them is below.
+
+<AppetizeEmbed iosEmbedCode="zpdex7hyxmto47hj6qkw4h5jwu" androidEmbedCode="g5agscwho2yaqwlvciiwbydz44" />
+
+<MedianLogo />
+
+<CodeGroup>
+  ```json Sidebar navigation menu configuration
+  [
+    {
+      "subLinks": [],
+      "label": "Sample Contact",
+      "url": "https://median.dev/sidebar-tab-demo/contact.html"
+    },
+    {
+      "subLinks": [],
+      "label": "Sample About",
+      "url": "https://median.dev/sidebar-tab-demo/about.html"
+    }
+  ]
+  ```
+
+  ```javascript Set sidebar menu items
+  var items = [{
+    label: "Google",
+    url: "https://google.com",
+    icon: "fab fa-google"
+  }, {
+    label: "Sample Grouping",
+    isGrouping: true,
+    subLinks: [{
+      label: "Apple",
+      url: "https://apple.com",
+      icon: "fab fa-apple" // optional
+    }, {
+      label: "Google",
+      url: "https://google.com",
+      icon: "fab fa-google" // optional
+    }]
+  }, {
+    label: "Sample Javascript",
+    url: "javascript:console.log('test')"
+  }];
+  if (typeof median !== 'undefined') {
+    median.sidebar.setItems({
+      'items': items
+    });
+  }
+  ```
+</CodeGroup>

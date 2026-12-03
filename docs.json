@@ -196,8 +196,7 @@
                 "root": "docs/sidebar-navigation-menu",
                 "pages": [
                   "docs/sidebar-configuration",
-                  "docs/dynamic-menu-items",
-                  "docs/sidebar-demo-app"
+                  "docs/dynamic-menu-items"
                 ]
               },
               {
@@ -207,8 +206,7 @@
                   "docs/selecting-tabs",
                   "docs/tab-configuration",
                   "docs/dynamic-tab-menu",
-                  "docs/localized-tab-menu",
-                  "docs/bottom-tab-demo-app"
+                  "docs/localized-tab-menu"
                 ]
               },
               "docs/custom-icons",
@@ -738,6 +736,14 @@
     {
       "source": "/docs/top-nav-bar-demo-app",
       "destination": "/docs/top-navigation-bar#try-the-demo-app"
+    },
+    {
+      "source": "/docs/sidebar-demo-app",
+      "destination": "/docs/sidebar-navigation-menu#try-the-demo-app"
+    },
+    {
+      "source": "/docs/bottom-tab-demo-app",
+      "destination": "/docs/bottom-tab-bar#try-the-demo-app"
     }
   ],
   "integrations": {
