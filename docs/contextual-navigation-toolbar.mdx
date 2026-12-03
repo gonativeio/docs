@@ -28,10 +28,14 @@ By default, the toolbar appears whenever a page exists in the webview history. T
 
 ## Visual toolbar example
 
-|                                       |                                                       |
-| ------------------------------------- | ----------------------------------------------------- |
-| ![iOS toolbar with a Back button](/images/docs/532413a-back-ss.png) | ![iOS toolbar with Back, Refresh, and Forward buttons](/images/docs/e0e6c71-back-refresh-forward-ss.png) |
-| Back button                           | Back, Refresh, and Forward buttons                    |
+<Columns cols={2}>
+  <Frame caption="Back button">
+    <img src="/images/docs/532413a-back-ss.png" alt="iOS toolbar with a Back button" />
+  </Frame>
+  <Frame caption="Back, Refresh, and Forward buttons">
+    <img src="/images/docs/e0e6c71-back-refresh-forward-ss.png" alt="iOS toolbar with Back, Refresh, and Forward buttons" />
+  </Frame>
+</Columns>
 
 ## Configuration
 
@@ -195,7 +199,7 @@ Conditions for toolbar display:
   "items": [
     {
       "system": "back",
-      "title": "背部",
+      "title": "返回",
       "titleType": "customText",
       "visibility": "allPages",
       "urlRegex": [
@@ -219,7 +223,7 @@ Conditions for toolbar display:
     {
       "system": "forward",
       "enabled": false,
-      "title": "向前",
+      "title": "前进",
       "titleType": "customText",
       "visibility": "allPages",
       "urlRegex": [
