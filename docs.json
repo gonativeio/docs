@@ -243,6 +243,7 @@
                   "docs/notification-customization",
                   "docs/handling-notifications-taps",
                   "docs/in-app-messages",
+                  "docs/onesignal-events",
                   "docs/onesignal-legacy-mode"
                 ]
               },
