@@ -1,0 +1,195 @@
+---
+title: "OneSignal custom events"
+sidebarTitle: "Custom events"
+description: "Send OneSignal custom events from your web app with the JavaScript Bridge to trigger Journeys, build segments, and measure conversions."
+keywords:
+  [
+    "OneSignal",
+    "custom events",
+    "trackEvent",
+    "event tracking",
+    "Journeys",
+    "conversion metrics",
+    "segmentation",
+  ]
+searchable: true
+---
+
+import { MedianLogo } from "/snippets/median-logo.jsx";
+
+A custom event is a named action a user takes in your app, such as completing a purchase, finishing onboarding, or abandoning a cart. Send these events from your web content to OneSignal with the Median JavaScript Bridge, and use them in OneSignal to start Journeys, build segments, personalize messages, and measure conversions.
+
+Unlike [data tags](/docs/identifying-targeting-users#segmenting-with-data-tags), which store the user's current state, events record that something happened at a point in time. You can send the same event many times, and each one is kept with its own properties.
+
+## How custom events work
+
+1. Your web content calls `median.onesignal.trackEvent()` when the user does something you want to measure.
+2. The SDK attaches the event to the current OneSignal user. If you've called `login()`, that's the user with your External ID. Otherwise it's the anonymous user for that device.
+3. The event appears in your OneSignal dashboard, ready to use in Journeys, segments, message personalization, and conversion metrics.
+
+## Track an event
+
+Call `median.onesignal.trackEvent()` with an event name and, optionally, an object of properties:
+
+<MedianLogo />
+<CodeGroup>
+
+```javascript With properties
+median.onesignal.trackEvent({
+  name: "purchase_completed",
+  properties: {
+    order: {
+      id: "A-1",
+      total: 49.99,
+      items: ["sku1", "sku2"],
+    },
+  },
+});
+```
+
+```javascript Name only
+median.onesignal.trackEvent({ name: "onboarding_completed" });
+```
+
+</CodeGroup>
+
+**Parameters**
+
+<ParamField body="name" type="string" required>
+  The event name, for example `purchase_completed`. See [Naming
+  events](#naming-events).
+</ParamField>
+<ParamField body="properties" type="object">
+  Details about the event. Values can be strings, numbers, booleans, `null`,
+  arrays, or nested objects.
+</ParamField>
+<ParamField body="callback" type="string | function">
+  A function to call when the app has processed the request. Leave it out to use
+  the returned promise instead.
+</ParamField>
+
+<Info>
+  **Reserved property key**
+
+The OneSignal SDK adds device data to every event under the `os_sdk` key, for example `os_sdk.device_type`. Don't use `os_sdk` as one of your own property keys. You can use the values OneSignal adds when you build segments and Journeys.
+
+</Info>
+
+### Confirm the event was sent
+
+`trackEvent()` returns a promise, so you can wait for the app to process the request before moving on:
+
+<MedianLogo />
+<CodeGroup>
+
+```javascript Promise
+median.onesignal
+  .trackEvent({ name: "cart_updated", properties: { item_count: 3 } })
+  .then(function (result) {
+    console.log("Event sent", result);
+  });
+```
+
+```javascript Callback
+function onEventTracked(result) {
+  console.log("Event sent", result);
+}
+
+median.onesignal.trackEvent({
+  name: "cart_updated",
+  properties: { item_count: 3 },
+  callback: onEventTracked,
+});
+```
+
+</CodeGroup>
+
+### Track events only inside the app
+
+The `median` object only exists when your site runs inside your Median app. Guard the call so the same code works in a regular browser:
+
+<MedianLogo />
+<CodeGroup>
+
+```javascript JavaScript
+function trackPurchase(order) {
+  if (typeof median !== "undefined") {
+    median.onesignal.trackEvent({
+      name: "purchase_completed",
+      properties: { order: order },
+    });
+  }
+}
+```
+
+</CodeGroup>
+
+If you need to send an event as soon as a page loads, call it from `median_library_ready()` so the JavaScript Bridge is available first:
+
+<MedianLogo />
+<CodeGroup>
+
+```javascript JavaScript
+function median_library_ready() {
+  median.onesignal.trackEvent({ name: "pricing_page_viewed" });
+}
+```
+
+</CodeGroup>
+
+## Naming events
+
+OneSignal limits how many distinct event names an app can have, so plan your names before you ship:
+
+- Use a consistent, readable format such as `object_action` in snake_case: `purchase_completed`, `cart_updated`, `trial_started`.
+- Put variable details in `properties`, not in the name. Send `purchase_completed` with `{ "plan": "pro" }`, not `purchase_completed_pro`.
+- Don't include personal data, such as email addresses or names, in event names.
+
+See OneSignal's [event name limits](https://documentation.onesignal.com/docs/en/custom-events) for the current limit and how to delete names you no longer use.
+
+## Custom events or data tags
+
+Both send user data to OneSignal from the JavaScript Bridge. Use the one that matches what you're recording.
+
+| Use                                                        | When you want to                                                                               | Example                                   |
+| ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| Custom events (`trackEvent`)                               | Record that something happened, trigger a Journey right away, or measure conversions over time | `purchase_completed` with order details   |
+| [Data tags](/docs/identifying-targeting-users) (`setTags`) | Store the user's current state or preferences, which you overwrite when they change            | `plan: "pro"`, `newsletter: "subscribed"` |
+
+OneSignal recommends custom events over tags in most cases. See [Tags vs Custom Events](https://documentation.onesignal.com/docs/en/custom-events#tags-vs-custom-events) in the OneSignal docs.
+
+## Testing checklist
+
+- [ ] Open [https://median.dev/onesignal](https://median.dev/onesignal) in your app and tap **Track Event** and **Track Event (no properties)** in the **Custom Events** section.
+- [ ] In the OneSignal dashboard, go to **Data → Events & conversions** and select **Refresh**. The page doesn't refresh on its own.
+- [ ] Confirm your event names and properties appear as expected.
+- [ ] Sign in to your app so `login()` runs, send an event, and check that it appears on that user's profile under **Activity Timeline → Custom Events**. This can take up to 5 minutes.
+- [ ] Confirm the code doesn't throw errors when your site is opened in a regular browser.
+
+## Troubleshooting
+
+<AccordionGroup>
+<Accordion title="Events don't appear in the OneSignal dashboard" id="events-dont-appear-in-the-onesignal-dashboard">
+
+- Check that your OneSignal account is on a paid plan.
+- Check that the call runs inside the app, not a regular browser. Add a `console.log` before the call to confirm it runs.
+- Rebuild your app if you added the OneSignal plugin or updated it recently.
+- On the **Events & conversions** page, select **Refresh** after sending new events.
+
+</Accordion>
+<Accordion title="Events appear on the Events page but not on the user's profile" id="events-appear-on-the-events-page-but-not-on-the-users-profile">
+
+OneSignal shows new events on the **Events & conversions** page first. They can take up to 5 minutes to appear under the user's **Activity Timeline**. Wait a few minutes and reload the profile.
+
+</Accordion>
+<Accordion title="Events are linked to the wrong user, or to an anonymous user" id="events-are-linked-to-the-wrong-user-or-to-an-anonymous-user">
+
+Events are attached to whichever user is current when you call `trackEvent()`. Call `login()` with your External ID as soon as the user signs in, before you track events for them, and call `logout()` when they sign out. See [Signing users in and out](/docs/identifying-targeting-users#signing-users-in-and-out).
+
+</Accordion>
+<Accordion title="A new event name is rejected" id="a-new-event-name-is-rejected">
+
+Your app may have reached OneSignal's limit on distinct event names. Delete names you no longer use in the OneSignal dashboard, and move variable details from names into properties. See [Naming events](#naming-events).
+
+</Accordion>
+</AccordionGroup>
