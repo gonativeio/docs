@@ -14,7 +14,7 @@ This page explains what moved where and how existing apps were converted. To lea
 
 ## Where your settings are now
 
-Previously, App Studio had a separate tab for each component: Top Navigation Bar, Sidebar Navigation, Bottom Tab Bar, and Contextual Navigation Toolbar. Each tab held that component's items, its styling, and its own rules for changing it on certain pages.
+Previously, Median App Studio had a separate tab for each component: Top Navigation Bar, Sidebar Navigation, Bottom Tab Bar, and Contextual Navigation Toolbar. Each tab held that component's items, its styling, and its own rules for changing it on certain pages.
 
 Now everything is under **Native Navigation**:
 
@@ -35,17 +35,17 @@ Your app was converted automatically the first time it was opened in App Studio 
 <Warning>
   **Check your navigation after the conversion**
 
-Open **Native Navigation**, compare it with how your app behaved before, and create an instance for any rule that's missing. See [Matching pages](/docs/native-navigation-overview#matching-pages) for the pattern syntax.
+Open **Native Navigation**, compare it with how your app behaved before, and create an instance for any rule that's missing. See [Matching pages](/docs/navigation-instances#matching-pages) for the pattern syntax.
 
 </Warning>
 
 <AccordionGroup>
-  <Accordion title="Haven't opened your app since the change?" icon="clock">
+  <Accordion title="Haven't opened your app since the change?" id="havent-opened-your-app-since-the-change">
     Open it in App Studio once before your next build, so the conversion runs.
   </Accordion>
   <Accordion
     title="Restoring a backup from before the change?"
-    icon="clock-rotate-left"
+    id="restoring-a-backup-from-before-the-change"
   >
     Backups are converted the same way when you restore them. Check your
     navigation afterward, as described above.
@@ -87,6 +87,6 @@ Check your rules under **Link Handling** and recreate any that are missing.
   still use regular expressions. Only rules configured in App Studio changed.
 </Note>
 
-## JavaScript Bridge
+## Median JavaScript Bridge
 
 JavaScript Bridge methods that change navigation at runtime, such as `median.sidebar.setItems()` and `median.tabNavigation.setTabs()`, now change the items of the matching instance. See [Change navigation at runtime](/docs/navigation-instances#change-navigation-at-runtime) for how long those changes last. To change one instance at a time, use the [`median.navigation` methods](/docs/navigation-runtime-api).

@@ -45,7 +45,7 @@ Your app must use [navigation instances](/docs/navigation-instances), otherwise 
   Page to open when the user taps the item. Can be an absolute URL, a relative URL, or a `javascript:` URL. Not needed for a top bar item with `system`.
 </ParamField>
 <ParamField body="icon" type="string">
-  Icon name, from the same icons App Studio uses, for example `fas fa-house`.
+  Icon name, from the same icons Median App Studio uses, for example `fas fa-house`.
 </ParamField>
 <ParamField body="inactiveIcon" type="string">
   Icon shown when the tab isn't selected. Bottom tab bar only.
@@ -139,26 +139,6 @@ median.navigation
 
 ### Set the top bar color
 
-**Parameters**
-
-<ParamField body="color" type="string" required>
-  Background color as `#RRGGBB` or `#AARRGGBB`.
-</ParamField>
-<ParamField body="colorDark" type="string">
-  Background color used in dark mode, in the same format. Defaults to `color`.
-</ParamField>
-<ParamField body="textColor" type="string">
-  Color of the title text and the bar's buttons, in the same format. If you leave it out, the bar keeps the text color your app was built with.
-</ParamField>
-<ParamField body="textColorDark" type="string">
-  Text and button color used in dark mode. Defaults to `textColor`.
-</ParamField>
-<ParamField body="instanceId" type="string">
-  The instance to change. Defaults to the instance that matches the current page.
-</ParamField>
-
-The text color doesn't change the status bar text, a title image, or the bottom tab bar.
-
 <MedianLogo />
 <CodeGroup>
 
@@ -179,6 +159,26 @@ median.navigation
 ```
 
 </CodeGroup>
+
+**Parameters**
+
+<ParamField body="color" type="string" required>
+  Background color as `#RRGGBB` or `#AARRGGBB`.
+</ParamField>
+<ParamField body="colorDark" type="string">
+  Background color used in dark mode, in the same format. Defaults to `color`.
+</ParamField>
+<ParamField body="textColor" type="string">
+  Color of the title text and the bar's buttons, in the same format. If you leave it out, the bar keeps the text color your app was built with.
+</ParamField>
+<ParamField body="textColorDark" type="string">
+  Text and button color used in dark mode. Defaults to `textColor`.
+</ParamField>
+<ParamField body="instanceId" type="string">
+  The instance to change. Defaults to the instance that matches the current page.
+</ParamField>
+
+The text color doesn't change the status bar text, a title image, or the bottom tab bar.
 
 ### Replace the top bar items
 

@@ -1,22 +1,15 @@
 ---
 title: "Top navigation bar"
 description: "Show a native top navigation bar in your app for the sidebar menu, search, and other buttons, and set its title text from your website."
-keywords: ["top navigation bar", "title bar", "toolbar", "native navigation"]
+keywords: ["top navigation bar", "title bar", "toolbar", "native navigation", "demo app"]
 searchable: true
 ---
 
-import { DeveloperDemo } from "/snippets/developer-demo.jsx";
-
+import { AppetizeEmbed } from "/snippets/appetize-embed.jsx";
 import { McpCallout } from "/snippets/mcp-callout.jsx";
 import { MedianLogo } from "/snippets/median-logo.jsx";
 
-The top navigation bar is only visible if you're using [sidebar navigation](/docs/sidebar-navigation-menu), [auto new windows](/docs/auto-new-windows), the [search form](/docs/search-bar-form), the [refresh button](/docs/refresh-button), or [custom buttons](/docs/add-custom-buttons).
-
-<DeveloperDemo path="top-navigation-bar" />
-
-<McpCallout task="add buttons to the top navigation bar or change its colors" />
-
-## Example
+The top navigation bar is the native bar at the top of the screen, with the page title, menu button, and action buttons such as refresh, share, and custom buttons. It's only visible if you're using [sidebar navigation](/docs/sidebar-navigation-menu), [auto new windows](/docs/auto-new-windows), the [search form](/docs/search-bar-form), the [refresh button](/docs/refresh-button), or [custom buttons](/docs/add-custom-buttons).
 
 <Frame caption="iOS top navigation bar">
   <img
@@ -32,11 +25,118 @@ The top navigation bar is only visible if you're using [sidebar navigation](/doc
   />
 </Frame>
 
+<McpCallout task="add buttons to the top navigation bar or change its colors" />
+
+## Set up top navigation bar
+
+<Columns cols={2}>
+  <Card title="Dynamic titles" icon="heading" href="/docs/dynamic-titles">
+    Set the text or image in your app's top navigation bar per URL, at build time in App Studio or at runtime with the JavaScript Bridge.
+  </Card>
+  <Card title="Auto new windows" icon="window-restore" href="/docs/auto-new-windows">
+    Open pages in new windows with a Back button for multi-level navigation, configured in App Studio or at runtime with the JavaScript Bridge.
+  </Card>
+  <Card title="Search form" icon="magnifying-glass" href="/docs/search-bar-form">
+    Add a native search button and search form to the top navigation bar that sends search terms to your website's search URL.
+  </Card>
+  <Card title="Refresh button" icon="rotate-right" href="/docs/refresh-button">
+    Add a refresh button to the native top navigation bar so users can reload the current page, on all pages or only on specific URLs.
+  </Card>
+  <Card title="Share button" icon="share-nodes" href="/docs/share-button">
+    Add a native Share button to the top navigation bar so users can share the current page with the iOS or Android share menu.
+  </Card>
+  <Card title="Custom buttons" icon="square-plus" href="/docs/add-custom-buttons">
+    Add custom icon buttons to your app's top native navigation.
+  </Card>
+</Columns>
+
+## Try the demo app
+
+Try the top navigation bar in live iOS and Android demo apps, with dynamic titles and a custom icon button. The code behind them is below.
+
+<AppetizeEmbed iosEmbedCode="aapujrjx6goyr2vgottjbkhldy" androidEmbedCode="kt2gxucvu2nf2bc7jtmzzyqkjy" />
+
+<MedianLogo />
+
+<CodeGroup>
+  ```json title="Dynamic title configuration"
+  [
+    {
+      "regex": "https://median.dev/advanced-navigation/index.html",
+      "title": "Home"
+    },
+    {
+      "regex": "https://median.dev/advanced-navigation/contact.html",
+      "title": "Contact Us"
+    },
+    {
+      "regex": "https://median.dev/advanced-navigation/about.html",
+      "title": "About"
+    }
+  ]
+  ```
+
+  ```javascript title="Set dynamic title"
+  if (typeof median !== 'undefined') {
+    median.navigationTitles.set({
+      active: true,
+      titles: [{
+        title: 'Example Title #1',
+        regex: 'https://median.dev/advanced-navigation/index.html'
+      },
+      { title: 'Example Title #2',
+        regex: 'https://median.dev/advanced-navigation/contact.html'
+      },
+      { title: 'Example Title #3',
+        regex: 'https://median.dev/advanced-navigation/about.html'
+      }],
+      persist: true
+    });
+  }
+  ```
+
+  ```javascript title="Set current page title"
+  if (typeof median !== 'undefined') {
+    median.navigationTitles.setCurrent({
+      title: 'Hello%20World'
+    });
+  }
+  ```
+
+  ```javascript Revert dynamic titles
+  if (typeof median !== 'undefined') {
+    median.navigationTitles.set({
+      persist: true
+    });
+  }
+  ```
+
+  ```json title="Custom icon configuration"
+  "navigation": {
+      "actionConfig": {
+        "actionSelection": [{
+          "id": "cartAction",
+          "regex": ".*"
+        }],
+        "actions": [{
+          "items": [{
+            "url": "javascript:console.log('shopping cart clicked');",
+            "icon": "fas fa-shopping-cart",
+            "label": "Shopping Cart"
+          }],
+          "id": "cartAction"
+        }],
+        "active": true
+      }
+  }
+  ```
+</CodeGroup>
+
 ## Frequently asked questions
 
 <AccordionGroup>
-<Accordion title="How do I change the title text in the top navigation bar?">
-  Add the following to each page where you want to set a title.
+<Accordion title="How do I change the title text in the top navigation bar?" id="how-do-i-change-the-title-text-in-the-top-navigation-bar">
+  Change this from your website using the Median JavaScript Bridge. Here's an example snippet:
 
 <MedianLogo />
 
@@ -45,15 +145,34 @@ The top navigation bar is only visible if you're using [sidebar navigation](/doc
 ```html HTML
 <script>
   function median_library_ready() {
-    median.navigationTitles.setCurrent({ title: "Your Title" });
+    median.navigationTitles.setCurrent({ title: "Your%20Title" });
   }
 </script>
 ```
 
   </CodeGroup>
 
-For more details, see [dynamic titles](/docs/dynamic-titles).
+See [Dynamic titles](/docs/dynamic-titles).
 
 </Accordion>
 
+  <Accordion title="Can I show my logo instead of the page title?" id="can-i-show-my-logo-instead-of-the-page-title">
+    Yes. You can show an image, such as your logo, in place of the title text. To change it at runtime, for example to show the logo of the signed-in user's organization, call `median.navigation.setTitleImage()` from your website. See [Top navigation bar and sidebar menu](/docs/navigation-logos) and [Dynamic titles](/docs/dynamic-titles).
+  </Accordion>
+
+  <Accordion title="Can I show different buttons on different pages?" id="can-i-show-different-buttons-on-different-pages">
+    Yes. Create a navigation instance for those pages, and set the buttons in its **Top Navbar**. You can also change the buttons at runtime with the JavaScript Bridge. See [Native navigation instances](/docs/navigation-instances).
+  </Accordion>
+
+  <Accordion title="Can a button run JavaScript instead of page navigation?" id="can-a-button-run-javascript-instead-of-page-navigation">
+    Yes. Set the button's URL to a `javascript:` URL, such as `javascript:console.log('Cart tapped')`. Tapping the button then runs that JavaScript instead of opening a page. See [Custom buttons](/docs/add-custom-buttons).
+  </Accordion>
+
+  <Accordion title="Can I change the bar's color at runtime?" id="can-i-change-the-bars-color-at-runtime">
+    Yes. Call `median.navigation.setTopNavBarColor()` from your website to change the bar's background color and, optionally, its title and button colors, including in dark mode. Your app must use navigation instances. See [Change navigation at runtime](/docs/navigation-runtime-api).
+  </Accordion>
+
+  <Accordion title="Can I add a search box?" id="can-i-add-a-search-box">
+    Yes. Add a native search button that opens a search form in the top navigation bar and sends what users type to your website's search URL. See [Search form](/docs/search-bar-form).
+  </Accordion>
 </AccordionGroup>

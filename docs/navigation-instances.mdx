@@ -19,9 +19,9 @@ Native navigation in your app is organized into **instances**. An instance is a 
 
 Every app has at least one instance, which is shown on **All Pages**. Add more instances to change the navigation on specific pages.
 
-<Frame caption="App Studio: Native Navigation">
+<Frame caption="Median App Studio: Native Navigation">
   <img
-    src="/images/docs/63f179f58948817211e019889456520da6fd5003dbc9fb41239263f8dd378979-Screenshot_2026-11-04_at_16.26.46.png"
+    src="/images/docs/docs/native-navigation/default-instance.png"
     alt="The Native Navigation page in App Studio, showing a list of navigation instances"
   />
 </Frame>
@@ -108,7 +108,7 @@ Instances and [link handling rules](/docs/internal-vs-external-links) match page
 
 ## Change navigation at runtime
 
-JavaScript Bridge methods that change navigation, such as [`median.sidebar.setItems()`](/docs/sidebar-navigation-menu), [`median.tabNavigation.setTabs()`](/docs/bottom-tab-bar), and [`median.navigationTitles.set()`](/docs/top-navigation-bar), change the items of the instance that matches the current page.
+Median JavaScript Bridge methods that change navigation, such as [`median.sidebar.setItems()`](/docs/sidebar-navigation-menu), [`median.tabNavigation.setTabs()`](/docs/bottom-tab-bar), and [`median.navigationTitles.set()`](/docs/top-navigation-bar), change the items of the instance that matches the current page.
 
 The change stays in place while the user navigates, including on pages that belong to other instances, until another call replaces it or the app restarts.
 

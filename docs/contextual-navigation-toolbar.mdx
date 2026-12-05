@@ -28,38 +28,43 @@ By default, the toolbar appears whenever a page exists in the webview history. T
 
 ## Visual toolbar example
 
-|                                       |                                                       |
-| ------------------------------------- | ----------------------------------------------------- |
-| ![iOS toolbar with a Back button](/images/docs/532413a-back-ss.png) | ![iOS toolbar with Back, Refresh, and Forward buttons](/images/docs/e0e6c71-back-refresh-forward-ss.png) |
-| Back button                           | Back, Refresh, and Forward buttons                    |
+<Columns cols={2}>
+  <Frame caption="Back button">
+    <img src="/images/docs/532413a-back-ss.png" alt="iOS toolbar with a Back button" />
+  </Frame>
+  <Frame caption="Back, Refresh, and Forward buttons">
+    <img src="/images/docs/e0e6c71-back-refresh-forward-ss.png" alt="iOS toolbar with Back, Refresh, and Forward buttons" />
+  </Frame>
+</Columns>
 
-## Configuration
+## Set up contextual navigation toolbar
 
-### Default configuration
+You turn on the toolbar per [navigation instance](/docs/navigation-instances). It shows on the pages of every instance where **Contextual Navbar** is on. To hide it on some pages, create an instance for those pages, and leave **Contextual Navbar** off.
 
-By default, the toolbar includes a Back button with a text label (\< Back). You can modify this behavior by updating the `navigation` configuration object in `appConfig.json`.
+<Steps>
+  <Step title="In Median App Studio, go to Native Navigation." />
+  <Step title="Click New instance, and give it a name." />
+  <Step title="Under Visibility, choose the pages for this instance, and click Create." />
+  <Step title="Under Components, turn on Contextual Navbar." />
+  <Step title="Click Contextual Navbar to edit the toolbar." />
+  <Step title="Optional: In the preview, tap the middle button, and set Refresh Button to Enabled." />
+  <Step title="Optional: Tap the right button, set Forward Button to Enabled, and choose a Display Mode for its label." />
+</Steps>
 
-### Configuration options
+<Frame caption="App Studio Navigation Editor – Contextual navigation toolbar">
+  <img
+    src="/images/docs/docs/contextual-navigation-toolbar/toolbar-instance.gif"
+    alt="App Studio Native Navigation: creating an instance for all pages, turning on Contextual Navbar, and enabling the Refresh and Forward buttons in the toolbar preview"
+  />
+</Frame>
 
-- Add buttons:
-  - Add a Forward button
-  - Add a Refresh button
-
-- Change toolbar visibility:
-  - Show only when there is a page in history (Default): `"visibilityByBackButton": "backButtonActive"`
-  - Always show regardless of history: `"visibilityByBackButton": "always"`
-
-- Set page-specific visibility:
-  - Show on all pages: `"visibilityByPages": "allPages"`
-  - Show only on specific pages (using URL patterns): `"visibilityByPages": "specificPages"`
-
-- Customize button labels and appearance:
-  - Hide text labels for Back and Forward buttons
-  - Use custom text labels
+The **Back** button is always part of the toolbar. The Refresh and Forward buttons are optional.
 
 <McpCallout task="turn the iOS toolbar on or off and choose its buttons in your mobile app" />
 
-### Dynamic visibility
+## JavaScript Bridge
+
+### Show or hide the toolbar at runtime
 
 The iOS Contextual Navigation Toolbar can be dynamically enabled or disabled using the Median JavaScript Bridge.
 
@@ -87,200 +92,3 @@ Conditions for toolbar display:
 <ParamField body="enabled" type="boolean" required>
   Set to `true` to show the toolbar when the conditions above are met, or `false` to keep it hidden.
 </ParamField>
-
-## Implementation examples
-
-<CodeGroup>
-  ```json Default toolbar
-  /* Default toolbar */
-  "toolbarNavigation": {
-    "enabled": true,
-    "visibilityByPages": "allPages",
-    "visibilityByBackButton": "backButtonActive",
-    "regexes": [
-      {
-      "enabled": true,
-      "regex": ".*"
-      }
-    ],
-    "items": [
-      {
-        "system": "back",
-        "titleType": "defaultText",
-        "visibility": "allPages",
-        "urlRegex": [{ "enabled": true, "regex": ".*" }]
-      },
-      {
-        "system": "refresh",
-        "enabled": false,
-        "visibility": "allPages",
-        "urlRegex": [{ "enabled": true, "regex": ".*" }]
-      },
-      {
-        "system": "forward",
-        "enabled": false,
-        "titleType": "defaultText",
-        "visibility": "allPages",
-        "urlRegex": [{ "enabled": true, "regex": ".*" }]
-      }
-    ]
-  }
-  ```
-
-```json All options
-/* All options */
-"toolbarNavigation": {
-  "enabled": true,
-  "visibilityByPages": "allPages" | "specificPages",
-  "visibilityByBackButton": "backButtonActive" | "always",
-  "regexes": [
-    {
-      "enabled": true | false,
-      "regex": ".*"
-    }
-  ],
-  "items": [
-    {
-      "system": "back",
-      "title": "Back",
-      "titleType": "noText" | "defaultText" | "customText",
-      "visibility": "allPages" | "specificPages",
-      "urlRegex": [
-        {
-          "enabled": true | false,
-          "regex": ".*"
-        }
-      ]
-    },
-    {
-      "system": "refresh",
-      "enabled": false,
-      "visibility": "allPages" | "specificPages",
-      "urlRegex": [
-        {
-          "enabled": true | false,
-          "regex": ".*"
-        }
-      ]
-    },
-    {
-      "system": "forward",
-      "enabled": false,
-      "title": "Forward",
-      "titleType": "noText" | "defaultText" | "customText",
-      "visibility": "allPages" | "specificPages",
-      "urlRegex": [
-        {
-          "enabled": true | false,
-          "regex": ".*"
-        }
-      ]
-    }
-  ]
-}
-```
-
-```json Custom text labels
-/* Example: Custom text labels */
-"toolbarNavigation": {
-  "enabled": true,
-  "visibilityByPages": "allPages",
-  "visibilityByBackButton": "backButtonActive",
-  "regexes": [
-    {
-      "enabled": true,
-      "regex": ".*"
-    }
-  ],
-  "items": [
-    {
-      "system": "back",
-      "title": "背部",
-      "titleType": "customText",
-      "visibility": "allPages",
-      "urlRegex": [
-        {
-          "enabled": true | false,
-          "regex": ".*"
-        }
-      ]
-    },
-    {
-      "system": "refresh",
-      "enabled": false,
-      "visibility": "allPages",
-      "urlRegex": [
-        {
-          "enabled": true | false,
-          "regex": ".*"
-        }
-      ]
-    },
-    {
-      "system": "forward",
-      "enabled": false,
-      "title": "向前",
-      "titleType": "customText",
-      "visibility": "allPages",
-      "urlRegex": [
-        {
-          "enabled": true | false,
-          "regex": ".*"
-        }
-      ]
-    }
-  ]
-}
-```
-
-```json Visible on specific pages
-/* Example: Visible on specific pages */
-/* Visibility based on the first matched regex */
-/* Example: For the URLs matching the first regex (FAQ page),
-	 the toolbar will be hidden (because "enabled": false), while for the URLs
-   matching the second regex (all Median webpages), the toolbar will be
-   visible and so on.
-*/
-"toolbarNavigation": {
-  "enabled": true,
-  "visibilityByPages": "specificPages",
-  "visibilityByBackButton": "always",
-  "regexes": [
-    {
-      "regex": "https://median.co/faq.*",
-      "enabled": false
-    },
-    {
-      "regex": "https://median.co/.*",
-      "enabled": true
-    },
-    {
-      "regex": ".*",
-      "enabled": false
-    }
-  ],
-  "items": [
-    {
-      "system": "back",
-      "titleType": "defaultText",
-      "visibility": "allPages",
-      "urlRegex": [{ "enabled": true, "regex": ".*" }]
-    },
-    {
-      "system": "refresh",
-      "enabled": false,
-      "visibility": "allPages",
-      "urlRegex": [{ "enabled": true, "regex": ".*" }]
-    },
-    {
-      "system": "forward",
-      "enabled": false,
-      "titleType": "defaultText",
-      "visibility": "allPages",
-      "urlRegex": [{ "enabled": true, "regex": ".*" }]
-    }
-  ]
-}
-```
-
-</CodeGroup>

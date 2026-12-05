@@ -8,20 +8,16 @@ keywords:
     "tab bar navigation",
     "native navigation",
     "tabs",
+    "demo app",
   ]
 searchable: true
 ---
 
+import { AppetizeEmbed } from "/snippets/appetize-embed.jsx";
 import { DeveloperDemo } from "/snippets/developer-demo.jsx";
 import { McpCallout } from "/snippets/mcp-callout.jsx";
 
-<DeveloperDemo path="tab-bar-navigation" />
-
-<McpCallout task="add a bottom tab bar to your mobile app" />
-
-## iOS
-
-The iOS implementation follows [Apple's Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/components/navigation-and-search/tab-bars).
+The bottom tab bar is a native menu of tabs along the bottom of the screen that links to the main sections of your app. Set up the tabs in Median App Studio with the [Bottom tab bar Visual Editor](/docs/tab-configuration). To change them from your website at runtime with the Median JavaScript Bridge, see [Dynamic tab menu](/docs/dynamic-tab-menu).
 
 <Frame caption="iOS bottom tab bar">
   <img
@@ -30,13 +26,67 @@ The iOS implementation follows [Apple's Human Interface Guidelines](https://deve
   />
 </Frame>
 
-## Android
-
-The Android implementation follows [Google's Material Design guidelines](https://material.io/components/bottom-navigation).
-
 <Frame caption="Android bottom tab bar">
   <img
     src="/images/docs/6f7811e-bottom-tab-android.png"
     alt="Bottom tab bar menu in an Android app"
   />
 </Frame>
+
+<DeveloperDemo path="tab-bar-navigation" />
+
+<McpCallout task="add a bottom tab bar to your mobile app" />
+
+## Set up bottom tab bar
+
+<Columns cols={2}>
+  <Card title="Selecting tabs" icon="hand-pointer" href="/docs/selecting-tabs">
+    Select or deselect bottom tab bar items from your website with the JavaScript Bridge, or automatically with URL rules.
+  </Card>
+  <Card title="Bottom tab bar Visual Editor" icon="pen-to-square" href="/docs/tab-configuration">
+    Build your bottom tab bar in the Visual Editor and trigger JavaScript commands from tab menu items.
+  </Card>
+  <Card title="Dynamic tab menu" icon="code" href="/docs/dynamic-tab-menu">
+    Select, deselect, set, and hide bottom tab menu items at runtime from your website with the Median JavaScript Bridge.
+  </Card>
+  <Card title="Localized tab menu" icon="language" href="/docs/localized-tab-menu">
+    Translate bottom tab bar labels based on the user's device language with a translation dictionary and the JavaScript Bridge.
+  </Card>
+</Columns>
+
+## Platform guidelines
+
+The iOS implementation follows [Apple's Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/tab-bars). The Android implementation follows [Google's Material Design guidelines](https://material.io/components/bottom-navigation).
+
+## Try the demo app
+
+Try the bottom tab bar in live iOS and Android demo apps.
+
+<AppetizeEmbed
+  iosEmbedCode="6kkgvghch6zgeofhmb4i3u63r4"
+  androidEmbedCode="vlf4jqq3gjern3tzia2ktoyl54"
+/>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Can I highlight a tab when users arrive from a link?" id="can-i-highlight-a-tab-when-users-arrive-from-a-link">
+    Yes. Add URL rules so a tab shows as active on its pages, or call `median.tabNavigation.selectTab()` from your website. See [Selecting tabs](/docs/selecting-tabs).
+  </Accordion>
+
+  <Accordion title="Can I show a badge on a tab, such as a cart count?" id="can-i-show-a-badge-on-a-tab-such-as-a-cart-count">
+    Yes. Call `median.navigation.updateBottomItem()` with a `badge` number. Badges are numbers only, and your app must use navigation instances. See [Change navigation at runtime](/docs/navigation-runtime-api).
+  </Accordion>
+
+  <Accordion title="Can I translate the tab labels?" id="can-i-translate-the-tab-labels">
+    Yes. Set the tabs from your website with labels from a translation dictionary, based on the user's device language. See [Localized tab menu](/docs/localized-tab-menu).
+  </Accordion>
+
+  <Accordion title="Can I hide the tab bar on some pages or at runtime?" id="can-i-hide-the-tab-bar-on-some-pages-or-at-runtime">
+    Yes. To hide it on some pages, create a navigation instance for them and turn off its **Bottom Navbar**. To hide it at runtime, call `median.tabNavigation.setTabs({ enabled: false })`. See [Native navigation instances](/docs/navigation-instances) and [Dynamic tab menu](/docs/dynamic-tab-menu).
+  </Accordion>
+
+  <Accordion title="Does the tab bar work with single-page apps?" id="does-the-tab-bar-work-with-single-page-apps">
+    Yes. If your app doesn't do a full page load when the route changes, call `median.tabNavigation.selectTab()` on each route change so the right tab stays active. See [Selecting tabs](/docs/selecting-tabs).
+  </Accordion>
+</AccordionGroup>

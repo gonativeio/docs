@@ -7,7 +7,7 @@ searchable: true
 
 import { MedianLogo } from "/snippets/median-logo.jsx";
 
-Use tab selection to control which bottom tab bar item appears active in your Median app. Tabs are automatically selected when users tap them, but you can also update the active tab programmatically with the Median JavaScript Bridge or by matching page URLs with tab selection rules.
+Use tab selection to control which bottom tab bar item appears active in your Median app. Your app selects a tab automatically when the user taps it. You can also set the active tab from your website with the Median JavaScript Bridge, or by matching page URLs with tab selection rules.
 
 This is useful when:
 
@@ -26,9 +26,9 @@ For advanced navigation flows, you can control the selected tab in two ways:
 | JavaScript Bridge | Selecting or deselecting tabs from your website code                      |
 | URL rules         | Automatically selecting a tab when the current page URL matches a pattern |
 
-## Implementation guide
+## JavaScript Bridge
 
-### Select tab via JavaScript Bridge
+### Select a tab
 
 Use the Median JavaScript Bridge to select a bottom tab bar item from your website code.
 
@@ -36,7 +36,9 @@ Use the Median JavaScript Bridge to select a bottom tab bar item from your websi
 
 <CodeGroup>
   ```javascript JavaScript
-  median.tabNavigation.selectTab(1);
+  if (typeof median !== 'undefined') {
+    median.tabNavigation.selectTab(1);
+  }
   ```
 </CodeGroup>
 
@@ -50,19 +52,21 @@ Use the Median JavaScript Bridge to select a bottom tab bar item from your websi
   Position of the tab to select, starting at `0`. Pass it as the only argument.
 </ParamField>
 
-#### Deselect all tabs
+### Deselect all tabs
 
 <MedianLogo />
 
 <CodeGroup>
   ```javascript JavaScript
-  median.tabNavigation.deselect();
+  if (typeof median !== 'undefined') {
+    median.tabNavigation.deselect();
+  }
   ```
 </CodeGroup>
 
-### Select tabs using URL rules
+## Select tabs using URL rules
 
-A given page that corresponds to a tab bar button may be opened through other means, for example a link on another page. In this case, you'll want to show that tab bar button as active when the page is displayed, even though there was no click event. To do this, specify a URL pattern in the `regex` field for each tab link defined in your JSON. The tab button is then active whenever a page matching the rule is displayed.
+A user can also open a tab's page another way, for example from a link on another page. To show that tab as active even though the user didn't tap it, add a URL pattern to the tab's `regex` field in your JSON. The tab is then active whenever the app displays a page that matches the pattern.
 
 In the below example we show the "My Account" tab button as active whenever a page under `/account` is displayed within the app.
 
@@ -100,4 +104,4 @@ In the below example we show the "My Account" tab button as active whenever a pa
 - Use URL rules when the active tab should be determined automatically from the current page URL.
 - Use specific URL patterns for each tab to avoid conflicting active states.
 - Test tab selection on both iOS and Android after updating your tab configuration.
-- For single-page apps, update tab selection when the route changes if the app does not perform a full page load.
+- For single-page apps, update tab selection when the route changes if the app doesn't perform a full page load.

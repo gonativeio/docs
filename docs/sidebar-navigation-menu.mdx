@@ -2,20 +2,16 @@
 title: "Sidebar navigation"
 description: "Add a native slide-out sidebar menu to your app, and configure its items in App Studio or update them at runtime with the JavaScript Bridge."
 keywords:
-  ["sidebar navigation", "sidebar menu", "slide-out menu", "native navigation"]
+  ["sidebar navigation", "sidebar menu", "slide-out menu", "native navigation", "demo app"]
 searchable: true
 ---
 
+import { AppetizeEmbed } from "/snippets/appetize-embed.jsx";
 import { DeveloperDemo } from "/snippets/developer-demo.jsx";
 import { McpCallout } from "/snippets/mcp-callout.jsx";
+import { MedianLogo } from "/snippets/median-logo.jsx";
 
-The sidebar navigation menu is a native slide-out menu, opened from the top navigation bar, that gives users quick access to the main sections of your app. Set up the menu items in App Studio with the [Sidebar Visual Editor](/docs/sidebar-configuration), or update them at runtime with the JavaScript Bridge.
-
-<DeveloperDemo path="sidebar-navigation" />
-
-<McpCallout task="add, remove, or reorder the items in the sidebar menu of your mobile app" />
-
-## Sample sidebar menus
+The sidebar navigation menu is a native slide-out menu, opened from the top navigation bar, that gives users quick access to the main sections of your app. Set up the menu items in Median App Studio with the [Sidebar Visual Editor](/docs/sidebar-configuration), or update them at runtime with the [Median JavaScript Bridge](/docs/dynamic-menu-items).
 
 <Columns cols={2}>
   <Frame caption="iOS – sidebar menu">
@@ -31,3 +27,99 @@ The sidebar navigation menu is a native slide-out menu, opened from the top navi
     />
   </Frame>
 </Columns>
+
+<DeveloperDemo path="sidebar-navigation" />
+
+<McpCallout task="add, remove, or reorder the items in the sidebar menu of your mobile app" />
+
+## Set up sidebar
+
+<Columns cols={2}>
+  <Card title="Sidebar Visual Editor" icon="pen-to-square" href="/docs/sidebar-configuration">
+    Build your sidebar menu in the Visual Editor: add labels, URLs, icons, and menu groups, and trigger JavaScript from menu items.
+  </Card>
+  <Card title="Dynamic menu items" icon="code" href="/docs/dynamic-menu-items">
+    Change your app's sidebar menu items from your website's JavaScript at runtime, without rebuilding your app.
+  </Card>
+</Columns>
+
+## Try the demo app
+
+Try the sidebar menu in live iOS and Android demo apps. The configuration and JavaScript Bridge code behind them is below.
+
+<AppetizeEmbed iosEmbedCode="zpdex7hyxmto47hj6qkw4h5jwu" androidEmbedCode="g5agscwho2yaqwlvciiwbydz44" />
+
+<MedianLogo />
+
+<CodeGroup>
+  ```json Sidebar navigation menu configuration
+  [
+    {
+      "subLinks": [],
+      "label": "Sample Contact",
+      "url": "https://median.dev/sidebar-tab-demo/contact.html"
+    },
+    {
+      "subLinks": [],
+      "label": "Sample About",
+      "url": "https://median.dev/sidebar-tab-demo/about.html"
+    }
+  ]
+  ```
+
+  ```javascript Set sidebar menu items
+  var items = [{
+    label: "Google",
+    url: "https://google.com",
+    icon: "fab fa-google"
+  }, {
+    label: "Sample Grouping",
+    isGrouping: true,
+    subLinks: [{
+      label: "Apple",
+      url: "https://apple.com",
+      icon: "fab fa-apple" // optional
+    }, {
+      label: "Google",
+      url: "https://google.com",
+      icon: "fab fa-google" // optional
+    }]
+  }, {
+    label: "Sample Javascript",
+    url: "javascript:console.log('test')"
+  }];
+  if (typeof median !== 'undefined') {
+    median.sidebar.setItems({
+      'items': items
+    });
+  }
+  ```
+</CodeGroup>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Can I show different menu items to signed-in users?" id="can-i-show-different-menu-items-to-signed-in-users">
+    Yes. Call `median.sidebar.setItems()` from your website to replace the menu items at runtime, for example to show "Account" and "Sign out" links after users sign in. See [Dynamic menu items](/docs/dynamic-menu-items).
+  </Accordion>
+
+  <Accordion title="Can I group items into collapsible sections?" id="can-i-group-items-into-collapsible-sections">
+    Yes. Add a menu group in the Sidebar Visual Editor and put items in it. Users expand the group to see its items. At runtime, use a group item with `subLinks`. See [Sidebar Visual Editor](/docs/sidebar-configuration).
+  </Accordion>
+
+  <Accordion title="Can I add icons to menu items?" id="can-i-add-icons-to-menu-items">
+    Yes. Use a Font Awesome icon class with its style prefix, such as `fas fa-home`, or upload your own SVG icons. See [Custom icons](/docs/custom-icons).
+  </Accordion>
+
+  <Accordion title="Can a menu item run JavaScript?" id="can-a-menu-item-run-javascript">
+    Yes. Set the item's URL to a `javascript:` URL, such as `javascript:console.log('test')`. Tapping the item then runs that JavaScript instead of opening a page. See [Sidebar Visual Editor](/docs/sidebar-configuration).
+  </Accordion>
+
+  <Accordion title="Can I add a logo at the top of the sidebar?" id="can-i-add-a-logo-at-the-top-of-the-sidebar">
+    Yes. On iOS, the sidebar shows your app icon or an image you upload. On Android, you can turn the logo on or off. See [Top navigation bar and sidebar menu](/docs/navigation-logos).
+  </Accordion>
+
+  <Accordion title="Can I show the sidebar only on some pages?" id="can-i-show-the-sidebar-only-on-some-pages">
+    Yes. Create a navigation instance for the pages where you don't want the sidebar, and turn off its **Sidebar**. A component that an instance turns off is hidden on that instance's pages. See [Native navigation instances](/docs/navigation-instances).
+  </Accordion>
+</AccordionGroup>

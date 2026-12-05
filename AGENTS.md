@@ -103,7 +103,7 @@ Plugin and feature pages follow this order. Leave out sections that don't apply.
 4. Configuration: App Studio settings as a table with **Setting**, **Description**, and, where helpful, **Recommendation** columns.
 5. JavaScript Bridge methods: one H3 per method or feature.
 6. Testing checklist, for complex integrations.
-7. Troubleshooting: one H3 per problem, phrased as the symptom ("Push notifications aren't arriving"), so support replies can link to it.
+7. Troubleshooting: an `<AccordionGroup>` with one `<Accordion>` per problem, titled with the symptom ("Push notifications aren't arriving"). Don't add icons to troubleshooting or FAQ accordions. Give each accordion an `id` so support replies can link to it. When you convert an H3, use the heading's existing anchor as the `id`, so old links keep working.
 8. Related documentation: a `CardGroup`.
 
 When combining several old articles into one page, keep the most-linked slug and add redirects from the others to the matching section anchors.
