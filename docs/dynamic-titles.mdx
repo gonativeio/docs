@@ -8,7 +8,7 @@ searchable: true
 import { McpCallout } from "/snippets/mcp-callout.jsx";
 import { MedianLogo } from "/snippets/median-logo.jsx";
 
-Configure the text that shows in the top navigation bar, either at build time through your app configuration or at run time through the Median JavaScript Bridge.
+Configure the text that shows in the top navigation bar, either in Median App Studio or at runtime with the Median JavaScript Bridge.
 
 <Frame caption="iOS navigation bar example">
   <img alt="iOS top navigation bar showing a page title" src="/images/docs/assets/-MHABc_2IZgrLlHqPfUS/-MHC8SFE1rWpxISQhUwb/-MHCAGZu9i7szcxvXZAX/Screen-Shot-2020-09-14-at-8.12.54-AM.png" />
@@ -16,56 +16,35 @@ Configure the text that shows in the top navigation bar, either at build time th
 
 ## Implementation guide
 
-### App configuration
+You can set default titles in App Studio and override them from your website at runtime. Or leave them blank and set all titles from your website.
 
-You may specify text titles or set image display for different URLs in the **Dynamic Titles** options within the **Native Top Navigation Bar** section of App Studio.
+### Add title for all pages (Global Theme)
 
-For each URL rule, select **Text** to show the text you enter, or **Image** to show the top navigation bar image.
+<Steps>
+  <Step title="In Median App Studio, go to Native Navigation." />
+  <Step title="Click Global Theme." />
+  <Step title="Click Top Navbar." />
+  <Step title="Set Default Display to Text to show a title, or to Image to show your logo." />
+  <Step title="Click the Android tab, and repeat steps 3 and 4." />
+</Steps>
 
-Rules are prioritized from top to bottom. If no match is found, your app name will be shown.
+### Add title for specific pages (Instances)
 
-An example JSON formatting for BooyaFitness.com is provided below:
+<Steps>
+  <Step title="In Median App Studio, go to Native Navigation." />
+  <Step title="Click New instance, and give it a name." />
+  <Step title="Under Visibility, choose the pages for this instance." />
+  <Step title="Under Components, turn on Top Navbar." />
+  <Step title="Set the title in the instance's Top Navbar settings." />
+</Steps>
 
-<CodeGroup>
-  ```json JSON
-  [
-      {
-          "regex": "https://www.booyafitness.com/",
-          "showImage": true
-      },
-      {
-          "regex": "https://www.booyafitness.com/dashboard",
-          "title": "Dashboard"
-      },
-      {
-          "regex": "https://www.booyafitness.com/edit",
-          "title": "Account"
-      },
-      {
-          "regex": "https://www.booyafitness.com/password/new",
-          "title": "Recover Password"
-      },
-      {
-          "regex": "https://www.booyafitness.com/workouts/browse",
-          "title": "Workouts"
-      },
-      {
-          "regex": "https://www.booyafitness.com/partners/browse",
-          "title": "Partners"
-      },
-      {
-          "regex": "https://www.booyafitness.com/pricing",
-          "title": "Pricing"
-      }
-  ]
-  ```
-</CodeGroup>
-
-You can set default titles in your app configuration and override them from your website at runtime. Or leave the configuration blank and set all titles from your website.
+The app uses the first instance whose URL patterns match the current page. See [How the app chooses an instance](/docs/navigation-instances#how-the-app-chooses-an-instance).
 
 <McpCallout task="show a custom title or your logo in the top navigation bar of your mobile app" />
 
-### JavaScript Bridge
+## JavaScript Bridge
+
+### Set titles for multiple pages
 
 Create your navigation title structure, and then run the `median.navigationTitles.set()` JavaScript Bridge function to set the values. To set the example navigation title run the following:
 
