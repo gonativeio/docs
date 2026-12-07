@@ -141,7 +141,7 @@ function median_library_ready() {
 
 OneSignal limits how many distinct event names an app can have, so plan your names before you ship:
 
-- Use a consistent, readable format such as `object_action` in snake_case: `purchase_completed`, `cart_updated`, `trial_started`.
+- Use a consistent, readable format such as `object_action` in snake case: `purchase_completed`, `cart_updated`, `trial_started`.
 - Put variable details in `properties`, not in the name. Send `purchase_completed` with `{ "plan": "pro" }`, not `purchase_completed_pro`.
 - Don't include personal data, such as email addresses or names, in event names.
 
