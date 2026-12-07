@@ -103,7 +103,7 @@ Plugin and feature pages follow this order. Leave out sections that don't apply.
 4. Configuration: App Studio settings as a table with **Setting**, **Description**, and, where helpful, **Recommendation** columns.
 5. JavaScript Bridge methods: one H3 per method or feature.
 6. Testing checklist, for complex integrations.
-7. Troubleshooting: one H3 per problem, phrased as the symptom ("Push notifications aren't arriving"), so support replies can link to it.
+7. Troubleshooting: an `<AccordionGroup>` with one `<Accordion>` per problem. Title it as the symptom ("Push notifications aren't arriving") and give it an `id` so support replies can link to it.
 8. Related documentation: a `CardGroup`.
 
 When combining several old articles into one page, keep the most-linked slug and add redirects from the others to the matching section anchors.
@@ -180,7 +180,7 @@ if (typeof median !== "undefined") {
 
 - `<Steps>` for procedures where readers follow an order.
 - `<Tabs>` for platform- or client-specific instructions (iOS / Android, Claude / Cursor / VS Code).
-- `<AccordionGroup>` for long reference content and FAQs.
+- `<AccordionGroup>` for long reference content, FAQs, and troubleshooting.
 - `<Frame>` around every image, with a `caption` where helpful.
 - `<Prompt description="...">` for AI prompts readers should copy. The description says what the prompt does. Don't repeat the prompt text elsewhere.
 - `<DeveloperDemo path="..." />` from `/snippets/developer-demo.jsx` for demo pages. See [Developer demo callouts](#developer-demo-callouts).
