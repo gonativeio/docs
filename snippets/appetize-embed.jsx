@@ -6,9 +6,9 @@ export const AppetizeEmbed = ({
   osVersion,
 }) => {
   const iosDevice = device?.ios ?? "iphone17promax";
-  const androidDevice = device?.android ?? "pixel9";
+  const androidDevice = device?.android ?? "pixel9pro";
   const iosScale = scale?.ios ?? 63;
-  const androidScale = scale?.android ?? 60.5;
+  const androidScale = scale?.android ?? 63.5;
   const iosOsVersion = osVersion?.ios ?? "26";
   const androidOsVersion = osVersion?.android ?? "17.0";
 
