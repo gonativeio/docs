@@ -18,6 +18,8 @@ Bloomreach['’]s
 Exponea
 Optimizely
 Optimizely['’]s
+Ortto
+Ortto['’]s
 Crashlytics
 Intune
 Visualforce

@@ -1,0 +1,281 @@
+---
+title: "Ortto"
+description: "Send Ortto push notifications to your Median app, ask for push permission, and link each device to an Ortto contact with the Median JavaScript Bridge."
+keywords: ["Ortto", "push notifications", "user identification", "contacts", "deep linking"]
+searchable: true
+---
+
+import { DeveloperDemo } from "/snippets/developer-demo.jsx";
+import { MedianLogo } from "/snippets/median-logo.jsx";
+
+The Ortto plugin lets you send push notifications from Ortto campaigns to your Median app. Your website uses the Median JavaScript Bridge to ask for push permission and to link each device to an Ortto contact, so campaigns reach the right person.
+
+The plugin is available with Median for Enterprise and works on iOS and Android.
+
+<DeveloperDemo feature="Ortto" path="ortto" />
+
+## How the Ortto push works in your app
+
+1. When the app launches, the Ortto SDK starts up and registers the device for push notifications.
+2. The app asks for push permission, either on launch or when your website calls `promptNotification`.
+3. After the user signs in, your website calls `identifyUser`, so Ortto links the device to their contact.
+4. You send a push campaign from Ortto. When the user taps the notification, its link opens in the app.
+
+## Prerequisites
+
+- An Ortto account on a plan that includes mobile push.
+- An APNS authentication key (`.p8`) for iOS, with its key ID and your Apple team ID. See [Ortto's iOS certificate and key guide](https://help.ortto.com/a-255-ios-certificate-and-key).
+- A Firebase project for Android, with a service account JSON file for Ortto and the `google-services.json` file for App Studio. See [Google Services](/docs/google-services).
+- Your app's bundle ID. See [App identifiers](/docs/app-identifiers).
+
+## Set up push notifications
+
+<Steps>
+  <Step title="Add your iOS credentials to Ortto">
+    In Ortto, go to **Settings → Push notifications → iOS notifications → Setup**. On the **Keys** tab, upload your `.p8` key and enter the key ID, Apple team ID, and bundle ID.
+  </Step>
+  <Step title="Add your Android credentials to Ortto">
+    Go to **Settings → Push notifications → Android notifications → Setup** and upload your Firebase service account JSON file. See [Ortto's Firebase Cloud Messaging setup](https://help.ortto.com/a-252-firebase-cloud-messaging-setup) for the permission the service account needs.
+  </Step>
+  <Step title="Copy your application keys and API endpoint">
+    On the same iOS and Android notification pages, copy the **Application key** and **API endpoint** for each platform.
+  </Step>
+  <Step title="Upload google-services.json to App Studio">
+    Android push needs this file. See [Google Services](/docs/google-services).
+  </Step>
+  <Step title="Turn on the plugin in App Studio">
+    Go to **Native Plugins → Ortto**, turn on the plugin, and fill in its settings.
+  </Step>
+  <Step title="Rebuild and install the app">
+    Push only works in a new build on a physical device. See [Install an iOS IPA](/docs/install-ios-ipa) and [Install an Android APK](/docs/install-android-apk).
+  </Step>
+</Steps>
+
+| Setting | Description |
+| --- | --- |
+| **iOS App Key** | The application key from Ortto's iOS notification settings. |
+| **iOS API Endpoint** | The API endpoint from Ortto's iOS notification settings. |
+| **Android App Key** | The application key from Ortto's Android notification settings. |
+| **Android API Endpoint** | The API endpoint from Ortto's Android notification settings. |
+| **Automatic Registration** | When set to **Enable**, the app asks for push permission on launch. Enabled by default. Set it to **Disable** to ask at a better moment with `promptNotification`. |
+
+The API endpoint depends on your Ortto account's region:
+
+| Region | API endpoint |
+| --- | --- |
+| Default | `https://capture-api.autopilotapp.com/` |
+| Australia | `https://capture-api.au.autopilotapp.com/` |
+| Europe | `https://capture-api.eu.autopilotapp.com/` |
+
+<Warning>
+  **Fill in the iOS settings**
+
+  If **iOS App Key** is empty while the plugin is on, the iOS app can't start the Ortto SDK. Fill in both iOS settings before you build for iOS.
+</Warning>
+
+{/* TODO: add the App Studio screenshot as images/docs/docs/ortto/app-studio-ortto-settings.webp
+<Frame caption="App Studio – Ortto plugin settings">
+  <img src="/images/docs/docs/ortto/app-studio-ortto-settings.webp" alt="Ortto settings in the Native Plugins tab of App Studio, with the iOS and Android app keys, API endpoints, and Automatic Registration" />
+</Frame>
+*/}
+
+## Ask for push permission
+
+If **Automatic Registration** is off, ask for permission when the user understands why, for example after they sign in or turn on alerts in your settings page. Check the current status first so you don't prompt again.
+
+<MedianLogo />
+<CodeGroup>
+
+```javascript Prompt
+const result = await median.ortto.promptNotification();
+console.log("Push allowed:", result.granted);
+```
+
+```javascript Check
+const result = await median.ortto.notificationEnabled();
+console.log("Push allowed:", result.granted);
+```
+
+</CodeGroup>
+
+**Parameters**
+
+<ParamField body="callback" type="function">
+  Called with the result. Leave it out to use the returned promise instead.
+</ParamField>
+
+**Response**
+
+<ResponseField name="granted" type="boolean" required>
+  `true` if the user allowed push notifications.
+</ResponseField>
+
+<Note>
+  **Android 12 and earlier**
+
+  Android only asks for push permission on Android 13 and later. On earlier versions, notifications are allowed by default and both methods return `true`.
+</Note>
+
+## Identify users
+
+Call `identifyUser` as soon as the user signs in, so Ortto links this device to their contact. Pass at least one of `email`, `phone`, or the external ID.
+
+<MedianLogo />
+<CodeGroup>
+
+```javascript Sign in
+const result = await median.ortto.identifyUser({
+  email: "user@example.com",
+  externalID: "user_123", // iOS
+  externalId: "user_123", // Android
+  firstName: "Alex",
+  lastName: "Smith",
+});
+console.log(result.success);
+```
+
+```javascript Sign out (Android)
+await median.ortto.clearUserIdentity();
+```
+
+</CodeGroup>
+
+**Parameters**
+
+<ParamField body="email" type="string">
+  The contact's email address.
+</ParamField>
+<ParamField body="phone" type="string">
+  The contact's phone number.
+</ParamField>
+<ParamField body="externalID" type="string">
+  Your own ID for the user, on iOS. Android reads `externalId` instead, so pass both keys to set it on both platforms.
+</ParamField>
+<ParamField body="firstName" type="string">
+  The contact's first name.
+</ParamField>
+<ParamField body="lastName" type="string">
+  The contact's last name.
+</ParamField>
+<ParamField body="contactID" type="string">
+  The Ortto contact ID. iOS only.
+</ParamField>
+<ParamField body="acceptsGdpr" type="boolean">
+  Whether the contact accepts GDPR processing. Android only. Defaults to `false`.
+</ParamField>
+
+**Response**
+
+<ResponseField name="success" type="boolean" required>
+  `true` if Ortto accepted the contact. On Android, the method always returns `true`.
+</ResponseField>
+<ResponseField name="error" type="string">
+  The error message, when `success` is `false`. iOS only.
+</ResponseField>
+
+On iOS, a successful `identifyUser` call also asks for push permission if the user hasn't answered yet.
+
+### Get or clear the identity (Android)
+
+On Android, `getUserIdentity` returns the identity Ortto stores for this device, and `clearUserIdentity` removes it when the user signs out. Both methods are Android only.
+
+<MedianLogo />
+<CodeGroup>
+
+```javascript Get
+const identity = await median.ortto.getUserIdentity();
+console.log(identity);
+```
+
+```javascript Clear
+const result = await median.ortto.clearUserIdentity();
+console.log(result.success);
+```
+
+</CodeGroup>
+
+## Open notification links in the app
+
+When a notification has a link, the plugin opens it in the app's web view. Set the link in the notification's primary action in Ortto. Links to domains outside your app follow your [link handling rules](/docs/internal-vs-external-links).
+
+## Platform differences
+
+The iOS and Android plugins work differently. Keep these differences in mind when implementing this plugin.
+
+| Task | iOS | Android |
+| --- | --- | --- |
+| Set your own user ID in `identifyUser` | Pass `externalID` | Pass `externalId` |
+| Pass the Ortto contact ID | Supported (`contactID`) | Not supported |
+| Pass GDPR consent | Not supported | Supported (`acceptsGdpr`) |
+| Find out if `identifyUser` failed | Returns `success: false` and an `error` | Always returns `success: true` |
+| Ask for push permission | `identifyUser` also shows the prompt | Only `promptNotification` or **Automatic Registration** shows it |
+| Read or clear the user on sign-out | Not supported | `getUserIdentity`, `clearUserIdentity` |
+
+## Testing checklist
+
+**Permission**
+
+- [ ] Open the [Ortto demo page](https://median.dev/ortto/) in your app and tap **Prompt Permission**. The prompt appears once.
+- [ ] **Check Permission** returns `granted: true` afterward.
+
+**Identity**
+
+- [ ] Tap **Identify User** with your email, then find your contact in Ortto. Ortto turns on a platform only after it sees activity from the app.
+
+**Delivery**
+
+- [ ] Send a push campaign from **Campaigns → New campaign → Push** to your contact. It arrives on a physical iOS device and an Android device, with the app open and closed.
+
+**Links**
+
+- [ ] Tapping the notification opens the linked page inside the app.
+
+## Troubleshooting
+
+<AccordionGroup>
+<Accordion title="Push notifications aren't arriving on iOS" id="push-notifications-arent-arriving-on-ios">
+
+- Check that your `.p8` key, key ID, team ID, and bundle ID are saved in Ortto's iOS notification settings.
+- Check that **iOS App Key** and **iOS API Endpoint** in App Studio match the values in Ortto.
+- Test on a physical device with a new build. The iOS simulator doesn't receive push.
+- Check that the user allowed notifications in iOS **Settings**.
+
+</Accordion>
+<Accordion title="Push notifications aren't arriving on Android" id="push-notifications-arent-arriving-on-android">
+
+- Check that `google-services.json` is uploaded in App Studio and that its Firebase project matches the service account in Ortto.
+- On Android 13 and later, the user must allow notifications. Call `promptNotification` or turn on **Automatic Registration**.
+
+</Accordion>
+<Accordion title="The contact doesn't appear in Ortto" id="the-contact-doesnt-appear-in-ortto">
+
+Call `identifyUser` after sign-in, inside the app, with at least one of `email`, `phone`, or the external ID. On iOS, check the `success` and `error` values. Also check that the API endpoint matches your Ortto account's region.
+
+</Accordion>
+<Accordion title="The external ID is missing on one platform" id="the-external-id-is-missing-on-one-platform">
+
+iOS reads `externalID` and Android reads `externalId`. Pass both keys with the same value. See [Identify users](#identify-users).
+
+</Accordion>
+<Accordion title="Notification links open in the browser" id="notification-links-open-in-the-browser">
+
+Check that the link's domain is internal in your [link handling rules](/docs/internal-vs-external-links).
+
+</Accordion>
+<Accordion title="median.ortto is undefined" id="median-ortto-is-undefined">
+
+The plugin isn't in this build, or the call runs before the JavaScript Bridge loads. Rebuild the app after you turn on the plugin, and call methods from `median_library_ready()` or after a user action.
+
+</Accordion>
+</AccordionGroup>
+
+## Related documentation
+
+<CardGroup cols={2}>
+  <Card title="Push notifications overview" icon="bell" href="/docs/push-notifications-overview">
+    Compare the push providers Median supports.
+  </Card>
+  <Card title="Google Services" icon="file-code" href="/docs/google-services">
+    Upload the Firebase file that Android push needs.
+  </Card>
+</CardGroup>
