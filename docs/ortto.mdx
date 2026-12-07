@@ -25,7 +25,7 @@ The plugin is available with Median for Enterprise and works on iOS and Android.
 
 - An Ortto account on a plan that includes mobile push.
 - An APNS authentication key (`.p8`) for iOS, with its key ID and your Apple team ID. See [Ortto's iOS certificate and key guide](https://help.ortto.com/a-255-ios-certificate-and-key).
-- A Firebase project for Android, with a service account JSON file for Ortto and the `google-services.json` file for App Studio. See [Google Services](/docs/google-services).
+- A Firebase project for Android, with a service account JSON file for Ortto and the `google-services.json` file for Median App Studio. See [Google Services](/docs/google-services).
 - Your app's bundle ID. See [App identifiers](/docs/app-identifiers).
 
 ## Set up Ortto push notifications
@@ -73,12 +73,6 @@ The API endpoint depends on your Ortto account's region:
   If **iOS App Key** is empty while the plugin is on, the iOS app can't start the Ortto SDK. Fill in both iOS settings before you build for iOS.
 </Warning>
 
-{/* TODO: add the App Studio screenshot as images/docs/docs/ortto/app-studio-ortto-settings.webp
-<Frame caption="App Studio – Ortto plugin settings">
-  <img src="/images/docs/docs/ortto/app-studio-ortto-settings.webp" alt="Ortto settings in the Native Plugins tab of App Studio, with the iOS and Android app keys, API endpoints, and Automatic Registration" />
-</Frame>
-*/}
-
 ## Ask for push permission
 
 If **Automatic Registration** is off, ask for permission when the user understands why, for example after they sign in or turn on alerts in your settings page. Check the current status first so you don't prompt again.
@@ -87,13 +81,17 @@ If **Automatic Registration** is off, ask for permission when the user understan
 <CodeGroup>
 
 ```javascript Prompt
-const result = await median.ortto.promptNotification();
-console.log("Push allowed:", result.granted);
+if (typeof median !== "undefined") {
+  const result = await median.ortto.promptNotification();
+  console.log("Push allowed:", result.granted);
+}
 ```
 
 ```javascript Check
-const result = await median.ortto.notificationEnabled();
-console.log("Push allowed:", result.granted);
+if (typeof median !== "undefined") {
+  const result = await median.ortto.notificationEnabled();
+  console.log("Push allowed:", result.granted);
+}
 ```
 
 </CodeGroup>
@@ -123,19 +121,17 @@ Call `identifyUser` as soon as the user signs in, so Ortto links this device to 
 <MedianLogo />
 <CodeGroup>
 
-```javascript Sign in
-const result = await median.ortto.identifyUser({
-  email: "user@example.com",
-  externalID: "user_123", // iOS
-  externalId: "user_123", // Android
-  firstName: "Alex",
-  lastName: "Smith",
-});
-console.log(result.success);
-```
-
-```javascript Sign out (Android)
-await median.ortto.clearUserIdentity();
+```javascript JavaScript
+if (typeof median !== "undefined") {
+  const result = await median.ortto.identifyUser({
+    email: "user@example.com",
+    externalID: "user_123", // iOS
+    externalId: "user_123", // Android
+    firstName: "Alex",
+    lastName: "Smith",
+  });
+  console.log(result.success);
+}
 ```
 
 </CodeGroup>
@@ -169,30 +165,41 @@ await median.ortto.clearUserIdentity();
 <ResponseField name="success" type="boolean" required>
   `true` if Ortto accepted the contact. On Android, the method always returns `true`.
 </ResponseField>
+
+**Error**
+
 <ResponseField name="error" type="string">
   The error message, when `success` is `false`. iOS only.
 </ResponseField>
 
-On iOS, a successful `identifyUser` call also asks for push permission if the user hasn't answered yet.
-
 ### Get or clear the identity (Android)
 
-On Android, `getUserIdentity` returns the identity Ortto stores for this device, and `clearUserIdentity` removes it when the user signs out. Both methods are Android only.
+On Android, `getUserIdentity` returns the identity Ortto stores for this device, and `clearUserIdentity` removes it when the user signs out.
 
 <MedianLogo />
 <CodeGroup>
 
 ```javascript Get
-const identity = await median.ortto.getUserIdentity();
-console.log(identity);
+if (typeof median !== "undefined") {
+  const identity = await median.ortto.getUserIdentity();
+  console.log(identity);
+}
 ```
 
 ```javascript Clear
-const result = await median.ortto.clearUserIdentity();
-console.log(result.success);
+if (typeof median !== "undefined") {
+  const result = await median.ortto.clearUserIdentity();
+  console.log(result.success);
+}
 ```
 
 </CodeGroup>
+
+**Response** (`clearUserIdentity`)
+
+<ResponseField name="success" type="boolean" required>
+  `true` when Ortto has cleared the identity.
+</ResponseField>
 
 ## Platform differences
 
