@@ -196,32 +196,42 @@ When you're ready to publish, see [App Store publishing](/docs/app-publishing).
 
 ## Troubleshooting
 
-### Face ID / Touch ID is unavailable or never prompts
+<AccordionGroup>
+<Accordion title="Face ID / Touch ID is unavailable or never prompts" id="face-id-touch-id-is-unavailable-or-never-prompts">
 
 In App Studio, check that the **Face ID / Touch ID / Android Biometrics** plugin is enabled and that you're testing the latest build. In Replit, ask Replit Agent to confirm it's using the right JavaScript Bridge methods. See [Face ID / Touch ID](/docs/auth).
 
-### The JavaScript Bridge isn't detected
+</Accordion>
+<Accordion title="The JavaScript Bridge isn't detected" id="the-javascript-bridge-isnt-detected">
 
 Confirm that Replit Agent installed `median-js-bridge`. In App Studio, set **Web Overrides → JavaScript Frameworks and NPM** to **Use NPM Package**, then rebuild the app. See [NPM package](/docs/npm-package).
 
-### An Expo test screen appears when the app launches
+</Accordion>
+<Accordion title="An Expo test screen appears when the app launches" id="an-expo-test-screen-appears-when-the-app-launches">
 
 This is a Replit publishing issue. Check that the URL in Median is the public URL of your Replit web app, not a Replit Expo app. Ask Replit Agent to confirm that your project is a web app, not a native app.
 
-### Tapping Not now still asks for Face ID / Touch ID
+</Accordion>
+<Accordion title="Tapping Not now still asks for Face ID / Touch ID" id="tapping-not-now-still-asks-for-face-id-touch-id">
 
 Tapping **Not now** should skip biometric enrollment and open the vault with the code. The user can turn on biometrics later in **Settings**. There shouldn't be a second prompt after onboarding.
 
-### Haptic feedback doesn't trigger
+</Accordion>
+<Accordion title="Haptic feedback doesn't trigger" id="haptic-feedback-doesnt-trigger">
 
 Check that the **Haptic Feedback** plugin is enabled and that you're testing the latest build. The app should call `Median.haptics.trigger({ style: 'notificationSuccess' })` only after the user unlocks the vault or copies a password, and only when `Median.isNativeApp()` is true. Haptics don't work in a desktop browser or the App Studio simulator, only on a physical device. See [Haptics](/docs/haptics).
 
-### Copy doesn't write to the clipboard
+</Accordion>
+<Accordion title="Copy doesn't write to the clipboard" id="copy-doesnt-write-to-the-clipboard">
 
 The Replit app should call `Median.clipboard.set({ data: passwordString })` when `Median.isNativeApp()` is true. See [Clipboard](/docs/clipboard).
 
-### What's the difference between median. and Median.?
+</Accordion>
+<Accordion title="What's the difference between median. and Median.?" id="whats-the-difference-between-median-and-median">
 
 These are the two ways to reach the Median JavaScript Bridge from your website.
 
 `median.` commands use the library injected into the app. `Median.` commands use the `median-js-bridge` npm package. This guide uses the npm package.
+
+</Accordion>
+</AccordionGroup>
