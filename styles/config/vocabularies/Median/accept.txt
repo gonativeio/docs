@@ -31,6 +31,9 @@ Pingdom
 Appknox
 Episerver
 Webflow
+Supabase
+Supabase['’]s
+Xcode
 RootBeer
 ZXing
 PDFKit
@@ -65,13 +68,21 @@ APKs
 AABs
 IPAs
 PWAs
+APIs
+JWTs
+SDKs
+URIs
+OAuth
 
 # Technical vocabulary
 adb
 Autostart
 [Hh]aptics
 backgrounded
-(?i)webviews
+(?i)webviews?
+[Kk]eystores?
+npm
+backend['’]s
 [Ww]hitelabel(?:ed|ing)?
 symbologies
 jailbroken
