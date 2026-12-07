@@ -1,6 +1,6 @@
 ---
 title: "Ortto"
-description: "Send Ortto push notifications to your Median app, ask for push permission, and link each device to an Ortto contact with the Median JavaScript Bridge."
+description: "Send Ortto push notifications to your Median app and link each device to an Ortto contact with the Median JavaScript Bridge."
 keywords: ["Ortto", "push notifications", "user identification", "contacts", "deep linking"]
 searchable: true
 ---
@@ -14,12 +14,12 @@ The plugin is available with Median for Enterprise and works on iOS and Android.
 
 <DeveloperDemo feature="Ortto" path="ortto" />
 
-## How the Ortto push works in your app
+## How the Ortto plugin works
 
 1. When the app launches, the Ortto SDK starts up and registers the device for push notifications.
 2. The app asks for push permission, either on launch or when your website calls `promptNotification`.
 3. After the user signs in, your website calls `identifyUser`, so Ortto links the device to their contact.
-4. You send a push campaign from Ortto. When the user taps the notification, its link opens in the app.
+4. You send a push campaign from Ortto. When the user taps the notification, the plugin opens the link from the notification's primary action in the app. Links to domains outside your app follow your [link handling rules](/docs/internal-vs-external-links).
 
 ## Prerequisites
 
@@ -28,7 +28,7 @@ The plugin is available with Median for Enterprise and works on iOS and Android.
 - A Firebase project for Android, with a service account JSON file for Ortto and the `google-services.json` file for App Studio. See [Google Services](/docs/google-services).
 - Your app's bundle ID. See [App identifiers](/docs/app-identifiers).
 
-## Set up push notifications
+## Set up Ortto
 
 <Steps>
   <Step title="Add your iOS credentials to Ortto">
@@ -194,10 +194,6 @@ console.log(result.success);
 
 </CodeGroup>
 
-## Open notification links in the app
-
-When a notification has a link, the plugin opens it in the app's web view. Set the link in the notification's primary action in Ortto. Links to domains outside your app follow your [link handling rules](/docs/internal-vs-external-links).
-
 ## Platform differences
 
 The iOS and Android plugins work differently. Keep these differences in mind when implementing this plugin.
@@ -220,11 +216,11 @@ The iOS and Android plugins work differently. Keep these differences in mind whe
 
 **Identity**
 
-- [ ] Tap **Identify User** with your email, then find your contact in Ortto. Ortto turns on a platform only after it sees activity from the app.
+- [ ] Tap **Identify User** with your email, then find your contact in Ortto.
 
 **Delivery**
 
-- [ ] Send a push campaign from **Campaigns → New campaign → Push** to your contact. It arrives on a physical iOS device and an Android device, with the app open and closed.
+- [ ] Send a push campaign from **Campaigns → New campaign → Push** to your contact. It arrives on a physical iOS device and an Android device, with the app open and closed. See [Creating a push campaign](https://help.ortto.com/creating-a-push-campaign) in the Ortto docs.
 
 **Links**
 
