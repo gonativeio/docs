@@ -146,7 +146,8 @@ Use this checklist to verify Meta App Events is working correctly before going t
 
 ## Troubleshooting
 
-### Meta App Events functions are undefined or not working
+<AccordionGroup>
+<Accordion title="Meta App Events functions are undefined or not working" id="meta-app-events-functions-are-undefined-or-not-working">
 
 Ensure the **JavaScript Bridge is enabled** in App Studio. Call all `median.facebook.*` functions after the `median_library_ready()` event fires. Calling them earlier results in undefined errors.
 
@@ -156,7 +157,8 @@ Also confirm:
 - A new app build has been generated after enabling the plugin
 - Your **Facebook Application ID** and **Display Name** are correctly entered in Median App Studio
 
-### Events are not appearing in Meta Events Manager
+</Accordion>
+<Accordion title="Events aren't appearing in Meta Events Manager" id="events-are-not-appearing-in-meta-events-manager">
 
 Event delivery can be delayed by up to 15–20 minutes in Meta Events Manager. If events are still missing after waiting:
 
@@ -164,7 +166,8 @@ Event delivery can be delayed by up to 15–20 minutes in Meta Events Manager. I
 - Confirm the event call is executing (add a `console.log` before the `median.facebook.events.send()` call to verify)
 - Check that the `event` field in your data object uses a valid event name string — typos will cause events to be dropped silently
 
-### Android: events not firing or app crashes on launch
+</Accordion>
+<Accordion title="Android: events not firing or app crashes on launch" id="android-events-not-firing-or-app-crashes-on-launch">
 
 Android requires your app's **release key hash** to be registered in your Facebook Application settings. Without it, the Meta SDK will fail to initialize on release builds.
 
@@ -174,13 +177,15 @@ To fix this:
 2. In your [Facebook Developer Account](https://developer.facebook.com), go to your app → **Settings → Basic → Android** and add the key hash
 3. Generate a new app build after making this change
 
-### Auto logging is enabled but app install / app launch events are missing
+</Accordion>
+<Accordion title="Auto logging is enabled but app install / app launch events are missing" id="auto-logging-is-enabled-but-app-install-app-launch-events-are-missing">
 
 Confirm that `setAutoLogging(true)` is being called after `median_library_ready()` and before any navigation or lifecycle events you want to capture. App Install events in particular are only sent on the **first launch** after installation — reinstalling the app is required to trigger it again during testing.
 
 Also verify that auto logging hasn't been disabled elsewhere in your code with a `setAutoLogging(false)` call.
 
-### Purchase events are not recorded with the correct amount or currency
+</Accordion>
+<Accordion title="Purchase events aren't recorded with the correct amount or currency" id="purchase-events-are-not-recorded-with-the-correct-amount-or-currency">
 
 Ensure the `purchaseAmount` field is passed as a **number** (not a string) and that `currency` uses a valid [ISO 4217 currency code](https://en.wikipedia.org/wiki/ISO_4217) (e.g. `'USD'`, `'EUR'`, `'GBP'`). Passing an incorrect type or unsupported currency code will cause the event to be dropped or recorded incorrectly.
 
@@ -194,6 +199,9 @@ Ensure the `purchaseAmount` field is passed as a **number** (not a string) and t
   median.facebook.events.sendPurchase(data);
   ```
 </CodeGroup>
+
+</Accordion>
+</AccordionGroup>
 
 <Info>
   **Still having trouble?**

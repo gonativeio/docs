@@ -239,25 +239,33 @@ Use this checklist to ensure Klaviyo is working correctly in your app:
 
 ## Troubleshooting
 
-### Klaviyo JavaScript Bridge functions are undefined or not working
+<AccordionGroup>
+<Accordion title="Klaviyo JavaScript Bridge functions are undefined or not working" id="klaviyo-javascript-bridge-functions-are-undefined-or-not-working">
 
 Ensure the **JavaScript Bridge** is enabled, the **Klaviyo** plugin is enabled, and your code runs after the `median_library_ready()` event. Confirm you are testing on a Median build that includes the plugin, not a plain mobile browser tab.
 
-### IllegalStateException: Default FirebaseApp is not initialized in this process
+</Accordion>
+<Accordion title="IllegalStateException: Default FirebaseApp is not initialized in this process" id="illegalstateexception-default-firebaseapp-is-not-initialized-in-this-process">
 
 Upload **`GoogleService-Info.plist`** and **`google-services.json`** through your Median app configuration following [Google Services](/docs/google-services). Rebuild and reinstall; Klaviyo requires Firebase initialization for notification delivery on Android and for a valid native setup.
 
-### Push permission returns denied even though I expect it to work
+</Accordion>
+<Accordion title="Push permission returns denied even though I expect it to work" id="push-permission-returns-denied-even-though-i-expect-it-to-work">
 
 On **iOS**, check that the user has not disabled notifications for the app in Settings. On **Android 13+**, ensure you triggered a runtime permission request (`promptNotification` or startup flow). If **Automatic Registration** is **Disabled**, you must prompt explicitly before expecting tokens.
 
-### Deep links open in the browser instead of the app
+</Accordion>
+<Accordion title="Deep links open in the browser instead of the app" id="deep-links-open-in-the-browser-instead-of-the-app">
 
 Configure Median [deep linking](/docs/deep-linking) (URL scheme, Universal Links, App Links) so the URL Klaviyo uses matches routes handled inside the app. Test with Klaviyo’s open action set to that URL.
 
-### Profile or campaign data looks wrong in Klaviyo
+</Accordion>
+<Accordion title="Profile or campaign data looks wrong in Klaviyo" id="profile-or-campaign-data-looks-wrong-in-klaviyo">
 
 Verify `setProfile` is called with correct `externalId` / email / phone after login, and that you call `resetProfile` on logout if multiple accounts share one device. Confirm the same Klaviyo account and app keys are used in App Studio as in your Klaviyo push configuration.
+
+</Accordion>
+</AccordionGroup>
 
 <Info>
 **Still having trouble?**

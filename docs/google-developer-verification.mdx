@@ -109,17 +109,17 @@ On affected devices, users can still install apps that aren't registered to a ve
 ## FAQ
 
 <AccordionGroup>
-  <Accordion title="Is this related to the Play Integrity API?">
+  <Accordion title="Is this related to the Play Integrity API?" id="is-this-related-to-the-play-integrity-api">
     No. The `adi-registration.properties` file is only used by Android developer
     verification to prove you own your signing key. It doesn't enable or
     configure the Play Integrity API.
   </Accordion>
-  <Accordion title="My app is only on Google Play. Am I affected?">
+  <Accordion title="My app is only on Google Play. Am I affected?" id="my-app-is-only-on-google-play-am-i-affected">
     Yes. Play developers verify through Play Console. Google attempted to
     register existing Play apps automatically, so check your package name status
     first.
   </Accordion>
-  <Accordion title="Do I need a new Median build?">
+  <Accordion title="Do I need a new Median build?" id="do-i-need-a-new-median-build">
     Only if Google asks you to prove ownership of the signing key for an
     existing package name. Otherwise, verification is tied to your developer
     account, package name, and key, not your Median version.

@@ -102,13 +102,18 @@ Save your changes and rebuild your app. Firebase services are now configured for
 
 ## Troubleshooting
 
-### Firebase features work on one platform but not the other
+<AccordionGroup>
+<Accordion title="Firebase features work on one platform but not the other" id="firebase-features-work-on-one-platform-but-not-the-other">
 
 Confirm both files were uploaded. Check _Build & Deploy > Google Services_ in App Studio to verify both `GoogleService-Info.plist` and `google-services.json` are present.
 
-### Config uploaded, but Firebase still isn't initializing
+</Accordion>
+<Accordion title="Config uploaded, but Firebase still isn't initializing" id="config-uploaded-but-firebase-still-isnt-initializing">
 
 Double-check that the Bundle ID or Package Name registered in Firebase exactly matches the identifiers in App Studio under _App Identifiers_. A mismatch is the most common root cause, and Firebase silently fails to initialize if the identifiers don't match.
+
+</Accordion>
+</AccordionGroup>
 
 ## Frequently asked questions
 

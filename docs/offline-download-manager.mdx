@@ -138,7 +138,8 @@ Typically your app will cache the pages for display offline. To ensure the downl
 
 ## Troubleshooting
 
-### Offline download manager functions are undefined or not working
+<AccordionGroup>
+<Accordion title="Offline download manager functions are undefined or not working" id="offline-download-manager-functions-are-undefined-or-not-working">
 
 Ensure the JavaScript Bridge is enabled in Median App Studio. Define a `median_library_ready()` function on your page — Median calls it after the bridge has initialized. If the bridge may already be initialized before your function is defined, use the fallback check:
 
@@ -158,13 +159,18 @@ Ensure the JavaScript Bridge is enabled in Median App Studio. Define a `median_l
 
 Also verify that `median.downloads.init` is called before `median.downloads.downloadFile`. See the [JavaScript Bridge Overview](/docs/javascript-bridge) for details.
 
-### Callback does not receive events after downloadFile is called
+</Accordion>
+<Accordion title="Callback doesn't receive events after downloadFile is called" id="callback-does-not-receive-events-after-downloadfile-is-called">
 
 Confirm that `median.downloads.init` was called with a valid callback before `downloadFile`. The callback must be registered before any download is started. Check the browser console for JavaScript errors in your callback function.
 
-### Download manager UI is not accessible when offline
+</Accordion>
+<Accordion title="Download manager UI isn't accessible when offline" id="download-manager-ui-is-not-accessible-when-offline">
 
 Configure an `offline.html` page in your app to ensure the download manager remains accessible when there is no network connectivity. Without this configuration, the download manager UI may not load when the device is offline. See [Offline Page configuration](/docs/offline-page) for setup instructions — note that all CSS/JS must be inlined and images must be Base64 or SVG.
+
+</Accordion>
+</AccordionGroup>
 
 ## Offline download manager demo app
 

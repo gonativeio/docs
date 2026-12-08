@@ -282,29 +282,38 @@ Use this checklist to ensure Microsoft Dynamics is working correctly in your app
 
 ## Troubleshooting
 
-### Microsoft Dynamics JavaScript Bridge functions are undefined or not working
+<AccordionGroup>
+<Accordion title="Microsoft Dynamics JavaScript Bridge functions are undefined or not working" id="microsoft-dynamics-javascript-bridge-functions-are-undefined-or-not-working">
 
 Ensure the JavaScript Bridge is enabled in App Studio and that you are calling JavaScript Bridge functions after the page has fully loaded. Also verify that the Microsoft Dynamics plugin is enabled under **Native Plugins** in App Studio and that a new build has been generated after enabling it.
 
-### Push permission dialog is not appearing on Android
+</Accordion>
+<Accordion title="Push permission dialog isn't appearing on Android" id="push-permission-dialog-is-not-appearing-on-android">
 
 On **Android 12 and below**, permission is granted automatically and no system dialog is shown. The dialog only appears on **Android 13 (API 33) and above**. If you expect a dialog on Android 12, this is expected behavior. Verify the OS version of the test device and adjust your UX flow to handle the silent-grant path gracefully.
 
-### `registerDevice` returns `{ success: false }` or fails silently
+</Accordion>
+<Accordion title="registerDevice returns { success: false } or fails silently" id="registerdevice-returns-success-false-or-fails-silently">
 
 Check the following: push notification permission has been granted before calling `registerDevice` (use `areNotificationsEnabled` first); the `userId` passed is a stable alphanumeric UUID that matches your Dynamics contact identifiers; and your Dynamics 365 mobile app channel has APNS (iOS) and/or FCM (Android) credentials correctly configured. Mismatched or missing credentials on the Dynamics side will cause registration to fail.
 
-### Device registration is not appearing in Dynamics 365
+</Accordion>
+<Accordion title="Device registration isn't appearing in Dynamics 365" id="device-registration-is-not-appearing-in-dynamics-365">
 
 Confirm that your Dynamics 365 Customer Insights – Journeys environment has the mobile app channel configured with the correct APNS and FCM credentials. Verify that the `userId` passed to `registerDevice` matches an existing contact record identifier in Dynamics. If registration completes with `{ success: true }` but the device does not appear in Dynamics, the issue is likely on the Dynamics configuration side. Check the mobile app channel settings and consult Dynamics push setup documentation.
 
-### Push notifications are not being delivered to the device
+</Accordion>
+<Accordion title="Push notifications aren't being delivered to the device" id="push-notifications-are-not-being-delivered-to-the-device">
 
 Verify that `registrationInfo` returns populated `apnsToken` (iOS) or `fcmToken` (Android) fields. A missing token means the device is not registered for push. Confirm push permission is granted with `areNotificationsEnabled`. On the Dynamics side, ensure the journey or message is targeting the correct segment and that the mobile app channel is active. For Android, check that `google-services.json` is uploaded in **App Studio → Build & Deploy**.
 
-### `registrationInfo` returns empty or null token fields
+</Accordion>
+<Accordion title="registrationInfo returns empty or null token fields" id="registrationinfo-returns-empty-or-null-token-fields">
 
 Token fields (`apnsToken`, `fcmToken`) are only populated after `registerDevice` has been called successfully and push permission has been granted. Call `promptNotificationPermission` and confirm permission is granted, then call `registerDevice` with a valid `userId` before querying `registrationInfo`. If tokens remain empty after a successful registration, rebuild the app in App Studio to ensure the latest plugin configuration is included.
+
+</Accordion>
+</AccordionGroup>
 
 <Info>
   **Still having trouble?**

@@ -174,14 +174,20 @@ Use this checklist to confirm AgeSafety is working correctly in your app:
 
 ## Troubleshooting
 
-### AgeSafety functions are undefined or not working
+<AccordionGroup>
+<Accordion title="AgeSafety functions are undefined or not working" id="agesafety-functions-are-undefined-or-not-working">
 
 Ensure the JavaScript Bridge is enabled in Median App Studio and that you're calling the functions after the `median_library_ready()` event. Also verify that the plugin is enabled in your app configuration.
 
-### getAgeSignals always throws an error on some Android devices
+</Accordion>
+<Accordion title="getAgeSignals always throws an error on some Android devices" id="getagesignals-always-throws-an-error-on-some-android-devices">
 
 During the beta period, Play Age Signals may return `API_NOT_AVAILABLE` or throw exceptions on some devices. Always wrap calls in a try/catch block and provide a conservative fallback for age-gated flows when signals are unavailable.
 
-### requireMinimumAge returns allowed: false even for adult users
+</Accordion>
+<Accordion title="requireMinimumAge returns allowed: false even for adult users" id="requireminimumage-returns-allowed-false-even-for-adult-users">
 
 If `ageLowerBound` is missing from the response (signals returned UNKNOWN), `allowed` will be false. This is expected behavior. Design your UI to apply a conservative default when verification is not available, and provide an alternative flow if needed.
+
+</Accordion>
+</AccordionGroup>

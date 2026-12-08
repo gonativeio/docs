@@ -149,25 +149,33 @@ Use this checklist to ensure Cordial is working correctly in your app:
 
 ## Troubleshooting
 
-### Cordial bridge functions are undefined or not working
+<AccordionGroup>
+<Accordion title="Cordial bridge functions are undefined or not working" id="cordial-bridge-functions-are-undefined-or-not-working">
 
 Ensure the JavaScript Bridge is enabled in Median App Studio and that you are calling bridge functions after the page has fully loaded. Also verify that the Cordial plugin is enabled in your app's plugin configuration in App Studio.
 
-### Push permission prompt is not appearing
+</Accordion>
+<Accordion title="Push permission prompt isn't appearing" id="push-permission-prompt-is-not-appearing">
 
 Check that `requestPermission` is being called from a user-initiated action such as a button tap. On iOS, the system permission prompt can only be shown once per app install — if the user has already denied permission, they must enable notifications manually in iOS Settings. Use `permissionStatus` first to check the current state before calling `requestPermission`.
 
-### `setContact` is not registering the user in Cordial
+</Accordion>
+<Accordion title="setContact isn't registering the user in Cordial" id="setcontact-is-not-registering-the-user-in-cordial">
 
 Verify that the `primaryKey` value matches the format expected by your Cordial account (typically an email address). Confirm that the Cordial SDK is initialized in your app before the bridge function is called. Check the Cordial dashboard to confirm whether contact records are being created or updated.
 
-### Notification links are opening in the system browser instead of in-app
+</Accordion>
+<Accordion title="Notification links are opening in the system browser instead of in-app" id="notification-links-are-opening-in-the-system-browser-instead-of-in-app">
 
 Deep linking must be configured in your Median app settings for notification URLs to open inside the app. Go to **Link Handling → Universal Links / Deep Links / Web Credentials** in App Studio and add the domains used in your Cordial notification campaigns, with **Universal Links** selected.
 
-### `permissionStatus` returns an unexpected value
+</Accordion>
+<Accordion title="permissionStatus returns an unexpected value" id="permissionstatus-returns-an-unexpected-value">
 
 On iOS, permission states include `notDetermined`, `denied`, `authorized`, `provisional`, and `ephemeral`. If the status is `denied`, the user must re-enable notifications in iOS Settings — `requestPermission` will not show the prompt again. On Android 13+, ensure the `POST_NOTIFICATIONS` permission is declared in the app manifest.
+
+</Accordion>
+</AccordionGroup>
 
 <Info>
   **Still having trouble?**

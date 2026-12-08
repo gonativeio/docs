@@ -221,25 +221,33 @@ Use this checklist to ensure MoEngage is working correctly in your app:
 
 ## Troubleshooting
 
-### Notification links do not open inside the app
+<AccordionGroup>
+<Accordion title="Notification links don't open inside the app" id="notification-links-do-not-open-inside-the-app">
 
 Set up Median deep linking in App Studio so notification URLs resolve to in-app destinations. Without deep linking configured, tapping notification links may open an external browser instead.
 
-### MoEngage JavaScript Bridge methods are undefined at runtime
+</Accordion>
+<Accordion title="MoEngage JavaScript Bridge methods are undefined at runtime" id="moengage-javascript-bridge-methods-are-undefined-at-runtime">
 
 Confirm the MoEngage plugin is enabled in App Studio and that the JavaScript Bridge is active for your app. Call JavaScript Bridge methods after the page is fully loaded.
 
-### Push notifications not delivered on Android
+</Accordion>
+<Accordion title="Push notifications not delivered on Android" id="push-notifications-not-delivered-on-android">
 
 Verify FCM Authentication is configured correctly in your MoEngage dashboard. Confirm the Google Services configuration in App Studio matches your Firebase project.
 
-### Push notifications not delivered on iOS
+</Accordion>
+<Accordion title="Push notifications not delivered on iOS" id="push-notifications-not-delivered-on-ios">
 
 Verify APNS Authentication Key is correctly configured in your MoEngage dashboard. Confirm push entitlements and provisioning profiles are set for your iOS build.
 
-### promptNotification has no effect on Android 12 and below
+</Accordion>
+<Accordion title="promptNotification has no effect on Android 12 and below" id="promptnotification-has-no-effect-on-android-12-and-below">
 
 This is expected behavior. On Android 12 and below, push permission is always granted without user intervention. The prompt dialog is shown on Android 13 and above only.
+
+</Accordion>
+</AccordionGroup>
 
 <Info>
   **Still having trouble?**
