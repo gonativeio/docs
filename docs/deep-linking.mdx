@@ -47,7 +47,7 @@ Add both your **root domain** and the **`www`** host (for example, `median.co` a
     Open the **iOS** and **Android** tabs. Copy or download each file and upload it to the path App Studio shows, over HTTPS with no redirects.
 
     - **iOS:** Upload the same `apple-app-site-association` file to every domain. Replace `<Team ID>` with your [Apple Team ID](https://developer.apple.com/help/glossary/team-id/) first.
-    - **Android:** With **App Links**, upload `assetlinks.json` to each domain that uses Universal Links. Your app's signing fingerprint is added to the file after your first Android build. **Web Links** need no file.
+    - **Android:** With **App Links**, upload `assetlinks.json` to each domain that uses Universal Links. Your app's signing fingerprint is added to the file after your first Android build. Google Play signs your published app with its own app signing key, so also add the SHA-256 fingerprint from the **App signing** page in Play Console to `sha256_cert_fingerprints`. See [Use Play App Signing](https://support.google.com/googleplay/android-developer/answer/9842756). **Web Links** need no file.
   </Step>
   <Step title="Rebuild your app">
     Your domains are added to your app when it's built, so rebuild after you change them. Then check your setup with the [Deep Linking Validator](/docs/deep-linking-validator).
