@@ -16,59 +16,161 @@ import { DeveloperDemo } from "/snippets/developer-demo.jsx";
 
 import { MedianLogo } from "/snippets/median-logo.jsx";
 
-Configure your website to enable social login using the Median JavaScript Bridge.
+After you set up the providers, your website needs a second sign-in path for the app. In a browser, your current sign-in buttons keep working as they do today. In the app, your buttons call the Median JavaScript Bridge, which opens the native sign-in screen and returns a token to your website.
 
-This guide is for developers who've already set up social login ([Facebook](/docs/facebook-login-configuration), [Google](/docs/google-sign-in-configuration), or [Apple](/docs/sign-in-with-apple-configuration)) on their website and want to add Median's Social Login plugin for a native app experience.
+This page covers the changes every website needs. The guide for your token method covers the rest.
 
-<DeveloperDemo path="social-login" />
+<DeveloperDemo feature="social login" path="social-login" />
 
-## How it works
+<Visibility for="agents">
+**Notes for AI agents**
 
-You'll use the Median JavaScript Bridge methods to trigger native login flows for each social provider. These methods only work when your website is running inside your app, not in a regular browser.
+- Detect the app with `navigator.userAgent.indexOf("median") >= 0` before the buttons render. Show app buttons in the app and the existing web buttons in browsers. Don't remove the web sign-in.
+- Guard every Bridge call with `typeof median !== "undefined"`, or `Median.isNativeApp()` with the npm package.
+- Hide the Apple app button when the user agent contains `Android`.
+- Use one token method for every provider: `redirectUri` for server-created sessions, `callback` for page or SDK-created sessions such as Supabase or Firebase.
+- On sign-out, end the backend session, then call `median.socialLogin.google.logout()` and `median.socialLogin.facebook.logout()`. Apple has no sign-out method.
+- Turn off Google One Tap and other scripts that open web sign-in when the page runs in the app.
+</Visibility>
 
-The plugin works with your current authentication infrastructure, using the same API endpoints or JavaScript callback functions you already have for browser-based login. Whether you set up server-side redirects or client-side JavaScript callbacks, the plugin taps into your existing authentication flow without needing to rebuild your backend.
+## Why your current buttons don't work in the app
 
-Here's the approach:
+Web sign-in buttons open the provider's sign-in page inside the app's webview. Google and Meta block this for security reasons:
 
-- Show your standard login buttons when users visit your site in a browser.
-- Show the same buttons with modified JavaScript functionality that calls the JavaScript Bridge methods when they visit through your app (no styling changes needed).
+- Google rejects it with `Error 403: disallowed_useragent`. See [Google's announcement <Icon icon="arrow-up-right-from-square" size={12} />](https://developers.googleblog.com/en/upcoming-security-changes-to-googles-oauth-20-authorization-endpoint-in-embedded-webviews/).
+- Meta no longer supports Facebook Login in embedded browsers on Android. See [Meta's announcement <Icon icon="arrow-up-right-from-square" size={12} />](https://developers.facebook.com/blog/post/2021/06/28/deprecating-support-fb-login-authentication-android-embedded-browsers/).
 
-### Example implementation
+So in the app, the same buttons must call the JavaScript Bridge instead.
 
-Here's how to set this up with JavaScript:
+## Implementation guide
+
+### Step 1: Detect the app and swap the buttons
+
+Median adds `median` to the user agent of every request from your app. Use it to decide which buttons to show before the page renders, so users never see the wrong ones.
 
 <MedianLogo />
 
 <CodeGroup>
-  ```html HTML
-  <button class="facebook-login browser-only" onclick="facebookLogin()">
-  	Log In With Facebook
-  </button>
-  
-  <button
-  class="facebook-login native-only"
-  onclick="median.socialLogin.facebook.login({ 'redirectUri' : 'https://median-social-logins-demo.web.app/auth/facebook/redirect', 'scope' : 'public_profile, email' });"
-  >
-  Log in With Facebook
-  </button>
-  
-  <script>
-  const isMedian = navigator.userAgent.indexOf("median") >= 0;
-  
-  if (isMedian) {
-      	// Remove browser-only buttons
-      	const elements = document.getElementsByClassName("browser-only");
-      	while (elements.length > 0) {
-          	elements[0].parentNode.removeChild(elements[0]);
-      	}
-  } else {
-      	// Remove native-only buttons
-      	const elements = document.getElementsByClassName("native-only");
-      	while (elements.length > 0) {
-          	elements[0].parentNode.removeChild(elements[0]);
-      	}
+
+```html HTML
+<!-- Browser: your existing buttons -->
+<div class="browser-only">
+  <button onclick="webGoogleSignIn()">Sign in with Google</button>
+</div>
+
+<!-- App: buttons that call the JavaScript Bridge -->
+<div class="app-only">
+  <button onclick="appGoogleSignIn()">Sign in with Google</button>
+</div>
+
+<script>
+  const isMedianApp = navigator.userAgent.indexOf("median") >= 0;
+  document.documentElement.classList.add(isMedianApp ? "in-app" : "in-browser");
+</script>
+
+<style>
+  .in-app .browser-only,
+  .in-browser .app-only {
+    display: none;
   }
-  </script>
-  
-  ```
+</style>
+```
+
 </CodeGroup>
+
+Keep the button design the same in both places. Follow each provider's branding rules for the button: [Google <Icon icon="arrow-up-right-from-square" size={12} />](https://developers.google.com/identity/branding-guidelines), [Apple <Icon icon="arrow-up-right-from-square" size={12} />](https://developer.apple.com/design/human-interface-guidelines/sign-in-with-apple), and [Facebook <Icon icon="arrow-up-right-from-square" size={12} />](https://developers.facebook.com/docs/facebook-login/userexperience).
+
+<Tip>
+**Server-side detection**
+
+You can also read the user agent on your server and render only the right buttons. This works well for server-rendered sites.
+</Tip>
+
+### Step 2: Show only the providers each platform supports
+
+Sign in with Apple works only on iOS. Hide the app button for Apple on Android, and only show providers you've enabled in App Studio.
+
+<MedianLogo />
+
+<CodeGroup>
+
+```javascript JavaScript
+const isMedianApp = navigator.userAgent.indexOf("median") >= 0;
+const isAndroid = /android/i.test(navigator.userAgent);
+
+if (isMedianApp && isAndroid) {
+  document.querySelectorAll(".apple-sign-in").forEach(function (el) {
+    el.style.display = "none";
+  });
+}
+```
+
+</CodeGroup>
+
+### Step 3: Choose how your website receives the token
+
+Each sign-in call takes either a `redirectUri` or a `callback`. Pick one method and use it for every provider.
+
+| | Server-side redirects | JavaScript callbacks |
+| --- | --- | --- |
+| What happens after sign-in | The app loads your `redirectUri` with the token as URL parameters | Your JavaScript function runs with the token |
+| Choose it when | Your server creates the session, for example with cookies | Your page or auth SDK creates the session, for example Supabase or Firebase |
+| Works with most AI app builders | Rarely | Yes, if you can edit the sign-in page |
+
+<CardGroup cols={2}>
+  <Card title="Server-side redirects" icon="server" href="/docs/social-login-server-side-redirects">
+    Receive the token on a backend endpoint and create the session there.
+  </Card>
+  <Card title="JavaScript callbacks" icon="code" href="/docs/social-login-javascript-callbacks">
+    Receive the token in a JavaScript function on your page.
+  </Card>
+</CardGroup>
+
+### Step 4: Sign users out of the provider too
+
+When a user signs out, end the session in your backend as usual. Then also sign them out of the native Google or Facebook SDK, so the next sign-in shows the account picker instead of reusing the last account.
+
+<MedianLogo />
+
+<CodeGroup>
+
+```javascript JavaScript
+function signOutOfApp() {
+  // 1. End the session in your own backend first
+  // 2. Then sign out of the native provider SDKs
+  if (typeof median !== "undefined") {
+    median.socialLogin.google.logout({
+      callback: function () {
+        console.log("Signed out of Google");
+      },
+    });
+    median.socialLogin.facebook.logout({
+      callback: function () {
+        console.log("Signed out of Facebook");
+      },
+    });
+  }
+}
+```
+
+</CodeGroup>
+
+Sign in with Apple has no sign-out method. Apple keeps the user's choice in their Apple Account, and your app only needs to end its own session.
+
+### Step 5: Test on a device
+
+Test in a rebuilt app on a real device, not only in Median's Mobile Device Simulators. Use the checklist in [Test and troubleshoot social login](/docs/social-login-troubleshooting#testing-checklist).
+
+## Troubleshooting
+
+### Nothing happens when the user taps an app button
+
+- Open the page with [Safari Web Inspector](/docs/ios-debugging) or [Chrome remote debugging](/docs/android-debugging) and check the console for `median is not defined`. If you use a framework such as React, see [JavaScript Bridge](/docs/javascript-bridge#javascript-bridge-library).
+- If you set **Allowed URLs** for the JavaScript Bridge in App Studio, make sure your sign-in page matches. See [Restricting bridge access by URL](/docs/javascript-bridge#restricting-bridge-access-by-url).
+- Check that the provider is enabled in **Native Plugins → Social Login** and that you rebuilt the app afterward.
+
+### The app still shows the web sign-in page or a 403 error
+
+The page showed the browser button inside the app. Check that your app detection runs before the buttons render, and that no other script, such as the Google Identity Services one-tap prompt, opens a web sign-in in the app.
+
+For more problems and answers, see [Test and troubleshoot social login](/docs/social-login-troubleshooting).

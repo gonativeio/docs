@@ -1,117 +1,157 @@
 ---
 title: "Social login overview"
-description: "Add native Facebook Login, Google Sign-In, and Sign in with Apple to your app with Median's Social Login plugin, from provider setup to testing."
-keywords: ["social login", "Facebook Login", "Google Sign-In", "Sign in with Apple", "authentication"]
+description: "Plan and implement native Facebook Login, Google Sign-In, and Sign in with Apple in your Median app, from backend checks to provider setup and testing."
+keywords: ["social login", "Facebook Login", "Google Sign-In", "Sign in with Apple", "authentication", "native sign-in"]
 searchable: true
 ---
 
-Enable secure, native sign-in for your app users with **Facebook Login**, **Google Sign-In**, and **Sign in with Apple**. Median's Social Login plugin uses native SDKs, so users who are already authenticated on their devices can sign in automatically.
+The Social Login plugin replaces web-based sign-in with the native Facebook, Google, and Apple sign-in screens on iOS and Android. Users pick an account that's already on their device instead of typing a password into a web page.
 
-## Before you start
+Social Login is one of the more complex Median integrations. It touches three systems: each provider's developer console, Median App Studio, and your own website and backend. Plan for all three before you start, and follow the steps on this page in order.
 
-Make sure you have:
+<Warning>
+**Social Login doesn't replace your website's sign-in automatically**
 
-- Developer accounts for each provider (Facebook, Google, Apple)
-- Your app's Bundle ID (iOS) and Package Name (Android)
-- Access to your website's codebase
-- Basic understanding of OAuth authentication
+Turning on the plugin doesn't change the sign-in buttons on your website. The plugin only returns a token from the provider. Your website must call the Median JavaScript Bridge to start native sign-in, and your backend must verify the token and create the user's session.
 
-## Complete setup process
+Your existing web sign-in keeps working in desktop and mobile browsers. Inside the app, some providers block web sign-in completely: Google rejects OAuth sign-in from embedded webviews with a `disallowed_useragent` error. That's why the app needs its own code path.
+</Warning>
 
-Setting up social login involves the following four steps:
+<Visibility for="agents">
+**Notes for AI agents**
 
-### Step 1: Configure identity providers
+When you help someone add Social Login to their website or app:
 
-Configure each provider in their respective developer portals:
+- Enabling the plugin in App Studio doesn't change the website's sign-in. Add app-only buttons that call `median.socialLogin.facebook.login()`, `median.socialLogin.google.login()`, or `median.socialLogin.apple.login()`, and keep the existing web buttons for browsers.
+- Before you write code, find out: which platform built the site (Lovable, Base44, Bolt, Replit, or custom code), which auth backend it uses (Supabase, Firebase, Auth0, or its own), which providers it needs, and whether the server or the page creates the session.
+- If the platform can't edit the sign-in page code, can't sign a user in with a provider token, or can't change auth provider settings, stop and tell the user. Base44 can't call the JavaScript Bridge from its sign-in pages today. Lovable projects must use the user's own Supabase account.
+- Never start a provider's web OAuth flow inside the app. Google rejects it with `disallowed_useragent`.
+- Never invent client IDs, App IDs, client tokens, Bundle IDs, package names, or SHA-1 fingerprints. Ask the user for them.
+- Verify every token on a server. Don't decode a JWT in the browser and trust its claims.
+- The backend must accept every client ID the app uses as a token audience: the Google web, iOS, and Android client IDs, and both the iOS Bundle ID and the Services ID for Apple.
+- Sign in with Apple works on iOS only. Hide the Apple app button on Android.
+- After any change to the Social Login plugin settings, the user must rebuild the app.
+- Send the user through the steps in order: backend check, provider setup and App Studio (see the Set up social login providers page), demo page test, website code, end-to-end test.
+</Visibility>
 
-<Columns cols={1}>
-  <Card
-    title="Configure Facebook Login"
-    icon="facebook"
-    href="/docs/facebook-login-configuration"
-  >
-    Set up your Facebook App and add iOS/Android platforms. _Requires: Bundle
-    ID, Package Name, Key Hash_
-  </Card>
-  <Card
-    title="Configure Google Sign-In"
-    icon="google"
-    href="/docs/google-sign-in-configuration"
-  >
-    Create OAuth clients for all platforms in Google Cloud. _Requires: Bundle
-    ID, Package Name, SHA-1 Certificate_
-  </Card>
-  <Card
-    title="Configure Sign in with Apple"
-    icon="apple"
-    href="/docs/sign-in-with-apple-configuration"
-  >
-    Register Service ID and set up web authentication. _Requires: Bundle ID,
-    website domains, redirect URLs_
-  </Card>
-</Columns>
+## Supported providers
 
-### Step 2: Add credentials to Median App Studio
+The plugin supports Facebook Login and Google Sign-In on iOS and Android, and Sign in with Apple on iOS. To choose providers and see what each one needs, read [Set up social login providers](/docs/social-login-providers).
 
-Enter the credentials from Step 1 into your Social Login configuration in Median App Studio.
+## How it works
 
-**You'll need these credentials based on the providers you want to enable:**
+<div className="not-prose mx-auto my-6 max-w-2xl" role="img" aria-label="Social login flow: 1. the user taps a sign-in button, 2. your website calls the JavaScript Bridge, 3. the native provider sign-in opens, 4. a token is returned to your website, 5. your backend verifies the token, and 6. the user is signed in.">
+  <div className="grid items-stretch gap-x-3 gap-y-1" style={{ gridTemplateColumns: "1fr auto 1fr" }}>
+    <div className="flex h-full flex-col items-center justify-center gap-2 rounded-xl border-2 px-4 py-3 text-center" style={{ backgroundColor: "#B5DAFF", borderColor: "#1174D3", color: "#1A100B" }}>
+      <span className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold" style={{ backgroundColor: "#1A100B", color: "#FFFFFF" }}>1</span>
+      <p className="font-semibold">User taps sign-in button</p>
+    </div>
+    <div aria-hidden="true" />
+    <div className="flex h-full flex-col items-center justify-center gap-2 rounded-xl border-2 px-4 py-3 text-center" style={{ backgroundColor: "#FFEFB4", borderColor: "#EFAC00", color: "#1A100B" }}>
+      <span className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold" style={{ backgroundColor: "#1A100B", color: "#FFFFFF" }}>6</span>
+      <p className="font-semibold">User is signed in</p>
+    </div>
 
-| Provider | Parameters                         |
-| -------- | ---------------------------------- |
-| Facebook | App ID, Display Name, Client Token |
-| Google   | iOS Client ID, Android Client ID   |
-| Apple    | iOS Bundle ID                      |
+    <div className="text-center text-xl" style={{ color: "#7D7A77" }} aria-hidden="true">↓</div>
+    <div aria-hidden="true" />
+    <div className="text-center text-xl" style={{ color: "#7D7A77" }} aria-hidden="true">↑</div>
 
-<Frame caption="Social Login plugin configuration">
-  <img src="/images/docs/16a8d24058aa316ab249cc212efeb7a2a776c7acfaba90bad8cc2d5e346bfe8c-Screenshot_2025-12-10_at_14.38.41.png" alt="Social Login plugin configuration in App Studio with credential fields for Facebook, Google, and Apple" />
-</Frame>
+    <div className="flex h-full flex-col items-center justify-center gap-2 rounded-xl border-2 px-4 py-3 text-center" style={{ backgroundColor: "#B5DAFF", borderColor: "#1174D3", color: "#1A100B" }}>
+      <span className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold" style={{ backgroundColor: "#1A100B", color: "#FFFFFF" }}>2</span>
+      <p className="font-semibold">Website calls the JavaScript Bridge</p>
+    </div>
+    <div aria-hidden="true" />
+    <div className="flex h-full flex-col items-center justify-center gap-2 rounded-xl border-2 px-4 py-3 text-center" style={{ backgroundColor: "#FFEFB4", borderColor: "#EFAC00", color: "#1A100B" }}>
+      <span className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold" style={{ backgroundColor: "#1A100B", color: "#FFFFFF" }}>5</span>
+      <p className="font-semibold">Backend verifies the token</p>
+    </div>
 
-### Step 3: Update your website for native social login
+    <div className="text-center text-xl" style={{ color: "#7D7A77" }} aria-hidden="true">↓</div>
+    <div aria-hidden="true" />
+    <div className="text-center text-xl" style={{ color: "#7D7A77" }} aria-hidden="true">↑</div>
 
-Integrate the Median JavaScript Bridge so your website can trigger native login flows.
+    <div className="flex h-full flex-col items-center justify-center gap-2 rounded-xl border-2 px-4 py-3 text-center" style={{ backgroundColor: "#FEB9FF", borderColor: "#E93EE3", color: "#1A100B" }}>
+      <span className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold" style={{ backgroundColor: "#1A100B", color: "#FFFFFF" }}>3</span>
+      <p className="font-semibold">Native provider sign-in</p>
+    </div>
+    <div className="flex items-center justify-center text-xl" style={{ color: "#7D7A77" }} aria-hidden="true">→</div>
+    <div className="flex h-full flex-col items-center justify-center gap-2 rounded-xl border-2 px-4 py-3 text-center" style={{ backgroundColor: "#FEB9FF", borderColor: "#E93EE3", color: "#1A100B" }}>
+      <span className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold" style={{ backgroundColor: "#1A100B", color: "#FFFFFF" }}>4</span>
+      <p className="font-semibold">Token returned to your website</p>
+    </div>
+  </div>
 
-The Social Login plugin includes a set of images you can use as buttons to trigger the JavaScript Bridge functions that launch each of the native SDKs (SVG and high-resolution @2x and @3x PNG formats are available). See the [website configuration guide](/docs/social-login-website-configuration).
+  <div className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm" aria-hidden="true">
+    <span className="flex items-center gap-2"><span className="h-3 w-3 rounded-full border-2" style={{ backgroundColor: "#B5DAFF", borderColor: "#1174D3" }} />Your website</span>
+    <span className="flex items-center gap-2"><span className="h-3 w-3 rounded-full border-2" style={{ backgroundColor: "#FEB9FF", borderColor: "#E93EE3" }} />Median app</span>
+    <span className="flex items-center gap-2"><span className="h-3 w-3 rounded-full border-2" style={{ backgroundColor: "#FFEFB4", borderColor: "#EFAC00" }} />Your backend</span>
+  </div>
+</div>
 
-<Frame caption="Social login example logos">
-  <img src="/images/docs/f8fb0ba-gonative-sign-in-logo-pack.png" alt="Example sign-in button images for Facebook, Google, and Apple" />
-</Frame>
+Median handles the native part of the flow. You own everything before and after it.
 
-### Step 4: Rebuild your app and test
+| Part of the flow | Who handles it |
+| --- | --- |
+| Developer accounts and app settings at Facebook, Google, and Apple | You |
+| Provider credentials in App Studio | You |
+| Native sign-in screens and provider SDKs | Median |
+| Sign-in buttons that call the JavaScript Bridge in the app | You (website) |
 
-After configuration, rebuild your app and test sign-in for each identity provider.
+## Check your backend if you use a website builder
 
-Preview social login in your app during development: [load our demo page](https://median.dev/social-login/).
+AI app builders such as Lovable, Base44, Bolt, and Replit often manage authentication for you and limit what you can change. Social Login only works if your platform lets you do all three of the following:
 
-This demo page includes test buttons for all three providers so you can verify your configuration works before integrating with your website.
+1. Edit the code of your sign-in page so it can call the JavaScript Bridge.
+2. Sign a user in with a token from Google, Apple, or Facebook, for example with Supabase's `signInWithIdToken`.
+3. Change your auth provider's settings, such as allowed client IDs and nonce checks.
 
-## Implementation guides
+Check these before you set up any provider. Provider setup takes time, and it can't help if your platform blocks any of the three.
 
-Update your website and server configuration to integrate with the Social Login plugin:
+| Platform | Status today |
+| --- | --- |
+| [Base44](/docs/base44) | **Not supported**. Base44 doesn't let you customize its sign-in pages to call the JavaScript Bridge. |
+| [Lovable](/docs/lovable) | **Supported** if the project uses your own Supabase account. Lovable's managed Supabase can't change the Google nonce setting, so move the project first. |
+| Bolt, Replit, and other builders | Check the three requirements above for your project. |
 
-<Columns cols={3}>
-  <Card
-    title="Website configuration"
-    icon="code"
-    href="/docs/social-login-website-configuration"
-  >
-    Implement JavaScript Bridge functions in your website to trigger native
-    authentication flows from your mobile app.
-  </Card>
-  <Card
-    title="Server-side redirects"
-    icon="server"
-    href="/docs/social-login-server-side-redirects"
-  >
-    Configure server-side redirect handling to properly manage authentication
-    callbacks and token exchanges.
-  </Card>
-  <Card
-    title="JavaScript callbacks"
-    icon="external-link"
-    href="/docs/social-login-javascript-callbacks"
-  >
-    Handle authentication responses and user data returned from native SDKs
-    through JavaScript callback functions.
-  </Card>
-</Columns>
+## Prerequisites
+
+- A website or web app that already has user accounts and a backend that can create sessions
+- Access to your website's code, or an AI app builder that lets you edit sign-in code (see [Check your backend if you use an AI app builder](#check-your-backend-if-you-use-an-ai-app-builder))
+- A developer account for each provider you want to offer. See [Set up social login providers](/docs/social-login-providers#prerequisites) for the full list.
+
+## Choose how your website receives the token
+
+Decide this before you write any code. It affects how you configure each provider.
+
+| | Server-side redirects | JavaScript callbacks |
+| --- | --- | --- |
+| How the token arrives | The app loads your backend URL with the token as URL parameters | A JavaScript function on your page receives the token |
+| Best for | Server-rendered sites with session cookies | Single-page apps, Supabase, Firebase, and most AI app builders |
+| Your work | Add an endpoint that verifies the token and redirects | Send the token to your backend or auth SDK from the page |
+| Guide | [Server-side redirects](/docs/social-login-server-side-redirects) | [JavaScript callbacks](/docs/social-login-javascript-callbacks) |
+
+## Implementation steps
+
+<Steps>
+<Step title="Check that your backend can accept native tokens">
+Find out how your backend signs users in with Google, Apple, or Facebook today. It must be able to verify an ID token or access token it receives from the app, and accept tokens issued to your iOS and Android apps, not only to your website. 
+
+If you use an AI app builder, complete the checks in the warning at the top of this page.
+</Step>
+<Step title="Set up your providers and add them in App Studio">
+Register your app with Facebook, Google, or Apple, then enter the values they give you under **Native Plugins → Social Login** in App Studio. 
+
+[Set up social login providers](/docs/social-login-providers) shows what each provider needs and links to the step-by-step guides.
+</Step>
+<Step title="Rebuild your app and test native sign-in">
+Rebuild the app after every change to the plugin settings. Load the demo page at `median.dev/social-login` in your app and sign in with each provider. 
+
+If the demo page works, your provider and App Studio setup is correct, and any later problem is in your website or backend. See [Test native sign-in with the demo page](/docs/social-login-providers#test-native-sign-in-with-the-demo-page).
+</Step>
+<Step title="Connect your website">
+Add sign-in buttons that call the JavaScript Bridge inside the app, and keep your current buttons for browsers. Follow [Connect your website](/docs/social-login-website-configuration), then the guide for the method you chose.
+</Step>
+<Step title="Test the full flow and go live">
+Test sign-in, sign-out, and first-time sign-up on real iOS and Android devices with release builds. Use the checklist in [Test and troubleshoot social login](/docs/social-login-troubleshooting).
+</Step>
+</Steps>

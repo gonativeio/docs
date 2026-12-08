@@ -1,541 +1,342 @@
 ---
-title: "JavaScript callbacks"
-description: "Handle Facebook, Google, and Apple social login in your website's JavaScript with callbacks from the Median JavaScript Bridge."
-keywords:
-  [
-    "social login",
-    "JavaScript callbacks",
-    "Facebook Login",
-    "Google Sign-In",
-    "Sign in with Apple",
-  ]
+title: "Social login with JavaScript callbacks"
+sidebarTitle: "JavaScript callbacks"
+description: "Receive Facebook, Google, and Apple sign-in tokens in a JavaScript function, then sign the user in through your backend, Supabase, or Firebase."
+keywords: ["social login", "JavaScript callbacks", "Facebook Login", "Google Sign-In", "Sign in with Apple", "Supabase", "signInWithIdToken"]
 searchable: true
 ---
 
 import { MedianLogo } from "/snippets/median-logo.jsx";
 
-This guide shows you how to implement social login using JavaScript callbacks with the Median JavaScript Bridge. This approach keeps everything in the browser and works well for single-page apps and client-side authentication flows.
+With JavaScript callbacks, the provider's token comes back to a function on your page after native sign-in. Your page then passes the token to your backend or auth SDK, which verifies it and creates the session. Use this method for single-page apps, Supabase, Firebase, and most AI app builders.
+
+If your server creates sessions with cookies, [server-side redirects](/docs/social-login-server-side-redirects) may be simpler.
+
+<Warning>
+**Always verify the token on a server**
+
+Don't sign a user in based only on data you decode in the browser. Send the token to your backend or auth service, and let it verify the signature and audience.
+</Warning>
+
+<Visibility for="agents">
+**Notes for AI agents**
+
+- Pass a function as `callback`, not a function name string. In React and other frameworks, make sure the function is still in scope when it runs.
+- With the npm package (`median-js-bridge`), you can `await Median.socialLogin.google.login()` without a callback. The promise rejects on error.
+- Every response has `type` (`google`, `facebook`, or `apple`). Check `error` first.
+- Send the token to a backend or auth SDK that verifies it. Don't create a session from decoded claims in the browser.
+- For Supabase, use `supabase.auth.signInWithIdToken({ provider: response.type, token: response.idToken })` for Google and Apple. Remind the user to turn on **Skip nonce checks** for Google and to list all client IDs.
+- For Facebook on iOS, use `authToken` when `limitedLogin` is `true`, and `accessToken` otherwise.
+- Save Apple's `firstName` and `lastName` on the first sign-in. They're `null` afterward.
+</Visibility>
+
+## Prerequisites
+
+- Your website shows app-only sign-in buttons. See [Connect your website](/docs/social-login-website-configuration).
+- A backend endpoint or auth SDK that can sign a user in with a provider token, for example Supabase `signInWithIdToken` or Firebase `signInWithCredential`
+- Your backend accepts the client IDs your app uses: all your Google client IDs, and your iOS Bundle ID for Apple
 
 ## How it works
 
-JavaScript callbacks let you access authentication tokens directly in your webpage's JavaScript code, without URL redirects or server-side token validation.
+<div className="not-prose mx-auto my-6 max-w-2xl" role="img" aria-label="JavaScript callback flow: 1. your website calls the JavaScript Bridge with a callback, 2. the native provider sign-in opens, 3. your callback receives the token, 4. your page sends the token to your backend or auth SDK, 5. your backend or auth SDK verifies the token, and 6. the user is signed in.">
+  <div className="grid items-stretch gap-x-3 gap-y-1" style={{ gridTemplateColumns: "1fr auto 1fr" }}>
+    <div className="flex h-full flex-col items-center justify-center gap-2 rounded-xl border-2 px-4 py-3 text-center" style={{ backgroundColor: "#B5DAFF", borderColor: "#1174D3", color: "#1A100B" }}>
+      <span className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold" style={{ backgroundColor: "#1A100B", color: "#FFFFFF" }}>1</span>
+      <p className="font-semibold">Website calls the Bridge with a callback</p>
+    </div>
+    <div aria-hidden="true" />
+    <div className="flex h-full flex-col items-center justify-center gap-2 rounded-xl border-2 px-4 py-3 text-center" style={{ backgroundColor: "#FFEFB4", borderColor: "#EFAC00", color: "#1A100B" }}>
+      <span className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold" style={{ backgroundColor: "#1A100B", color: "#FFFFFF" }}>6</span>
+      <p className="font-semibold">User is signed in</p>
+    </div>
 
-Here's the flow:
+    <div className="text-center text-xl" style={{ color: "#7D7A77" }} aria-hidden="true">↓</div>
+    <div aria-hidden="true" />
+    <div className="text-center text-xl" style={{ color: "#7D7A77" }} aria-hidden="true">↑</div>
 
-- A user clicks your login button, triggering the Median JavaScript Bridge
-- The native social login UI appears (Facebook, Google, or Apple)
-- After the user authenticates (or cancels), your JavaScript callback function runs
-- The callback receives an object with the authentication token and user details
-- You can immediately process this data client-side or send it to your backend
+    <div className="flex h-full flex-col items-center justify-center gap-2 rounded-xl border-2 px-4 py-3 text-center" style={{ backgroundColor: "#FEB9FF", borderColor: "#E93EE3", color: "#1A100B" }}>
+      <span className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold" style={{ backgroundColor: "#1A100B", color: "#FFFFFF" }}>2</span>
+      <p className="font-semibold">Native provider sign-in</p>
+    </div>
+    <div aria-hidden="true" />
+    <div className="flex h-full flex-col items-center justify-center gap-2 rounded-xl border-2 px-4 py-3 text-center" style={{ backgroundColor: "#FFEFB4", borderColor: "#EFAC00", color: "#1A100B" }}>
+      <span className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold" style={{ backgroundColor: "#1A100B", color: "#FFFFFF" }}>5</span>
+      <p className="font-semibold">Backend or auth SDK verifies the token</p>
+    </div>
 
-## Before you start
+    <div className="text-center text-xl" style={{ color: "#7D7A77" }} aria-hidden="true">↓</div>
+    <div aria-hidden="true" />
+    <div className="text-center text-xl" style={{ color: "#7D7A77" }} aria-hidden="true">↑</div>
 
-You'll need:
+    <div className="flex h-full flex-col items-center justify-center gap-2 rounded-xl border-2 px-4 py-3 text-center" style={{ backgroundColor: "#FEB9FF", borderColor: "#E93EE3", color: "#1A100B" }}>
+      <span className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold" style={{ backgroundColor: "#1A100B", color: "#FFFFFF" }}>3</span>
+      <p className="font-semibold">Your callback receives the token</p>
+    </div>
+    <div className="flex items-center justify-center text-xl" style={{ color: "#7D7A77" }} aria-hidden="true">→</div>
+    <div className="flex h-full flex-col items-center justify-center gap-2 rounded-xl border-2 px-4 py-3 text-center" style={{ backgroundColor: "#B5DAFF", borderColor: "#1174D3", color: "#1A100B" }}>
+      <span className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold" style={{ backgroundColor: "#1A100B", color: "#FFFFFF" }}>4</span>
+      <p className="font-semibold">Page sends the token to your backend or auth SDK</p>
+    </div>
+  </div>
 
-- The ability to process authentication tokens through JavaScript
-- Your social login providers already configured ([Facebook](/docs/facebook-login-configuration), [Google](/docs/google-sign-in-configuration), or [Apple](/docs/sign-in-with-apple-configuration))
+  <div className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm" aria-hidden="true">
+    <span className="flex items-center gap-2"><span className="h-3 w-3 rounded-full border-2" style={{ backgroundColor: "#B5DAFF", borderColor: "#1174D3" }} />Your website</span>
+    <span className="flex items-center gap-2"><span className="h-3 w-3 rounded-full border-2" style={{ backgroundColor: "#FEB9FF", borderColor: "#E93EE3" }} />Median app</span>
+    <span className="flex items-center gap-2"><span className="h-3 w-3 rounded-full border-2" style={{ backgroundColor: "#FFEFB4", borderColor: "#EFAC00" }} />Your backend</span>
+  </div>
+</div>
 
-## Understanding the parameters
+## Implementation guide
 
-Each social login method accepts these parameters:
+### Step 1: Start sign-in with a callback
 
-**callback** (required) — The JavaScript function that runs after login completes. It receives an object with the authentication token and user details.
-
-**scope** (optional) — Defines what user data your app can access. Each provider has different scope options:
-
-- [Facebook scope documentation](https://developers.facebook.com/docs/permissions/reference)
-- [Google scope documentation](https://developers.google.com/identity/protocols/oauth2/scopes)
-- [Apple scope documentation](https://developer.apple.com/documentation/sign_in_with_apple/clientconfigi/3230955-scope)
-
-**forceLimitedLogin** (Facebook only) — Set to true to use Limited Login mode even when App Tracking Transparency is enabled.
-
-**nonce** (Facebook only) — A string value used to verify the authenticity of the login when using Limited Login mode.
-
-<MedianLogo />
-<CodeGroup>
-  ```javascript JavaScript
-  median.socialLogin.facebook.login({ 'callback' : <function>, 'scope' : '<text>', forceLimitedLogin: true | false, nonce: '<text>' });
-  median.socialLogin.google.login({ 'callback' : <function> });
-  median.socialLogin.apple.login({ 'callback' : <function>, 'scope' : '<text>' });
-  ```
-</CodeGroup>
-
-## Provider-specific implementation
-
-The following sections provide complete implementation details for each social login provider. Each section includes response objects, platform-specific requirements (where applicable), and a working code example. You can implement one or more providers based on your needs.
-
-
-### Facebook response objects
-
-Here's what your callback function receives for Facebook.
-
-#### Facebook success response
-
-<CodeGroup>
-  ```json JSON
-  {
-      "accessToken": "token string",
-      "userId": "1234567890",
-      "type": "facebook",
-      "userDetails": {
-        "userID": "<string>",
-        "name": "<string>",
-        "email": "<string>",
-        "imageURL": "<string>",
-        "friendIDs": "<string>",
-        "birthday": "<string>",
-        "ageRangeMin": "<number>",
-        "ageRangeMax": "<number>",
-        "hometown": "<string>",
-        "location": "<string>",
-        "gender": "<string>"
-      },
-      "authToken": "<limited-login-token>",
-      "nonce": "<text>",
-      "limitedLogin": true | false
-  }
-  ```
-</CodeGroup>
-
-**Note:** Keys in userDetails may be unavailable or null based on the scope you requested.
-
-#### Facebook error response
-
-<CodeGroup>
-  ```json JSON
-  {
-      "error": "error description",
-      "type": "facebook"
-  }
-  ```
-</CodeGroup>
-
-### Facebook platform-specific requirements
-
-#### Facebook on iOS
-
-When users decline App Tracking Transparency (ATT), or tracking isn't enabled, Facebook uses "Limited Login" mode. You can also force this mode by setting forceLimitedLogin: true.
-
-What changes in Limited Login mode:
-
-- The accessToken won't be returned
-- You'll get an authToken (a JWT) instead — this can't be used for Graph API calls
-- A nonce value is available to verify login authenticity
-- The limitedLogin key will be set to true
-
-[Read Facebook's documentation on validating Limited Login tokens](https://developers.facebook.com/docs/facebook-login/limited-login/token/validating)
-
-### Facebook implementation
-
-Use the Median JavaScript Bridge method to trigger native login from your website. When a user clicks the button, the native login flow starts. After they authenticate, your callback function runs with the response object.
-
-Here's an example:
+Call the JavaScript Bridge from your app-only button and pass a function as `callback`. The function runs once, with either a token or an error.
 
 <MedianLogo />
+
 <CodeGroup>
-  ```html HTML
-  <button class="facebook-login browser-only" onclick="facebookLogin()">
-      Log In With Facebook
-  </button>
 
-<button
-  class="facebook-login native-only"
-  onclick="median.socialLogin.facebook.login({ 'callback' : facebookLoginCallback, 'scope' : 'public_profile, email' });"
->
-  Log in With Facebook
-</button>
-
-  <script>
-      const isMedian = navigator.userAgent.indexOf("median") >= 0;
-
-      if (isMedian) {
-          // Remove browser-only buttons
-          const elements = document.getElementsByClassName("browser-only")
-          while(elements.length > 0) {
-              elements[0].parentNode.removeChild(elements[0]);
-          }
-      } else {
-          // Remove native-only buttons
-          const elements = document.getElementsByClassName("native-only")
-          while(elements.length > 0) {
-              elements[0].parentNode.removeChild(elements[0]);
-          }
-      }
-
-      function facebookLoginCallback(response) {
-          console.log("Facebook Login Callback");
-
-          let accessToken;
-          if (response.status === "connected") {
-              // browser-only
-              accessToken = response.authResponse.accessToken;
-          } else if (response.type === "facebook") {
-              // native-only
-              accessToken = response.accessToken;
-          }
-
-          if (accessToken) {
-              FB.api("/me", "get", { fields: "id, email, first_name, last_name", access_token: accessToken }, function(response) {
-                  const { id, email, first_name, last_name } = response;
-
-                  const payload = {
-                      email,
-                      first_name,
-                      last_name,
-                      provider_type: "facebook",
-                      provider_token: accessToken,
-                      provider_uid: id,
-                  }
-
-                  // Call your backend's register endpoint
-                  fetch("users/register", {
-                      method: "POST",
-                      headers: {
-                          "Content-Type": "application/json",
-                      },
-                      body: JSON.stringify(payload),
-                  }).then(
-                      (data) => data.json()
-                  ).then((data) => {
-                      console.log("User is registered.");
-                  }).catch((error) => {
-                      console.error(error);
-                  });
-              })
-          } else {
-              console.log("User cancelled login or did not fully authorize.");
-          }
-      }
-
-      function facebookLogin() {
-          FB.login(function(response) {
-              facebookLoginCallback(response);
-          }, {
-              scope: "email, public_profile",
-          });
-      }
-
-      window.fbAsyncInit = function() {
-          FB.init({
-              appId            : "INSERT_FACEBOOK_APP_ID",
-              autoLogAppEvents : true,
-              xfbml            : true,
-              version          : "v12.0"
-          });
-      };
-  </script>
-
-<script
-  async
-  defer
-  crossorigin="anonymous"
-  src="https://connect.facebook.net/en_US/sdk.js"
-></script>
-
+```javascript Google
+median.socialLogin.google.login({
+  callback: handleSocialLogin,
+});
 ```
+
+```javascript Facebook
+median.socialLogin.facebook.login({
+  callback: handleSocialLogin,
+  scope: "public_profile,email",
+});
+```
+
+```javascript Apple
+median.socialLogin.apple.login({
+  callback: handleSocialLogin,
+  scope: "name email",
+});
+```
+
 </CodeGroup>
 
-In this example, clicking the button activates the Median JavaScript Bridge and launches Facebook's native login. After the user authenticates, `facebookLoginCallback()` runs with an object containing the user's token. If they cancel, you'll get an error message instead.
+If you use the [npm package](/docs/npm-package), you can leave out `callback` and await the result instead. The promise rejects when the result contains an error.
 
-Once you have the token, you can use it to fetch the user's Facebook profile. Then pass this data to your backend for processing.
-
-### Google response objects
-
-Here's what your callback function receives for Google.
-
-#### Google success response
+<MedianLogo />
 
 <CodeGroup>
-```json JSON
-{
-    "idToken": "token string",
-    "type": "google"
+
+```javascript JavaScript
+import Median from "median-js-bridge";
+
+async function signInWithGoogle() {
+  try {
+    const result = await Median.socialLogin.google.login();
+    await sendTokenToBackend(result);
+  } catch (error) {
+    console.log("Google sign-in didn't complete", error);
+  }
 }
 ```
 
 </CodeGroup>
 
-#### Google error response
+**Parameters**
 
-<CodeGroup>
-  ```json JSON
-  {
-      "error": "error description",
-      "type": "google"
-  }
-  ```
-</CodeGroup>
+<ParamField body="callback" type="function" required>
+  The function that runs after sign-in. It receives one object with the token or an error. Required unless you use the npm package's promise.
+</ParamField>
 
-### Google implementation
+<ParamField body="scope" type="string">
+  Facebook and Apple only. The user data to request. For Facebook, use a comma-separated list of [permissions <Icon icon="arrow-up-right-from-square" size={12} />](https://developers.facebook.com/docs/permissions), such as `public_profile,email`. For Apple, use `name email`.
+</ParamField>
 
-Use the Median JavaScript Bridge method to trigger native login from your website. When a user clicks the button, the native login flow starts. After they authenticate, your callback function runs with the response object.
+<ParamField body="state" type="string">
+  A value you create for each attempt. It's returned unchanged in the response, so you can match responses to requests.
+</ParamField>
 
-Here's an example:
+<ParamField body="forceLimitedLogin" type="boolean">
+  Facebook on iOS only. Set to `true` to always use Limited Login, even when the user allowed tracking. Defaults to `false`.
+</ParamField>
+
+<ParamField body="nonce" type="string">
+  Facebook on iOS only. A value that Facebook includes in the Limited Login JWT, so your backend can check that the token belongs to this request.
+</ParamField>
+
+### Step 2: Handle the response
+
+Every response includes `type`, so one handler can serve all providers. If sign-in fails or the user cancels, the response contains `error` instead of a token.
+
+<Tabs>
+<Tab title="Google">
+**Response**
+
+<ResponseField name="idToken" type="string">
+  Google ID token (JWT). Verify it on your backend.
+</ResponseField>
+<ResponseField name="state" type="string">
+  The `state` value you sent, if any.
+</ResponseField>
+<ResponseField name="type" type="string">
+  Always `google`.
+</ResponseField>
+
+**Error**
+
+<ResponseField name="error" type="string">
+  A description of the error, for example when the user cancels.
+</ResponseField>
+</Tab>
+<Tab title="Facebook">
+**Response**
+
+<ResponseField name="accessToken" type="string">
+  Facebook access token. Not returned with Limited Login.
+</ResponseField>
+<ResponseField name="authToken" type="string">
+  Limited Login JWT. Returned when `limitedLogin` is `true`. It can't call the Graph API.
+</ResponseField>
+<ResponseField name="limitedLogin" type="boolean">
+  `true` if the user signed in with Limited Login on iOS.
+</ResponseField>
+<ResponseField name="nonce" type="string">
+  The nonce in the Limited Login JWT.
+</ResponseField>
+<ResponseField name="userId" type="string">
+  The user's Facebook user ID for your app.
+</ResponseField>
+<ResponseField name="userDetails" type="object">
+  Profile data allowed by the requested `scope`, such as `name`, `email`, and `imageURL`. Any key can be missing or `null`.
+</ResponseField>
+<ResponseField name="type" type="string">
+  Always `facebook`.
+</ResponseField>
+
+**Error**
+
+<ResponseField name="error" type="string">
+  A description of the error, for example when the user cancels.
+</ResponseField>
+</Tab>
+<Tab title="Apple">
+**Response**
+
+<ResponseField name="idToken" type="string">
+  Apple identity token (JWT). Its audience is your iOS Bundle ID. Verify it on your backend.
+</ResponseField>
+<ResponseField name="code" type="string">
+  Authorization code your backend can exchange with Apple for tokens.
+</ResponseField>
+<ResponseField name="firstName" type="string">
+  Only on the user's first sign-in to your app. `null` afterward.
+</ResponseField>
+<ResponseField name="lastName" type="string">
+  Only on the user's first sign-in to your app. `null` afterward.
+</ResponseField>
+<ResponseField name="type" type="string">
+  Always `apple`.
+</ResponseField>
+
+**Error**
+
+<ResponseField name="error" type="string">
+  A description of the error, for example when the user cancels.
+</ResponseField>
+</Tab>
+</Tabs>
+
+### Step 3: Sign the user in
+
+Pass the token to whatever creates sessions for your site.
 
 <MedianLogo />
+
 <CodeGroup>
-  ```html HTML
-  <div class="browser-only">
-      <div id="g_id_onload"
-          data-client_id="1038895183581-fdapcj78i25hdmvnes300nuf17top0uf.apps.googleusercontent.com"
-          data-callback="googleLoginCallback">
-      </div>
 
-      <div class="g_id_signin"
-          data-type="standard"
-          data-size="large"
-          data-theme="outline"
-          data-text="sign_in_with"
-          data-shape="rectangular"
-          data-logo_alignment="left">
-      </div>
+```javascript Your backend
+async function handleSocialLogin(response) {
+  if (response.error) {
+    console.log(response.type + " sign-in didn't complete: " + response.error);
+    return;
+  }
 
-  </div>
+  // Your backend verifies the token and creates the session
+  const res = await fetch("/api/auth/native", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    credentials: "include",
+    body: JSON.stringify({
+      provider: response.type,
+      idToken: response.idToken,
+      accessToken: response.accessToken || response.authToken,
+      code: response.code,
+      firstName: response.firstName,
+      lastName: response.lastName,
+    }),
+  });
 
-<button
-  class="google-login native-only"
-  onclick="median.socialLogin.google.login({ 'callback' : googleLoginCallback });"
->
-  Log in With Google
-</button>
-
-  <script>
-      const isMedian = navigator.userAgent.indexOf("median") >= 0;
-
-      if (isMedian) {
-          const elements = document.getElementsByClassName("browser-only")
-          while(elements.length > 0) {
-              elements[0].parentNode.removeChild(elements[0]);
-          }
-      } else {
-          const elements = document.getElementsByClassName("native-only")
-          while(elements.length > 0) {
-              elements[0].parentNode.removeChild(elements[0]);
-          }
-      }
-
-      function googleLoginCallback(response) {
-          console.log("Google Login Callback");
-
-          let idToken;
-          if (response.credential) {
-              // browser-only
-              idToken = response.credential;
-          } else {
-              // native-only
-              idToken = response.idToken;
-          }
-
-          if (idToken) {
-              const { payloadObj } = KJUR.jws.JWS.parse(idToken);
-              if (payloadObj) {
-                  const { given_name, family_name, email, sub } = payloadObj;
-
-                  const payload = {
-                      email,
-                      first_name: given_name,
-                      last_name: family_name,
-                      provider_type: "google",
-                      provider_token: idToken,
-                      provider_uid: sub,
-                  }
-
-                  fetch("users/register", {
-                      method: "POST",
-                      headers: {
-                          "Content-Type": "application/json",
-                      },
-                      body: JSON.stringify(payload),
-                  }).then(
-                      (data) => data.json()
-                  ).then((data) => {
-                      handleResponse(data);
-                  }).catch((error) => {
-                      console.error(error);
-                  });
-              }
-          } else {
-              console.log("User cancelled login or did not fully authorize.");
-          }
-      }
-  </script>
-
-<script src="https://accounts.google.com/gsi/client" async defer></script>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jsrsasign/8.0.20/jsrsasign-all-min.js"></script>
-
+  if (res.ok) {
+    window.location.href = "/account";
+  } else {
+    console.log("Backend rejected the token", res.status);
+  }
+}
 ```
-</CodeGroup>
 
-After the user logs in, `googleLoginCallback()` runs with an object containing the user's ID token. If they cancel, you'll get an error message.
+```javascript Supabase
+async function handleSocialLogin(response) {
+  if (response.error) {
+    console.log(response.type + " sign-in didn't complete: " + response.error);
+    return;
+  }
 
-Once you have the token, decode it using any JWT library. In this example, we're using jsrsasign to extract the email from the token. Then pass the decoded data to your backend for processing.
+  // Google and Apple return an ID token that Supabase can verify
+  const { data, error } = await supabase.auth.signInWithIdToken({
+    provider: response.type, // "google" or "apple"
+    token: response.idToken,
+  });
 
-### Apple response objects
+  if (error) {
+    console.log("Supabase rejected the token", error.message);
+    return;
+  }
 
-Here's what your callback function receives for Apple.
+  // Apple sends the name only on first sign-in, so save it now
+  if (response.type === "apple" && response.firstName) {
+    await supabase.auth.updateUser({
+      data: { first_name: response.firstName, last_name: response.lastName },
+    });
+  }
 
-#### Apple success response
-
-<CodeGroup>
-```json JSON
-{
-    "idToken": "token string",
-    "code": "code string",
-    "firstName": "first name",
-    "lastName": "last name",
-    "type": "apple"
+  window.location.href = "/account";
 }
 ```
 
 </CodeGroup>
 
-**Note:** firstName and lastName only appear on the first authentication.
+For your backend, verify tokens as described in [server-side redirects](/docs/social-login-server-side-redirects#step-4-verify-the-token). The same rules apply.
 
-#### Apple error response
+<Note>
+**Supabase settings**
 
-<CodeGroup>
-  ```json JSON
-  {
-      "error": "error description",
-      "type": "apple"
-  }
-  ```
-</CodeGroup>
+In **Authentication → Providers**, list all your Google client IDs under Google, and your iOS Bundle ID under Apple. For Google, turn on **Skip nonce checks**. Otherwise Supabase rejects the token from iOS. See [Test and troubleshoot social login](/docs/social-login-troubleshooting#google-sign-in-works-but-supabase-returns-a-nonce-error).
+</Note>
 
-### Apple platform-specific requirements
+### Step 4: Keep browser sign-in working
 
-#### Apple sign in
+Your browser buttons keep using each provider's web SDK, such as Google Identity Services or the Facebook JavaScript SDK. 
 
-Apple only sends complete user profile data (`firstName` and `lastName`) on the _first_ login. After that, you only get a JWT token and a user identifier.
+Their responses have a different shape, so either keep a separate handler for the browser or convert both into the same format before you send them to your backend. 
 
-Here's what to do:
+Check `response.type` to tell a native response from a web one.
 
-- Save the full user profile to your database during the first authentication
-- On subsequent logins, retrieve the stored profile using the user identifier from the JWT
-- Parse the JWT for additional fields like email and email_verified
+## Troubleshooting
 
-[Read Apple's documentation on retrieving user information](https://developer.apple.com/documentation/sign_in_with_apple/sign_in_with_apple_rest_api/authenticating_users_with_sign_in_with_apple#:~:text=Retrieve%20the%20user%E2%80%99s%20information%20from%20Apple%20ID%20servers)
+### The callback never runs
 
-### Apple implementation
+- The page reloaded or navigated away before sign-in finished. Keep the user on the sign-in page until the callback runs.
+- With frameworks such as React, the callback may not be in scope. Pass the function itself, not a string, or attach it to `window`. See [JavaScript Bridge](/docs/javascript-bridge#javascript-bridge-library).
 
-Use the Median JavaScript Bridge method to trigger native login from your website. When a user clicks the button, the native login flow starts. After they authenticate, your callback function runs with the response object.
+### `accessToken` is missing for Facebook on iOS
 
-Here's an example:
+The user signed in with Limited Login. Use `authToken` instead and validate it as a JWT. See [Facebook Limited Login on iOS](/docs/facebook-login-configuration#facebook-limited-login-on-ios).
 
-<MedianLogo />
-<CodeGroup>
-  ```html HTML
-  <head>
-      <!-- other head tags -->
-
-      <meta name="appleid-signin-client-id" content="INSERT CLIENT ID">
-      <meta name="appleid-signin-scope" content="name email">
-      <meta name="appleid-signin-redirect-uri" content="https://median-social-logins-demo.web.app/auth/apple/redirect">
-      <meta name="appleid-signin-use-popup" content="true">
-
-  </head>
-
-  <body>
-  <div class="browser-only">
-      <div id="appleid-signin" data-color="black" data-border="true" data-type="sign in"></div>
-  </div>
-
-<button
-  class="apple-login native-only"
-  onclick="median.socialLogin.apple.login({ 'callback' : appleLoginCallback, 'scope': 'full_name, email' });"
->
-  Log in With Apple
-</button>
-
-  <script>
-      function appleLoginCallback(response) {
-          console.log("Apple Login Callback");
-
-          let firstName;
-          let lastName;
-          let idToken;
-          if (response.detail) {
-              // browser-only
-              if (response.detail.authorization) {
-                  idToken = response.detail.authorization.id_token;
-              }
-
-              // Apple only returns the user object the first time
-              // the user authorizes the app
-              // Persist this information in your app;
-              // subsequent authorization requests won't contain
-              // the user object
-              if (response.detail.user && response.detail.user.name) {
-                  firstName = response.detail.user.name.firstName;
-                  lastName = response.detail.user.name.lastName;
-              }
-          } else {
-              // native-only
-              idToken = response.idToken;
-              firstName = response.firstName;
-              lastName = response.lastName;
-          }
-
-          if (idToken) {
-              const { payloadObj } = KJUR.jws.JWS.parse(idToken);
-              if (payloadObj) {
-                  const { email, sub } = payloadObj;
-
-                  const payload = {
-                      email: email,
-                      first_name: firstName,
-                      last_name: lastName,
-                      provider_type: "apple",
-                      provider_token: idToken,
-                      provider_uid: sub,
-                  }
-
-                  fetch("users/register", {
-                      method: "POST",
-                      headers: {
-                          "Content-Type": "application/json",
-                      },
-                      body: JSON.stringify(payload),
-                  }).then(
-                      (data) => data.json()
-                  ).then((data) => {
-                      handleResponse(data);
-                  }).catch((error) => {
-                      console.error(error);
-                  });
-              }
-          } else {
-              console.log("User cancelled login or did not fully authorize.");
-          }
-      }
-
-      document.addEventListener("AppleIDSignInOnSuccess", appleLoginCallback);
-      document.addEventListener("AppleIDSignInOnFailure", appleLoginCallback);
-  </script>
-
-  </body>
-  ```
-</CodeGroup>
-
-After the user signs in, `appleLoginCallback()` runs with an object containing the user's ID token. If they cancel, you'll get an error message.
-
-Once you have the token, decode it using any JWT library. In this example, we're using jsrsasign to extract the email. Then pass the decoded data to your backend for processing.
-
-Remember, the user's name can only be retrieved the first time they authorize your app.
-
-## Frequently asked questions
-
-<AccordionGroup>
-<Accordion title="Why does my Google Sign-In fail with a nonce/ID token mismatch (Supabase)?" id="why-does-my-google-sign-in-fail-with-a-nonceid-token-mismatch-supabase">
-
-**Symptom** Native Google Sign-In completes successfully (the account picker opens and Google returns a valid ID token) but the sign-in fails on the backend with a nonce or ID token verification error.
-
-**Cause** On iOS, native Google Sign-In attaches a nonce to the returned ID token. Median's JavaScript Bridge callback for `Median.socialLogin.google.login()` currently returns only `type`, `idToken`, `state`, and `error`. The raw nonce is not exposed. If your backend auth provider (e.g. Supabase's `signInWithIdToken`) is configured to verify that nonce, the request will fail because it has no matching nonce to check against.
-
-**Fix** In your Supabase project, go to **Authentication → Providers → Google** and disable nonce verification (skip nonce checks) for ID token sign-in. This lets Supabase accept the ID token from Median's native flow without requiring a nonce match.
-
-> **Note for Lovable users:** If your project is on Lovable's managed Supabase instance, this setting isn't exposed in the Lovable UI. You'll need to transfer the project to your own Supabase account to access Authentication settings directly. See [Lovable](/docs/lovable) for details on using Median with Lovable.
-
-</Accordion>
-</AccordionGroup>
+For more problems and answers, see [Test and troubleshoot social login](/docs/social-login-troubleshooting).

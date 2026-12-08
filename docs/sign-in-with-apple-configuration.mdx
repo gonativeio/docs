@@ -1,21 +1,37 @@
 ---
 title: "Sign in with Apple configuration"
-description: "Register a Service ID, configure web authentication, and add the required iOS capability to set up Sign in with Apple for your Median app."
-keywords: ["Sign in with Apple", "Service ID", "Apple Developer", "social login"]
+sidebarTitle: "Sign in with Apple"
+description: "Turn on Sign in with Apple for your iOS app, add web sign-in if your site needs it, and enable it in the Social Login plugin in App Studio."
+keywords: ["Sign in with Apple", "Service ID", "Apple Developer", "social login", "private relay"]
 searchable: true
 ---
 
-This guide walks you through configuring Sign in with Apple for your Median app. You'll register a Service ID in the Apple Developer Portal, configure web authentication, and confirm the required iOS capability.
+Set up Sign in with Apple so the Social Login plugin can show Apple's native sign-in sheet on iOS. The app uses your iOS Bundle ID, so App Studio needs no credentials. A Services ID is only needed if your website also offers Sign in with Apple in the browser.
 
-## Before you start
+<Info>
+**iOS only**
 
-Make sure you have:
+The Social Login plugin supports Sign in with Apple on iOS. On Android, hide the native Apple button and offer another sign-in method. See [Connect your website](/docs/social-login-website-configuration#step-2-show-only-the-providers-each-platform-supports).
+</Info>
 
-* An Apple Developer account ([create an Apple Developer account <Icon icon="arrow-up-right-from-square" size={12} />](https://developer.apple.com/account/))
-* Your app's **iOS Bundle ID** (example: `co.median.ios.soclogin`)
-* Your **website domain** (example: `yourdomain.com`)
-* Your **return URLs** for authentication callbacks
-* Admin or Account Holder role in your Apple Developer account
+<Visibility for="agents">
+**Notes for AI agents**
+
+- The Social Login plugin supports Sign in with Apple on iOS only. Don't generate Android code for it.
+- App Studio has no Apple fields. The user only selects **Enable** and rebuilds.
+- A Services ID is needed only for web sign-in in browsers. Native sign-in doesn't use it.
+- Tokens from the app have the iOS Bundle ID as their audience. Tokens from the website have the Services ID. The backend must accept both.
+- `firstName` and `lastName` arrive only on the user's first sign-in. Generate code that saves them right away. Read the email from the ID token.
+- Error 1000 means the capability or provisioning profile is missing. Error 1001 means the user cancelled.
+</Visibility>
+
+## Prerequisites
+
+| You need | Where to find it |
+| --- | --- |
+| An Apple Developer Program membership with the Admin or Account Holder role | [Apple Developer account <Icon icon="arrow-up-right-from-square" size={12} />](https://developer.apple.com/account/) |
+| iOS Bundle ID, for example `co.median.ios.soclogin` | [App identifiers](/docs/app-identifiers) |
+| For web sign-in only: your website domain and return URL | Your website |
 
 **Not sure where to find these?** Check our [app identifiers guide](/docs/app-identifiers).
 
@@ -25,36 +41,38 @@ Make sure you have:
   Sign in with Apple is only available for iOS apps. Android does not support this authentication method.
 </Info>
 
-## Step 1: Register a new service ID
+## Implementation guide
 
-### 1.1 Access identifiers
+### Step 1: Register a new service ID
+
+#### 1.1 Access identifiers
 
 1. Sign in to your [Apple Developer account <Icon icon="arrow-up-right-from-square" size={12} />](https://developer.apple.com/account/).
 2. Click **Certificates, Identifiers & Profiles**.
 
-   <Frame caption="Apple Developer – Certificates, Identifiers & Profiles">
+   <Frame caption="Apple Developer - Certificates, Identifiers & Profiles">
      <img src="/images/docs/60c229c-Certificates_Identifiers_and_Profiles.png" alt="Apple Developer Program overview with the Certificates, Identifiers & Profiles card highlighted" />
    </Frame>
 
-### 1.2 Create new identifier
+#### 1.2 Create new identifier
 
 1. In the left navigation, click **Identifiers**.
 2. Click the **+** button to create a new identifier.
 
-   <Frame caption="Apple Developer – Identifiers">
+   <Frame caption="Apple Developer - Identifiers">
      <img src="/images/docs/4a0b816-Identifiers_and_New_Identifier.png" alt="Identifiers page with Identifiers selected in the sidebar and the plus button highlighted" />
    </Frame>
 
 3. Select **Services IDs**.
 4. Click **Continue**.
 
-   <Frame caption="Apple Developer – Select Services IDs">
+   <Frame caption="Apple Developer - Select Services IDs">
      <img src="/images/docs/5dbcf75-Select_Service_IDs.png" alt="Register a new identifier page with Services IDs selected and the Continue button highlighted" />
    </Frame>
 
-## Step 2: Configure service ID
+### Step 2: Configure service ID
 
-### 2.1 Add service ID details
+#### 2.1 Add service ID details
 
 1. **Description**: Add a user-friendly description of your app.
 2. **Identifier**: Enter your app identifier (this will be your **Client ID**).
@@ -62,36 +80,36 @@ Make sure you have:
 3. Click **Continue**.
 4. Click **Register**.
 
-   <Frame caption="Apple Developer – Register a Services ID">
+   <Frame caption="Apple Developer - Register a Services ID">
      <img src="/images/docs/73d0252-Service_ID.png" alt="Register a Services ID page with the Description and Identifier fields highlighted" />
    </Frame>
 
 **Save your Identifier.** This is your **Client ID** for Sign in with Apple (though no additional parameters are required in Median App Studio, as it uses your Bundle ID automatically).
 
-## Step 3: Configure web authentication
+### Step 3: Configure web authentication
 
-### 3.1 Select your service ID
+#### 3.1 Select your service ID
 
 1. In the Identifiers list, click the **Service ID you just created**.
 
-   <Frame caption="Apple Developer – Select your Services ID">
+   <Frame caption="Apple Developer - Select your Services ID">
      <img src="/images/docs/8aad801-Select_created_identifier.png" alt="Identifiers list filtered to Services IDs with the newly created identifier highlighted" />
    </Frame>
 
 2. Check the box next to **Sign in with Apple**.
 3. Click **Configure**.
 
-   <Frame caption="Apple Developer – Enable Sign in with Apple and click Configure">
+   <Frame caption="Apple Developer - Enable Sign in with Apple and click Configure">
      <img src="/images/docs/6b716d1-Sign_in_with_Apple_and_Configure.png" alt="Edit your Services ID Configuration page with the Sign in with Apple checkbox and Configure button highlighted" />
    </Frame>
 
-### 3.2 Add domains and return URLs
+#### 3.2 Add domains and return URLs
 
 1. **Primary App ID**: Select your app's primary identifier from the dropdown.
 2. **Domains and Subdomains**: Add your website domains.
 3. **Return URLs**: Add your authentication callback URLs.
 
-   <Frame caption="Apple Developer – web authentication configuration">
+   <Frame caption="Apple Developer - web authentication configuration">
      <img src="/images/docs/b6ef7d1-Web_Authentication_Configuration.png" alt="Web Authentication Configuration dialog with the Primary App ID, Domains and Subdomains, and Return URLs fields highlighted" />
    </Frame>
 
@@ -112,9 +130,9 @@ Make sure you have:
 5. Click **Continue**.
 6. Click **Save**.
 
-## Step 4: Confirm Sign in with Apple capability
+### Step 4: Confirm Sign in with Apple capability
 
-### 4.1 Add capability
+#### 4.1 Add capability
 
 For App Studio builds using the App Store Connect API workflow, Median can register the Bundle ID with the Sign in with Apple capability and generate the provisioning profiles used by your build. If you manually manage Apple identifiers/provisioning profiles or build from downloaded source, add the capability in Xcode:
 
@@ -124,7 +142,7 @@ For App Studio builds using the App Store Connect API workflow, Median can regis
 4. Click **+ Capability**.
 5. Search for and add **Sign in with Apple**.
 
-   <Frame caption="Xcode – Add the Sign in with Apple capability">
+   <Frame caption="Xcode - Add the Sign in with Apple capability">
      <img src="/images/docs/a1d0cc2-Sign-in_WIth_Apple_Capability.png" alt="Xcode Capabilities list with Sign in with Apple selected" />
    </Frame>
 
@@ -134,7 +152,7 @@ For App Studio builds using the App Store Connect API workflow, Median can regis
   Failing to include the Sign in with Apple capability will result in Error Code 1000: `Error Domain=com.apple.AuthenticationServices.AuthorizationError Code=1000 "(null)"`
 </Warning>
 
-## Step 5: Enable the plugin in Median App Studio
+### Step 5: Enable the plugin in Median App Studio
 
 Sign in with Apple requires minimal configuration in Median App Studio.
 
@@ -151,12 +169,12 @@ Sign in with Apple requires minimal configuration in Median App Studio.
 4. Click **Confirm** and **Save**.
 5. **Rebuild your app** for the changes to take effect.
 
-## Step 6: Testing
+### Step 6: Testing first sign-in again
 
-If `email: null` is received, then reset the **Sign in with Apple** session.
+To test the first sign-in again, remove your app from the test Apple Account:
 
-Apple only returns the complete user profile for the first initial login by a user. Subsequent logins to your app using Sign in with Apple from the same Apple ID will only return `idToken` and `email` will be null.
+1. Sign in at [account.apple.com <Icon icon="arrow-up-right-from-square" size={12} />](https://account.apple.com/).
+2. Go to **Sign-In and Security → Sign in with Apple**.
+3. Select your app and choose **Stop using Sign in with Apple**.
 
-During testing, you may reset the login session for your test account to simulate an initial login and return the complete user profile. To do this, sign in to your Apple account at [https://appleid.apple.com/account/manage <Icon icon="arrow-up-right-from-square" size={12} />](https://appleid.apple.com/account/manage) and go to "**Sign in and Security**" > "**Sign in with Apple**". In the window that opens, click your app and then select "**Stop using Sign in with Apple**".
-
-When you now use **Sign in with Apple** in your app again, it creates a new session, and return the complete user profile for you to process and save.
+The next sign-in counts as a first sign-in and returns the full profile.

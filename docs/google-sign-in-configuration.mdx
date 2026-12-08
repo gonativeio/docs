@@ -1,23 +1,53 @@
 ---
 title: "Google Sign-In configuration"
-description: "Create a Google Cloud project and OAuth clients for iOS, Android, and web, then add the credentials to the Social Login plugin in App Studio."
-keywords: ["Google Sign-In", "OAuth", "Google Cloud", "client ID", "social login"]
+sidebarTitle: "Google Sign-In"
+description: "Create the iOS, Android, and web OAuth clients Google Sign-In needs, then enter the iOS and web client IDs in the Social Login plugin in App Studio."
+keywords: ["Google Sign-In", "OAuth", "Google Cloud", "client ID", "SHA-1", "social login", "disallowed_useragent"]
 searchable: true
 ---
 
-This guide walks you through setting up Google Sign-In for your app. You'll create a Google Cloud Project, configure OAuth clients for iOS and Android, and gather the credentials needed for Median App Studio.
+Set up a Google Cloud project so the Social Login plugin can show the native Google account picker on iOS and Android. You'll create three OAuth clients, then copy two client IDs into App Studio.
 
-## Before you start
+<Info>
+**Why the app needs native Google Sign-In**
 
-Make sure you have:
+Google blocks OAuth sign-in in embedded webviews. If your website's Google button opens Google's web sign-in inside the app, users see `Error 403: disallowed_useragent`. The Social Login plugin avoids this by using Google's native SDK, but only for buttons that call the JavaScript Bridge. See [Connect your website](/docs/social-login-website-configuration).
+</Info>
 
-* A [Google Cloud account](https://cloud.google.com/)
-* Your app's **iOS Bundle ID** (example: `co.median.ios.soclogin`)
-* Your app's **Android Package Name** (example: `co.median.android.soclogin`)
-* Your app's **Android SHA-1 certificate fingerprint** (get it from the Median team if we're signing your app)
-* Admin access to Google Cloud Console
+<Visibility for="agents">
+**Notes for AI agents**
 
-## Step 1: Create a Google Cloud project
+- The user needs three OAuth clients in one Google Cloud project: iOS, Android, and web application.
+- App Studio takes only two values: **iOS Client ID** and **Web Client ID (Used for Android)**. Never put the Android client ID in App Studio.
+- Each Android OAuth client holds one package name and SHA-1 pair. Create one per signing certificate: Median or Google Play app signing, upload key, and debug keystore.
+- `No credentials available` on Android usually means a SHA-1 or package name mismatch, or the wrong Web Client ID in App Studio.
+- When you write backend verification, pass all three client IDs as accepted audiences.
+- With Supabase, list all client IDs under the Google provider and turn on **Skip nonce checks**. Lovable's managed Supabase can't change this setting.
+- `Error 403: disallowed_useragent` means web Google sign-in ran inside the app. Fix the website code, not the Google Cloud settings.
+</Visibility>
+
+## Which OAuth clients you need
+
+Google Sign-In uses three OAuth clients. You enter only two of them in App Studio, but all three must exist in the same Google Cloud project.
+
+| OAuth client | Used for | Entered in App Studio |
+| --- | --- | --- |
+| iOS | Native sign-in on iOS | Yes, as **iOS Client ID** |
+| Android | Lets Google recognize your Android app by package name and SHA-1 fingerprint | No. Google matches it automatically. |
+| Web application | Requested by the Android SDK, and used by your website and backend | Yes, as **Web Client ID (Used for Android)** |
+
+## Prerequisites
+
+| You need | Where to find it |
+| --- | --- |
+| A Google Cloud account with permission to edit the project | [Google Cloud Console <Icon icon="arrow-up-right-from-square" size={12} />](https://console.cloud.google.com/) |
+| iOS Bundle ID, for example `co.median.ios.soclogin` | [App identifiers](/docs/app-identifiers) |
+| Android package name, for example `co.median.android.soclogin` | [App identifiers](/docs/app-identifiers) |
+| SHA-1 fingerprint of each Android signing certificate | [Step 3](#step-3-create-the-oauth-clients) lists where to find each one |
+
+## Implementation guide
+
+### Step 1: Create a Google Cloud project
 
 <Info>
   **Existing Google Cloud project**
@@ -25,18 +55,18 @@ Make sure you have:
   If you already have a Google Cloud Project for your website, you can use it. Skip to Step 2 to create your OAuth clients.
 </Info>
 
-### 1.1 Create new project
+#### 1.1 Create new project
 
 1. Sign in to [Google Cloud Console](https://console.cloud.google.com/).
 2. Click **New Project**.
 3. Enter a **Project name** (example: `MySocialLoginApp`).
 4. Click **Create**.
 
-## Step 2: Configure the OAuth consent screen
+### Step 2: Configure the OAuth consent screen
 
 Before creating OAuth clients, you need to configure the OAuth consent screen that users will see during sign-in.
 
-### 2.1 Access OAuth consent screen
+#### 2.1 Access OAuth consent screen
 
 1. In Google Cloud Console, go to **APIs & Services** → **OAuth consent screen**.
 
@@ -44,7 +74,7 @@ Before creating OAuth clients, you need to configure the OAuth consent screen th
   <img alt="OAuth consent screen page under APIs & Services in Google Cloud Console" src="/images/docs/2734798e13008b8b54c0f2612b2afebe59170547178430f01b5e57249208a014-Screenshot_2025-04-11_at_12.13.24.png" />
 </Frame>
 
-### 2.2 Configure the consent screen
+#### 2.2 Configure the consent screen
 
 1. **User Type**: Select your audience type.
 
@@ -72,11 +102,11 @@ Before creating OAuth clients, you need to configure the OAuth consent screen th
   If you use Firebase Console, make sure to configure the support email in **Firebase Console → Settings → General → Public Settings → Support Email**.
 </Info>
 
-## Step 3: Create OAuth clients
+### Step 3: Create OAuth clients
 
 You need to create three separate OAuth clients: one for iOS, one (or more) for Android, and one for web.
 
-### iOS client
+#### iOS client
 
 1. Navigate to **APIs & Services** → **Credentials**.
 2. Click **Create Credentials** → Select **OAuth client ID**.
@@ -90,7 +120,7 @@ You need to create three separate OAuth clients: one for iOS, one (or more) for 
   <img alt="Create OAuth client ID form with Application type set to iOS" src="/images/docs/81e01ecb2de2174683e3baa71ac51bad7729213825332fef92c9988e23874088-Screenshot_2025-04-11_at_12.17.21.png" />
 </Frame>
 
-### Android client
+#### Android client
 
 1. Navigate to **APIs & Services** → **Credentials**.
 
@@ -137,7 +167,7 @@ Create a separate OAuth client for each developer machine with a descriptive nam
   <img alt="keytool output showing the SHA-1 fingerprint of the debug keystore" src="/images/docs/a8fcc916483671386c24606bd1de06fb017d2d90de18e97a53f28fe509c8c312-Screenshot_2025-04-11_at_14.11.12.png" />
 </Frame>
 
-### Web client
+#### Web client
 
 1. Navigate to **APIs & Services** → **Credentials**.
 2. Click **Create Credentials** → Select **OAuth client ID**.
@@ -151,7 +181,7 @@ Create a separate OAuth client for each developer machine with a descriptive nam
   <img alt="Create OAuth client ID form with Application type set to Web application" src="/images/docs/795c5a9513a5cf06589b1edc0aeb4d9ebc9bee068e05ce13e6ec5f579f48a7ff-Screenshot_2025-04-11_at_12.46.46.png" />
 </Frame>
 
-## Step 4: Verify the OAuth client dashboard
+### Step 4: Verify the OAuth client dashboard
 
 Your Google Cloud Credentials dashboard should now show:
 
@@ -169,7 +199,7 @@ Your Google Cloud Credentials dashboard should now show:
   You've configured Google Cloud. Next, add these credentials to App Studio.
 </Info>
 
-## Step 5: Add credentials to Median App Studio
+### Step 5: Add credentials to Median App Studio
 
 Now that your Google Cloud OAuth clients are configured, add these credentials to App Studio:
 
@@ -194,6 +224,38 @@ Now that your Google Cloud OAuth clients are configured, add these credentials t
 <Frame caption="Example Social Login plugin configuration">
   <img alt="Google Sign-In settings in the Social Login plugin in App Studio" src="/images/docs/45689f3ce342af1f29e6918e51f477bb412c85e0e4506b5b3010c95ed81afe0e-Screenshot_2026-07-13_at_10.24.50.png" />
 </Frame>
+
+## Troubleshooting
+
+### Google shows a `disallowed_useragent` error
+
+Your website's web-based Google button ran inside the app. Google blocks this in webviews. Show a button that calls `median.socialLogin.google.login()` in the app instead. See [Connect your website](/docs/social-login-website-configuration).
+
+### The account picker doesn't open on Android ("No credentials available")
+
+The Android debug log shows `No credentials available`, and nothing happens when the user taps the button. Check these causes in order:
+
+1. **SHA-1 or package name mismatch.** The installed build is signed with a certificate that has no matching Android OAuth client. Builds from Google Play use the app signing key, not your upload key. Create an Android client for the certificate you're testing with.
+2. **Wrong Web Client ID in App Studio.** The **Web Client ID (Used for Android)** field must hold the web client ID from the same project as the Android client.
+3. **No Google account on the device.** Sign in to a Google account on the test device, and check that Google sign-in prompts are allowed in [Google Account settings <Icon icon="arrow-up-right-from-square" size={12} />](https://myaccount.google.com/connections/settings).
+4. **Old Android Studio emulator image.** If it happens only in the Android Studio emulator, use a system image with API level 35 or higher.
+
+### "Access blocked" or only some users can sign in
+
+The OAuth consent screen is still set to **Testing**, so only listed test users can sign in. Set the publishing status to **In production**.
+
+### Sign-in succeeds in the app but Supabase rejects the token
+
+The account picker works and a token comes back, but Supabase returns a nonce or ID token error. On iOS, Google adds a nonce to the ID token, and the plugin doesn't return the raw nonce. In Supabase, go to **Authentication → Providers → Google**, turn on **Skip nonce checks**, and make sure all your client IDs are listed.
+
+Lovable's managed Supabase doesn't show this setting. Move the project to your own Supabase account first. See [Lovable](/docs/lovable).
+
+### Your backend rejects the token with an audience error
+
+The token was issued for the iOS or web client, but your backend accepts only one client ID. Add all your client IDs as accepted audiences, as described in [Step 5](#step-5-allow-the-apps-client-ids-on-your-backend).
+
+For problems that affect every provider, see [Test and troubleshoot social login](/docs/social-login-troubleshooting).
+
 
 ## Frequently asked questions
 

@@ -7,136 +7,226 @@ searchable: true
 
 import { MedianLogo } from "/snippets/median-logo.jsx";
 
-This guide walks through implementing social login using server-side redirects with the Median JavaScript Bridge. Use this approach when you want to handle authentication through your backend API, keeping token validation and session management secure on your server.
+With server-side redirects, the app loads a URL on your backend after native sign-in and adds the provider's token as URL parameters. Your backend verifies the token, creates the session, and redirects the user into your site. Use this method if your server already creates sessions with cookies.
 
-**Before you start**
+If your page or an auth SDK such as Supabase creates the session, use [JavaScript callbacks](/docs/social-login-javascript-callbacks) instead.
 
-You'll need:
+<Visibility for="agents">
+**Notes for AI agents**
 
-* A backend API endpoint that can receive GET requests with tokens and session details as URL parameters
-* The ability to parse JWT tokens on your server to extract user details
-* Your server configured to create login sessions for authenticated users
-* Your social login providers already configured ([Facebook](/docs/facebook-login-configuration), [Google](/docs/google-sign-in-configuration), and/or [Apple](/docs/sign-in-with-apple-configuration))
+- The app loads `redirectUri` with a `GET` request. Parameter names are case-sensitive: `idToken`, `accessToken`, `userId`, `code`, `firstName`, `lastName`, `type`, `state`, and `error`.
+- Generate an endpoint that checks `state`, verifies the token with the provider, finds or creates the user by the provider's stable ID (`sub` for Google and Apple), sets the session cookie, and redirects to a page without the token in the URL.
+- Accept all of the app's client IDs as audiences. See the table in Step 4.
+- Never log the full request URL on this endpoint, because it contains tokens.
+- If the user's backend is Supabase, Firebase, or another client-side SDK, use JavaScript callbacks instead.
+</Visibility>
 
-## Understanding the parameters
+## Prerequisites
 
-Each social login method accepts these parameters:
+- Your website shows app-only sign-in buttons. See [Connect your website](/docs/social-login-website-configuration).
+- A backend endpoint that accepts `GET` requests, verifies provider tokens, and sets a session cookie
+- Your backend accepts the client IDs your app uses: all your Google client IDs, and your iOS Bundle ID for Apple
 
-* **redirectUri** (required): Your backend API endpoint URL. After login completes, the webview redirects here with the authentication token added as a URL parameter.
-* **scope** (optional): Defines what user data your app can access. Each provider has different scope options:
-  * [Facebook scope documentation <Icon icon="arrow-up-right-from-square" size={12} />](https://developers.facebook.com/documentation/development/permissions)
-  * [Google scope documentation <Icon icon="arrow-up-right-from-square" size={12} />](https://developers.google.com/identity/protocols/oauth2/scopes)
-  * [Apple scope documentation <Icon icon="arrow-up-right-from-square" size={12} />](https://developer.apple.com/documentation/signinwithapplejs/clientconfigi/scope)
-* **state** (optional): An optional string you supply to verify the request came from your app. We'll pass this back to you unchanged. Use it to prevent CSRF attacks.
+## How it works
 
-Here's the basic syntax for each provider:
+<div className="not-prose mx-auto my-6 max-w-2xl" role="img" aria-label="Server-side redirect flow: 1. your website calls the JavaScript Bridge with a redirectUri, 2. the native provider sign-in opens, 3. the app loads your redirectUri with the token, 4. your backend verifies the token, 5. your backend sets the session cookie, and 6. your backend redirects the user to a signed-in page.">
+  <div className="grid items-stretch gap-x-3 gap-y-1" style={{ gridTemplateColumns: "1fr auto 1fr" }}>
+    <div className="flex h-full flex-col items-center justify-center gap-2 rounded-xl border-2 px-4 py-3 text-center" style={{ backgroundColor: "#B5DAFF", borderColor: "#1174D3", color: "#1A100B" }}>
+      <span className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold" style={{ backgroundColor: "#1A100B", color: "#FFFFFF" }}>1</span>
+      <p className="font-semibold">Website calls the Bridge with `redirectUri`</p>
+    </div>
+    <div aria-hidden="true" />
+    <div className="flex h-full flex-col items-center justify-center gap-2 rounded-xl border-2 px-4 py-3 text-center" style={{ backgroundColor: "#FFEFB4", borderColor: "#EFAC00", color: "#1A100B" }}>
+      <span className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold" style={{ backgroundColor: "#1A100B", color: "#FFFFFF" }}>6</span>
+      <p className="font-semibold">Redirect to a signed-in page</p>
+    </div>
 
-<MedianLogo />
+    <div className="text-center text-xl" style={{ color: "#7D7A77" }} aria-hidden="true">↓</div>
+    <div aria-hidden="true" />
+    <div className="text-center text-xl" style={{ color: "#7D7A77" }} aria-hidden="true">↑</div>
 
-<CodeGroup>
-  ```javascript JavaScript
-  median.socialLogin.facebook.login({ 
-    'redirectUri' : '<endpoint>', 
-    'scope' : '<text>', 
-    'state' : '<text>' 
-  });
-  median.socialLogin.google.login({ 
-    'redirectUri' : '<endpoint>', 
-    'state' : '<text>' 
-  });
-  median.socialLogin.apple.login({ 
-    'redirectUri' : '<endpoint>', 
-    'scope' : '<text>', 
-    'state' : '<text>' 
-  });
-  ```
-</CodeGroup>
+    <div className="flex h-full flex-col items-center justify-center gap-2 rounded-xl border-2 px-4 py-3 text-center" style={{ backgroundColor: "#FEB9FF", borderColor: "#E93EE3", color: "#1A100B" }}>
+      <span className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold" style={{ backgroundColor: "#1A100B", color: "#FFFFFF" }}>2</span>
+      <p className="font-semibold">Native provider sign-in</p>
+    </div>
+    <div aria-hidden="true" />
+    <div className="flex h-full flex-col items-center justify-center gap-2 rounded-xl border-2 px-4 py-3 text-center" style={{ backgroundColor: "#FFEFB4", borderColor: "#EFAC00", color: "#1A100B" }}>
+      <span className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold" style={{ backgroundColor: "#1A100B", color: "#FFFFFF" }}>5</span>
+      <p className="font-semibold">Backend sets the session cookie</p>
+    </div>
 
-## What you'll receive
+    <div className="text-center text-xl" style={{ color: "#7D7A77" }} aria-hidden="true">↓</div>
+    <div aria-hidden="true" />
+    <div className="text-center text-xl" style={{ color: "#7D7A77" }} asria-hidden="true">↑</div>
 
-When login succeeds, your `redirectUri` receives the authentication tokens as URL parameters. If the user cancels the login process, the `error` parameter will contain an error message.
+    <div className="flex h-full flex-col items-center justify-center gap-2 rounded-xl border-2 px-4 py-3 text-center" style={{ backgroundColor: "#FEB9FF", borderColor: "#E93EE3", color: "#1A100B" }}>
+      <span className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold" style={{ backgroundColor: "#1A100B", color: "#FFFFFF" }}>3</span>
+      <p className="font-semibold">App loads redirectUri with the token</p>
+    </div>
+    <div className="flex items-center justify-center text-xl" style={{ color: "#7D7A77" }} aria-hidden="true">→</div>
+    <div className="flex h-full flex-col items-center justify-center gap-2 rounded-xl border-2 px-4 py-3 text-center" style={{ backgroundColor: "#FFEFB4", borderColor: "#EFAC00", color: "#1A100B" }}>
+      <span className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold" style={{ backgroundColor: "#1A100B", color: "#FFFFFF" }}>4</span>
+      <p className="font-semibold">Backend verifies the token</p>
+    </div>
+  </div>
 
-**Redirect URL API endpoint parameters**
+  <div className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm" aria-hidden="true">
+    <span className="flex items-center gap-2"><span className="h-3 w-3 rounded-full border-2" style={{ backgroundColor: "#B5DAFF", borderColor: "#1174D3" }} />Your website</span>
+    <span className="flex items-center gap-2"><span className="h-3 w-3 rounded-full border-2" style={{ backgroundColor: "#FEB9FF", borderColor: "#E93EE3" }} />Median app</span>
+    <span className="flex items-center gap-2"><span className="h-3 w-3 rounded-full border-2" style={{ backgroundColor: "#FFEFB4", borderColor: "#EFAC00" }} />Your backend</span>
+  </div>
+</div>
 
-| Identity provider  | Status  | Parameters | Example |
-| ------------------ | ------- | ---------- | ------- |
-| Facebook Login     | Success | `accessToken`, `userId`, `type=facebook`, `state` | `https://yoursite.com/auth/facebook/redirect?accessToken=example&type=facebook&userId=1234567890&state=example` |
-| Facebook Login     | Error   | `error`, `type=facebook` | `https://yoursite.com/auth/facebook/redirect?error=error&type=facebook` |
-| Google Sign-In     | Success | `idToken`, `type=google`, `state` | `https://yoursite.com/auth/google/redirect?idToken=example&type=google&state=example` |
-| Google Sign-In     | Error   | `error`, `type=google` | `https://yoursite.com/auth/google/redirect?error=error&type=google` |
-| Sign in with Apple | Success | `idToken`, `code`, `firstName`, `lastName`, `type=apple`, `state` | `https://yoursite.com/auth/apple/redirect?idToken=example&code=example&firstName=John&lastName=Doe&type=apple&state=example` |
-| Sign in with Apple | Error   | `error`, `type=apple` | `https://yoursite.com/auth/apple/redirect?error=error&type=apple` |
+## Implementation Guide
 
-Apple only includes `firstName` and `lastName` on the user's first login. See [Platform-specific requirements](#platform-specific-requirements).
+### Step 1: Create the redirect endpoint
 
-## Platform-specific requirements
+Create one endpoint per provider, or one endpoint that reads the `type` parameter. The endpoint must:
 
-<Tabs>
-  <Tab title="Sign in with Apple">
-    Apple only sends complete user profile data (`firstName`, `lastName`, `email`) on the *first* login. After that, you only get a JWT token and a user identifier.
+1. Read the token parameters from the URL.
+2. Check that `state` matches the value you sent.
+3. Verify the token with the provider. Never trust a token you haven't verified.
+4. Find or create the user, and set your session cookie.
+5. Redirect to a page without the token in the URL, so the token doesn't stay in the browser history.
 
-    Here's what to do:
+If the URL contains `error` instead of a token, redirect back to your sign-in page and show a message.
 
-    * Save the full user profile to your database during the first authentication
-    * On subsequent logins, retrieve the stored profile using the user identifier from the JWT
-    * Parse the JWT for additional fields like email and email\_verified
+### Step 2: Start sign-in with a redirect URI
 
-    [Read Apple's documentation on retrieving user information <Icon icon="arrow-up-right-from-square" size={12} />](https://developer.apple.com/documentation/sign_in_with_apple/sign_in_with_apple_rest_api/authenticating_users_with_sign_in_with_apple#:~:text=Retrieve%20the%20user%E2%80%99s%20information%20from%20Apple%20ID%20servers)
-  </Tab>
-  <Tab title="Facebook on iOS">
-    When users decline **App Tracking Transparency (ATT)**, or tracking **isn't enabled**, Facebook uses **Limited Login** mode.
-
-    What changes:
-
-    * The `accessToken` becomes a JWT instead of a standard access token
-    * You can't use this JWT for downstream **Graph API** calls
-  </Tab>
-</Tabs>
-
-## Implementation
-
-Use the Median JavaScript Bridge methods to trigger native login from your website. When a user clicks the button, the native login flow starts. After they authenticate, the webview redirects to your endpoint with the authentication token as a URL parameter.
-
-Here are examples for each platform:
-
-### Add the login button
+Call the JavaScript Bridge from your app-only button and pass your endpoint as `redirectUri`.
 
 <MedianLogo />
 
 <CodeGroup>
-  ```html Google
-  <button class="google-login native-only" 
-    onclick="median.socialLogin.google.login({ 
-      'redirectUri' : 'https://your-domain.com/auth/google/callback', /* Your API endpoint */
-      'state' : 'xyz123' /* Optional security token */
-    });">
-  	Log in with Google
-  </button>
-  ```
 
-  ```javascript Facebook
-  median.socialLogin.facebook.login({ 
-    'redirectUri' : 'https://your-domain.com/auth/facebook/callback',
-    'scope' : 'public_profile,email', // Request profile and email access
-    'state' : 'xyz123'
-  });
-  ```
+```javascript Google
+median.socialLogin.google.login({
+  redirectUri: "https://yourdomain.com/auth/google/native",
+  state: "random-value-from-your-server",
+});
+```
 
-  ```javascript Apple
-  median.socialLogin.apple.login({ 
-    'redirectUri' : 'https://your-domain.com/auth/apple/callback',
-    'scope' : 'name email', // Request name and email
-    'state' : 'xyz123'
-  });
-  ```
+```javascript Facebook
+median.socialLogin.facebook.login({
+  redirectUri: "https://yourdomain.com/auth/facebook/native",
+  scope: "public_profile,email",
+  state: "random-value-from-your-server",
+});
+```
+
+```javascript Apple
+median.socialLogin.apple.login({
+  redirectUri: "https://yourdomain.com/auth/apple/native",
+  scope: "name email",
+  state: "random-value-from-your-server",
+});
+```
+
 </CodeGroup>
 
-### Configure your backend
+**Parameters**
 
-Your backend server must be configured to accept the authentication token, parse it as a JWT to access the user details, and create a login session for the user.
+<ParamField body="redirectUri" type="string" required>
+  The HTTPS URL of your endpoint. The app loads it after sign-in, with the token or error added as URL parameters.
+</ParamField>
 
-Always verify the token on your server before trusting it. Each provider documents how:
+<ParamField body="scope" type="string">
+  Facebook and Apple only. The user data to request. For Facebook, use a comma-separated list of [permissions <Icon icon="arrow-up-right-from-square" size={12} />](https://developers.facebook.com/docs/permissions), such as `public_profile,email`. For Apple, use `name email`.
+</ParamField>
 
-* **Google:** [Verify the Google ID token on your server side <Icon icon="arrow-up-right-from-square" size={12} />](https://developers.google.com/identity/gsi/web/guides/verify-google-id-token)
-* **Apple:** [Authenticating users with Sign in with Apple <Icon icon="arrow-up-right-from-square" size={12} />](https://developer.apple.com/documentation/signinwithapple/authenticating-users-with-sign-in-with-apple)
-* **Facebook:** [Inspect an access token with debug_token <Icon icon="arrow-up-right-from-square" size={12} />](https://developers.facebook.com/docs/graph-api/reference/debug_token), or [validate a Limited Login token <Icon icon="arrow-up-right-from-square" size={12} />](https://developers.facebook.com/documentation/facebook-login/ios/limited-login/token/validating)
+<ParamField body="state" type="string">
+  A random value your server creates for each sign-in attempt. It comes back unchanged, so your endpoint can reject requests it didn't start and prevent cross-site request forgery.
+</ParamField>
+
+### Step 3: Read the parameters
+
+The app adds these parameters to your `redirectUri`:
+
+| Provider | Result | Parameters |
+| --- | --- | --- |
+| Facebook Login | Success | `accessToken`, `userId`, `type=facebook`, `state` |
+| Facebook Login | Error | `error`, `type=facebook` |
+| Google Sign-In | Success | `idToken`, `type=google`, `state` |
+| Google Sign-In | Error | `error`, `type=google` |
+| Sign in with Apple | Success | `idToken`, `code`, `firstName`, `lastName`, `type=apple`, `state` |
+| Sign in with Apple | Error | `error`, `type=apple` |
+
+For example, a successful Google sign-in loads:
+
+```text Example
+https://yourdomain.com/auth/google/native?idToken=eyJhbGciOi...&type=google&state=random-value-from-your-server
+```
+
+Provider details to handle:
+
+- **Apple** sends `firstName` and `lastName` only the first time a user signs in. Save them then. Read the email from the ID token.
+- **Facebook on iOS** sends a JWT in `accessToken` when the user signs in with Limited Login. It can't call the Graph API. See [Facebook Limited Login on iOS](/docs/facebook-login-configuration#facebook-limited-login-on-ios).
+
+### Step 4: Verify the token
+
+Verify each token with the provider's official method before you sign the user in.
+
+| Provider | How to verify | Accepted audience |
+| --- | --- | --- |
+| Google | [Verify the Google ID token <Icon icon="arrow-up-right-from-square" size={12} />](https://developers.google.com/identity/gsi/web/guides/verify-google-id-token) | Your web, iOS, and Android client IDs |
+| Apple | [Verify the identity token <Icon icon="arrow-up-right-from-square" size={12} />](https://developer.apple.com/documentation/signinwithapple/authenticating-users-with-sign-in-with-apple) | Your iOS Bundle ID, plus your Services ID for web sign-in |
+| Facebook | [`debug_token` <Icon icon="arrow-up-right-from-square" size={12} />](https://developers.facebook.com/docs/graph-api/reference/debug_token) for access tokens, or [Limited Login validation <Icon icon="arrow-up-right-from-square" size={12} />](https://developers.facebook.com/docs/facebook-login/limited-login/token/validating) for JWTs | Your Facebook App ID |
+
+This Node.js example uses Express and Google's `google-auth-library` package:
+
+```javascript Node.js
+const { OAuth2Client } = require("google-auth-library");
+const client = new OAuth2Client();
+
+app.get("/auth/google/native", async (req, res) => {
+  const { idToken, state, error } = req.query;
+
+  if (error || !idToken || state !== req.session.oauthState) {
+    return res.redirect("/sign-in?error=google");
+  }
+
+  try {
+    const ticket = await client.verifyIdToken({
+      idToken,
+      audience: [
+        process.env.GOOGLE_WEB_CLIENT_ID,
+        process.env.GOOGLE_IOS_CLIENT_ID,
+        process.env.GOOGLE_ANDROID_CLIENT_ID,
+      ],
+    });
+    const { sub, email, given_name, family_name } = ticket.getPayload();
+
+    const user = await findOrCreateUser({ provider: "google", sub, email, given_name, family_name });
+    req.session.userId = user.id;
+    return res.redirect("/account");
+  } catch (err) {
+    console.error(err);
+    return res.redirect("/sign-in?error=google");
+  }
+});
+```
+
+Identify users by the provider's stable user ID: `sub` for Google and Apple, and the user ID for Facebook. Emails can change, and Apple users can hide theirs.
+
+## Security checklist
+
+[ ] Use HTTPS for every `redirectUri`.
+[ ] Create a new `state` value for each attempt and check it on your endpoint.
+[ ] Don't log full request URLs on the redirect endpoint, because they contain tokens.
+[ ] Redirect right after you create the session, so the token leaves the address bar.
+
+## Troubleshooting
+
+### The redirect endpoint never loads
+
+Check that `redirectUri` is an absolute HTTPS URL and that your site's link handling in App Studio keeps that URL in the app. If the URL opens in an external browser, the session cookie is set there instead of in the app.
+
+### The user is signed in, then signed out again on the next page
+
+The session cookie isn't kept by the app's webview. Set the cookie on the same domain your site uses, with `Secure` and `SameSite=Lax`, and redirect within that domain.
+
+### The token is rejected with an audience error
+
+Your backend accepts only your website's client ID. Add the app's client IDs as shown in [Step 4](#step-4-verify-the-token).
+
+For more problems and answers, see [Test and troubleshoot social login](/docs/social-login-troubleshooting).
