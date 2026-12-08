@@ -1,0 +1,147 @@
+---
+title: "App Studio Navigation Editor"
+description: "Set up your app's top navigation bar, sidebar menu, bottom tab bar, and iOS toolbar in the Navigation Editor in Median App Studio."
+keywords: ["Navigation Editor", "Visual Editor", "App Studio", "native navigation", "logo", "sidebar menu items", "bottom tabs", "Global Theme"]
+searchable: true
+---
+
+import { McpCallout } from "/snippets/mcp-callout.jsx";
+
+The Navigation Editor is where you set up your app's native navigation in Median App Studio: the top navigation bar, sidebar menu, bottom tab bar, and iOS contextual navigation toolbar.
+
+<McpCallout task="set up the top navigation bar, sidebar menu, bottom tab bar, and iOS toolbar in your mobile app" />
+
+## Using the Editor
+
+To open the editor, go to **Native Navigation** in App Studio.
+
+The editor has two panels:
+
+- **Instances:** your [navigation instances](/docs/navigation-instances), with **Global Theme** at the bottom. Open an instance to set its name, its pages under **Visibility**, and its **Components**.
+- **Preview:** shows the component you're editing. Switch between **iOS** and **Android**, and between light and dark mode.
+
+Click a component in the left panel to edit it. Then tap an item in the preview, such as a button, to change its settings.
+
+<Frame caption="App Studio Navigation Editor – Instance settings and preview">
+  <img
+    src="/images/docs/docs/navigation-editor/editor-layout.png"
+    alt="App Studio Native Navigation with an instance open: the instance name, Visibility set to All Pages, and Components toggles on the left, and the iOS preview on the right"
+  />
+</Frame>
+
+## Global Theme and instances
+
+**Global Theme** sets how each component looks, such as its colors, fonts, and logo, and it's shared across all instances. Each instance sets what its components show, such as menu items and buttons, and which pages show them. You can also set a logo in an instance's **Top Navbar** or **Sidebar** settings, so it only shows on that instance's pages. See [Native navigation instances](/docs/navigation-instances).
+
+## Top navigation bar
+
+### Add title or image (Global Theme)
+
+On both iOS and Android, you can show the page title or an image. For an image, you can use your app icon or upload a custom image, with a separate image for dark mode. For a custom image, use a PNG, JPEG, or WebP file.
+
+<Steps>
+  <Step title="In Median App Studio, go to Native Navigation." />
+  <Step title="Click Global Theme." />
+  <Step title="Click Top Navbar." />
+  <Step title="Set Default Display to Text to show a title, or to Image." />
+  <Step title="For an image, upload a custom image, or turn on Use App Icon to use your app icon." />
+  <Step title="Click the X icon to close the settings box." />
+  <Step title="Click the Android tab, and repeat steps 3 to 6." />
+</Steps>
+
+<Frame caption="App Studio Navigation Editor – Top navigation bar">
+  <img
+    src="/images/docs/docs/navigation-editor/top-nav-logo.gif"
+    alt="App Studio – Add a logo to the top navigation bar"
+  />
+</Frame>
+
+You can show a different logo at runtime using the Median JavaScript Bridge. The runtime image is scaled to the height of the logo you set in App Studio. See [Set a title image at runtime](/docs/dynamic-titles#set-a-title-image-at-runtime). To set titles for specific pages, or from your website at runtime, see [Dynamic titles](/docs/dynamic-titles).
+
+### Add buttons
+
+Add refresh, share, and custom buttons in an instance's **Top Navbar**. See [Top navigation bar buttons](/docs/top-navigation-bar-buttons).
+
+## Sidebar menu
+
+After you enter your app's Initial URL, Median crawls your site and creates sidebar menu items from its navigation. You can edit, reorder, and group them in the editor.
+
+### Add image (Global Theme)
+
+On iOS, you can use your app icon or upload a custom image, with a separate image for dark mode. On Android, you can only use your app icon.
+
+<Steps>
+  <Step title="In Median App Studio, go to Native Navigation." />
+  <Step title="Click Global Theme." />
+  <Step title="Click Sidebar." />
+  <Step title="Upload a custom image, or turn on Use App Icon to use your app icon." />
+  <Step title="Click the X icon to close the settings box." />
+  <Step title="Click the Android tab, and enable the Image setting." />
+</Steps>
+
+<Frame caption="App Studio Navigation Editor – Sidebar menu">
+  <img
+    src="/images/docs/docs/navigation-editor/sidebar-logo.gif"
+    alt="App Studio – Add a logo to the sidebar menu"
+  />
+</Frame>
+
+### Add menu items and groups
+
+To add a menu item or a group, click the plus button ⨁ between menu items, and select **Menu Item** or **Menu Group**. Enter a label and an absolute URL for each menu item. Users can expand and collapse a group in the sidebar menu.
+
+### Run JavaScript from a menu item or tab
+
+To run JavaScript when users tap a sidebar menu item or a bottom tab, set its URL to a `javascript:` URL instead of a page URL:
+
+```javascript title="Run JavaScript"
+javascript:console.log('test');
+```
+
+This example clicks an element on the current page if it exists, and otherwise loads a page:
+
+```javascript title="Click an element or load a page"
+javascript:var el = document.querySelector('#linkElement'); if (el) el.click(); else window.location = 'https://example.com/target';
+```
+
+When you change menu items or tabs from your website, set the item's `url` to the same `javascript:` URL. See [Dynamic menu items](/docs/dynamic-menu-items) and [Dynamic tab menu](/docs/dynamic-tab-menu).
+
+## Bottom tab bar
+
+To add a bottom tab bar, turn on **Bottom Navbar** under an instance's **Components**, and click it to edit the tabs. To highlight the right tab on each page, see [Selecting tabs](/docs/selecting-tabs). To use your own icons, see [Custom icons](/docs/custom-icons). To run JavaScript from a tab, see [Run JavaScript from a menu item or tab](#run-javascript-from-a-menu-item-or-tab).
+
+### iOS contextual navigation toolbar
+
+To add the toolbar, turn on **Contextual Navbar** under an instance's **Components**. Then tap a button in the preview to enable it. See [iOS contextual navigation toolbar](/docs/contextual-navigation-toolbar#set-up-contextual-navigation-toolbar).
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Where is the Visual Editor?" id="where-is-the-visual-editor">
+    It's now called the Navigation Editor. In App Studio, go to **Native Navigation**. See [What changed in native navigation](/docs/native-navigation-changes).
+  </Accordion>
+
+  <Accordion title="Can I show different logos on different pages?" id="can-i-show-different-logos-on-different-pages">
+    Yes. Set the logo in an instance's **Top Navbar** or **Sidebar** settings instead of **Global Theme**, and it only shows on that instance's pages. See [Native navigation instances](/docs/navigation-instances).
+  </Accordion>
+
+  <Accordion title="Can I change the logo for each user?" id="can-i-change-the-logo-for-each-user">
+    For the top navigation bar, yes. Call `median.navigation.setTitleImage()` from your website, for example to show the logo of the signed-in user's organization. The sidebar logo can't be changed at runtime. See [Dynamic titles](/docs/dynamic-titles#set-a-title-image-at-runtime).
+  </Accordion>
+
+  <Accordion title="Can I use a different logo in dark mode?" id="can-i-use-a-different-logo-in-dark-mode">
+    Yes, for the top navigation bar on iOS and Android, and for the sidebar on iOS. Upload a dark mode image next to the light mode one. On Android, the sidebar uses your app icon. See [App icon](/docs/app-icon).
+  </Accordion>
+
+  <Accordion title="Can I show the app name next to the sidebar logo on Android?" id="can-i-show-the-app-name-next-to-the-sidebar-logo-on-android">
+    Yes. In the **Sidebar** settings on the Android tab, set **Show App Name** to **Enable**. See [Sidebar navigation](/docs/sidebar-navigation-menu).
+  </Accordion>
+
+  <Accordion title="Why does my top navigation bar still show the page title?" id="why-does-my-top-navigation-bar-still-show-the-page-title">
+    Check that **Default Display** is set to **Image** in the **Top Navbar** settings, in **Global Theme** or in the instance for that page. See [Native navigation instances](/docs/navigation-instances).
+  </Accordion>
+
+  <Accordion title="Do I need to rebuild my app after changing the navigation?" id="do-i-need-to-rebuild-my-app-after-changing-the-navigation">
+    Yes. App Studio changes take effect after you rebuild your app. The simulator in App Studio rebuilds each time you save. To change navigation without a new build, use the JavaScript Bridge from your website. See [App Studio Simulators](/docs/simulators) and [Change navigation at runtime](/docs/navigation-runtime-api).
+  </Accordion>
+</AccordionGroup>

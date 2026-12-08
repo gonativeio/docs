@@ -1,0 +1,72 @@
+---
+title: "Top navigation bar buttons"
+description: "Add refresh, share, and custom buttons to your app's native top navigation bar, on all pages or only on specific pages."
+keywords: ["refresh button", "share button", "custom buttons", "shopping cart", "cart badge", "top navigation bar", "action bar", "navigation bar"]
+searchable: true
+---
+
+import { McpCallout } from "/snippets/mcp-callout.jsx";
+import { MedianLogo } from "/snippets/median-logo.jsx";
+
+You can add buttons to your app's native [top navigation bar](/docs/top-navigation-bar), which is the ActionBar on Android and the Navigation Bar on iOS. The top navigation bar is part of your app's native code, so its buttons always show, even before your web content loads.
+
+| Button      | What it does                                                                                        |
+| ----------- | --------------------------------------------------------------------------------------------------- |
+| **Refresh** | Reloads the current page. Users can also [pull to refresh](/docs/swipe-gestures#pull-to-refresh).   |
+| **Share**   | Opens the native iOS or Android share menu to share the current page.                               |
+| **Custom**  | Shows an icon you choose, such as a shopping cart, and loads a page or runs JavaScript when tapped. |
+
+<McpCallout task="add refresh, share, or custom buttons to the top navigation bar in your mobile app" />
+
+## Add a button
+
+You add buttons in the **Top Navbar** of a navigation instance in the [Navigation Editor](/docs/navigation-editor). Each instance has its own buttons, so you can show different buttons on different pages. See [Native navigation instances](/docs/navigation-instances).
+
+## Add a custom button and badge
+
+Custom buttons show an icon of your choice. You can set each button to load a page or run JavaScript. To run JavaScript, set the button's URL to a `javascript:` URL, such as `javascript:console.log('Cart tapped')`. See [Run JavaScript from a menu item or tab](/docs/navigation-editor#run-javascript-from-a-menu-item-or-tab).
+
+To use your own icons, see [Custom icons](/docs/custom-icons).
+
+### Example: shopping cart button
+
+A shopping cart is a common custom button. Give it a cart icon, such as `fas fa-cart-shopping`, and set its URL to your cart page or use JavaScript to open or close the cart on the page.
+
+To show how many items are in the cart, set a badge on the button from your website whenever the cart changes:
+
+<MedianLogo />
+
+<CodeGroup>
+
+```javascript Set
+if (typeof median !== "undefined") {
+  median.navigation
+    .updateTopItem({ item: 0, badge: 3 })
+    .catch((error) => console.log(error.code, error.message));
+}
+```
+
+```javascript Remove
+if (typeof median !== "undefined") {
+  median.navigation
+    .updateTopItem({ item: 0, badge: null })
+    .catch((error) => console.log(error.code, error.message));
+}
+```
+
+</CodeGroup>
+
+**Parameters**
+
+<ParamField body="item" type="number" required>
+  Position of the cart button in the top navigation bar as it's currently shown, starting at `0`.
+</ParamField>
+<ParamField body="badge" type="number | null">
+  The number to show on the button. `0` or `null` removes the badge. Values above 99 show as `99+`.
+</ParamField>
+
+For the other options, see [Update an item](/docs/navigation-runtime-api#update-an-item).
+
+## Change buttons at runtime
+
+To swap the buttons from your website while the app runs, for example to show different buttons to signed-in users, use `median.navigation.setTopItems()`. See [Change navigation at runtime](/docs/navigation-runtime-api#top-bar).

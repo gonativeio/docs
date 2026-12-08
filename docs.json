@@ -90,7 +90,6 @@
               "docs/branding-overview",
               "docs/app-icon",
               "docs/splash-screen",
-              "docs/navigation-logos",
               "docs/theme-colors",
               "docs/status-bar",
               "docs/system-nav-bar"
@@ -177,6 +176,7 @@
             "pages": [
               "docs/native-navigation-overview",
               "docs/navigation-instances",
+              "docs/navigation-editor",
               "docs/navigation-runtime-api",
               "docs/native-navigation-changes",
               "docs/native-page-transitions",
@@ -187,16 +187,13 @@
                   "docs/dynamic-titles",
                   "docs/auto-new-windows",
                   "docs/search-bar-form",
-                  "docs/refresh-button",
-                  "docs/share-button",
-                  "docs/add-custom-buttons"
+                  "docs/top-navigation-bar-buttons"
                 ]
               },
               {
                 "group": "Sidebar navigation",
                 "root": "docs/sidebar-navigation-menu",
                 "pages": [
-                  "docs/sidebar-configuration",
                   "docs/dynamic-menu-items"
                 ]
               },
@@ -205,7 +202,6 @@
                 "root": "docs/bottom-tab-bar",
                 "pages": [
                   "docs/selecting-tabs",
-                  "docs/tab-configuration",
                   "docs/dynamic-tab-menu",
                   "docs/localized-tab-menu"
                 ]
@@ -758,6 +754,26 @@
     {
       "source": "/docs/bottom-tab-demo-app",
       "destination": "/docs/bottom-tab-bar#try-the-demo-app"
+    },
+    {
+      "source": "/docs/sidebar-configuration",
+      "destination": "/docs/navigation-editor#sidebar-menu"
+    },
+    {
+      "source": "/docs/tab-configuration",
+      "destination": "/docs/navigation-editor#bottom-tab-bar"
+    },
+    {
+      "source": "/docs/refresh-button",
+      "destination": "/docs/top-navigation-bar-buttons"
+    },
+    {
+      "source": "/docs/share-button",
+      "destination": "/docs/top-navigation-bar-buttons"
+    },
+    {
+      "source": "/docs/add-custom-buttons",
+      "destination": "/docs/top-navigation-bar-buttons#add-a-custom-button-and-badge"
     }
   ],
   "integrations": {

@@ -24,7 +24,7 @@ You can set default titles in App Studio and override them from your website at 
   <Step title="In Median App Studio, go to Native Navigation." />
   <Step title="Click Global Theme." />
   <Step title="Click Top Navbar." />
-  <Step title="Set Default Display to Text to show a title, or to Image to show your logo." />
+  <Step title="Set Default Display to Text to show a title, or to Image." />
   <Step title="Click the Android tab, and repeat steps 3 and 4." />
 </Steps>
 
@@ -55,7 +55,7 @@ Create your navigation title structure, and then run the `median.navigationTitle
     active: true,
     titles: [
       { showImage: true, regex: '/home' },
-      { title: 'my title', regex: '.*' }
+      { title: 'my%20title', regex: '.*' }
     ]
   };
 
@@ -91,7 +91,7 @@ To revert the navigation titles to the configuration set at build time, run the 
           Regular expression matched against the page URL.
         </ParamField>
         <ParamField body="title" type="string">
-          Text to show as the title.
+          Text to show as the title, URL encoded.
         </ParamField>
         <ParamField body="showImage" type="boolean">
           Set to `true` to show the top navigation bar image instead of text.
