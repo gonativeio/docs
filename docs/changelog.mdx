@@ -9,6 +9,63 @@ filterTagMatch: "all"
 
 <Info>Looking for older releases? See the [changelog archive](/docs/changelog-archive) for releases from more than 12 months ago.</Info>
 
+<Update label="Dec 7, 2026" tags={["New feature","iOS","Android"]} rss={{"title":"iOS & Android · Dec 7, 2026 · New feature","description":"Added OneSignal custom events: send user actions and their properties from your site with median.onesignal.trackEvent, then use them in OneSignal to trigger Journeys, build segments, and measure conversions","date":"2026-12-07"}}>
+
+- Added OneSignal custom events: send user actions and their properties from your site with median.onesignal.trackEvent, then use them in OneSignal to trigger Journeys, build segments, and measure conversions
+
+[Related documentation](/docs/onesignal-events)
+
+</Update>
+
+<Update label="Dec 4, 2026" tags={["New feature","Bug fix","Maintenance","App Studio"]} rss={{"title":"App Studio · Dec 4, 2026 · New feature, Bug fix, Maintenance","description":"Added Cordial Account Key, Channel Key, Push Notifications, Automatic Registration and Notification Sounds options to the plugin settings Fixed documentation links for several settings, including OneSignal, Pinch to Zoom, Viewport Width, Dynamic Type and iOS Permission Descripti…","date":"2026-12-04"}}>
+
+**New feature**
+
+- Added Cordial Account Key, Channel Key, Push Notifications, Automatic Registration and Notification Sounds options to the plugin settings
+
+**Bug fix**
+
+- Fixed documentation links for several settings, including OneSignal, Pinch to Zoom, Viewport Width, Dynamic Type and iOS Permission Descriptions, opening pages that no longer exist
+
+- Fixed iOS builds failing with a provisioning profile error for apps using the Firebase Cloud Messaging, Customer.io, Grow or Salesforce Marketing Cloud plugins
+- With manual signing, App Studio now asks for the notification extension provisioning profiles these plugins need
+
+- Native Navigation icon picker popups now stay with their item when the custom icons or docs panel opens, instead of covering the panel
+
+**Maintenance**
+
+- The Native Navigation instance list and Global Theme now preview the All Pages instance (or the instance you opened) instead of an empty device
+- New navigation instances now start with copies of the All Pages Top Navbar, Sidebar, Bottom Navbar and Contextual Navbar, so the pages they cover keep their existing navigation
+- Long instance names are shown in full in a tooltip on the preview title and wrap in Test a URL results
+
+</Update>
+
+<Update label="Dec 2, 2026" tags={["New feature","Bug fix","App Studio"]} rss={{"title":"App Studio · Dec 2, 2026 · New feature, Bug fix","description":"Cloning an app or importing from an existing app now copies all of the source app's files, including splash screen images, into the new app If a file can't be copied, a warning names the fields to upload again Fixed edits in Edit appConfig.json being lost when Save was clicked r…","date":"2026-12-02"}}>
+
+**New feature**
+
+- Cloning an app or importing from an existing app now copies all of the source app's files, including splash screen images, into the new app
+- If a file can't be copied, a warning names the fields to upload again
+
+**Bug fix**
+
+- Fixed edits in Edit appConfig.json being lost when Save was clicked right after typing
+- Saving invalid JSON in Edit appConfig.json now shows the error and keeps the editor open with your changes
+
+</Update>
+
+<Update label="Dec 1, 2026" tags={["Bug fix","App Studio"]} rss={{"title":"App Studio · Dec 1, 2026 · Bug fix","description":"When an App Store upload fails because a required Apple agreement hasn't been accepted, App Studio now shows a clear message about the agreement instead of the raw upload output","date":"2026-12-01"}}>
+
+- When an App Store upload fails because a required Apple agreement hasn't been accepted, App Studio now shows a clear message about the agreement instead of the raw upload output
+
+</Update>
+
+<Update label="Nov 30, 2026" tags={["Bug fix","App Studio"]} rss={{"title":"App Studio · Nov 30, 2026 · Bug fix","description":"Fixed iOS builds sometimes leaving out plugin app extensions, such as the OneSignal notification service extension","date":"2026-11-30"}}>
+
+- Fixed iOS builds sometimes leaving out plugin app extensions, such as the OneSignal notification service extension
+
+</Update>
+
 <Update label="Nov 30, 2026" tags={["New feature","iOS"]} rss={{"title":"iOS · Nov 30, 2026 · New feature","description":"The RevenueCat plugin now supports Apple Ads (AdServices) attribution, so RevenueCat can associate iOS purchases with the Apple Search Ads campaigns.","date":"2026-11-30"}}>
 
 - The RevenueCat plugin now supports Apple Ads (AdServices) attribution, so RevenueCat can associate iOS purchases with the Apple Search Ads campaigns.
@@ -726,11 +783,5 @@ filterTagMatch: "all"
 **Maintenance**
 
 - Theme (dark, light) changes are propagated without needing to re-create the webview. Eliminating the flickers related to theme changes
-
-</Update>
-
-<Update label="Dec 4, 2025" tags={["Maintenance","Android"]} rss={{"title":"Android · Dec 4, 2025 · Maintenance","description":"Remaining UI dialogs were migrated to Material 3","date":"2025-12-04"}}>
-
-- Remaining UI dialogs were migrated to Material 3
 
 </Update>
