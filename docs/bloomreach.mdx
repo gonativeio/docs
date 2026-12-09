@@ -31,16 +31,13 @@ This guide covers Bloomreach Engagement project setup, Median App Studio configu
 
 ## Prerequisites
 
-- Access to Bloomreach plugin settings in Median App Studio (Native Plugins tab).
+- Access to **Native Plugins → Bloomreach** in Median App Studio.
 
-- Bloomreach credentials from your [Bloomreach Engagement](https://documentation.bloomreach.com/engagement/docs/mobile-sdks-api-access-management) dashboard:
-  - `apiKey`
-  - `projectToken`
-  - `baseURL`
+- Your API key, project token, and base URL from your [Bloomreach Engagement](https://documentation.bloomreach.com/engagement/docs/mobile-sdks-api-access-management) dashboard.
 
 - For Android push, plan Firebase Cloud Messaging (FCM) with `google-services.json` and Bloomreach; see [Android push notifications](#android-push-notifications).
 
-- For deep linking, plan domains for `hosts` and host platform verification files; see [Deep linking setup](#deep-linking-setup).
+- For deep linking, plan the domains for **Deep Link Domains** and host platform verification files; see [Deep linking setup](#deep-linking-setup).
 
 ## Implementation guide
 
@@ -58,8 +55,8 @@ Retrieve your credentials from the Bloomreach Engagement web app under [Project 
 
 ### App configuration
 
-1. In Median App Studio, open your **Native Plugins** tab.
-2. Find the Bloomreach plugin in your list of 'Added plugins' and activate it as shown below.
+1. In Median App Studio, open **Native Plugins** and click **Bloomreach**.
+2. Enable the plugin, then fill in the settings fields. The configuration options are described in the table below.
 3. Rebuild your app to apply the new configuration.
 
 <Frame caption="Bloomreach plugin activation">
@@ -71,40 +68,13 @@ Retrieve your credentials from the Bloomreach Engagement web app under [Project 
 
 #### Plugin configuration options
 
-After you activate the plugin, configure it with the following settings. A reference table and an example follow.
-
-| Setting          | Required | Description                                                                                                                                                                                                          |
-| ---------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **active**       | Yes      | Enables or disables the plugin. Set to `true` for active integrations.                                                                                                                                               |
-| **apiKey**       | Yes      | Bloomreach Engagement API key (public key), from **Project Settings → Access management → API**.                                                                                                                         |
-| **projectToken** | Yes      | Bloomreach Engagement project token.                                                                                                                                                                                 |
-| **baseURL**      | Yes      | Your project's regional Bloomreach Engagement API base URL (for example, `https://api.exponea.com` or a regional endpoint such as `https://api.eu1.exponea.com`).                                                    |
-| **autoRegister** | No       | Automatically prompts users for push permission on app launch. Set to `false` if you want to control permission timing manually rather than prompt the user automatically when launching the app for the first time. |
-| **hosts**        | No       | A domain allowlist for deep links. Add each domain without a scheme (`https://`/`http://`); see [Deep linking setup](#deep-linking-setup).                                                                           |
-
-#### Example configuration (JSON)
-
-<CodeGroup>
-  ```json JSON
-  {
-    "active": true,
-    "autoRegister": false,
-    "apiKey": "your-api-key",
-    "projectToken": "your-project-token",
-    "baseURL": "https://api.eu1.exponea.com",
-    "hosts": ["median.dev", "median.com"]
-  }
-  ```
-</CodeGroup>
-
-Replace each value with the credentials from your Bloomreach Engagement project and your app's own domains.
-
-<Frame caption="Bloomreach plugin example configuration">
-  <img
-    src="/images/docs/83db600e390e9d056142e1327e829b285e4d6ff9f3793d4d7e2154d5193229f3-Screenshot_2026-09-16_at_08.24.58.png"
-    alt="Example Bloomreach plugin configuration in App Studio"
-  />
-</Frame>
+| Setting | Required | Description |
+| --- | --- | --- |
+| **API Key** | Yes | Your Bloomreach Engagement API key (public key). Find it in **Project Settings → Access management → API**. |
+| **Project Token** | Yes | Your Bloomreach Engagement project token. |
+| **Base URL** | No | Your project's Bloomreach Engagement API base URL, for example `https://api.eu1.exponea.com`. If you leave it empty, the SDK uses Bloomreach's default API endpoint. |
+| **Automatic Registration** | No | When set to **Enable**, the app asks for push permission on launch. Enabled by default. Set it to **Disable** to ask at a better moment with `promptNotification`. |
+| **Deep Link Domains** | No | Domains that open in the app instead of the browser. Click **+ Add** for each domain. See [Deep linking setup](#deep-linking-setup). |
 
 #### Android push notifications
 
@@ -119,7 +89,7 @@ For Bloomreach-side steps (projects, keys, and campaigns), use [Bloomreach’s d
 
 Deep links open URLs inside your app instead of the device browser when domains are allowlisted and platform association files are valid and reachable over HTTPS.
 
-1. **Plugin configuration**: Add every domain you want to open in-app to the `hosts` array. Do not include `https://` or `http://`; the plugin applies URL schemes as needed.
+1. **Deep Link Domains**: In the Bloomreach plugin settings, click **+ Add** for every domain you want to open in the app. Don't include `https://` or `http://`; the plugin adds the scheme.
 
 2. **Hosted verification files**: On each domain (and subdomain you use), serve the standard association files over HTTPS:
    - **Android**: `/.well-known/assetlinks.json` (format and examples: [Deep linking](/docs/deep-linking)). Example host file: [https://median.dev/.well-known/assetlinks.json](https://median.dev/.well-known/assetlinks.json).
@@ -127,7 +97,7 @@ Deep links open URLs inside your app instead of the device browser when domains 
 
 Use Median's [Deep Linking Validator](/docs/deep-linking-validator) to check your domain configuration, and read [Deep linking](/docs/deep-linking) for background on Universal Links, App Links, and file requirements.
 
-**Note**: An incorrect deep link setup causes links to open in the mobile device browser instead of the app. Confirm your `hosts` list and hosted verification files before testing push-triggered links.
+**Note**: An incorrect deep link setup causes links to open in the mobile device browser instead of the app. Confirm your **Deep Link Domains** and hosted verification files before testing push-triggered links.
 
 ### JavaScript Bridge functions
 
@@ -285,7 +255,7 @@ Use this checklist to validate your Bloomreach integration before release:
 
 **Basic functionality**
 
-* [ ] Plugin is `active` and `apiKey`, `projectToken`, and `baseURL` are all set correctly.
+* [ ] **Plugin Enabled** is on, **API Key** and **Project Token** are set, and **Base URL** matches your project's region.
 * [ ] `promptNotification` displays the native permission dialog and returns a result.
 * [ ] `notificationEnabled` accurately reflects the device's current permission state.
 * [ ] `identifyCustomer` is called with a valid `identifier`/`value` pair, and the profile appears in the Bloomreach Engagement customer list.
@@ -298,23 +268,29 @@ Use this checklist to validate your Bloomreach integration before release:
 
 **Deep linking**
 
-* [ ] `hosts` includes every intended deep-link domain, without a scheme.
+* [ ] **Deep Link Domains** lists every intended deep link domain, without a scheme.
 * [ ] Association files (`assetlinks.json`, `apple-app-site-association`) are hosted and pass Median's [Deep Linking Validator](/docs/deep-linking-validator).
 * [ ] Tapping a push notification or campaign link opens the correct screen in-app, not the browser.
 
 ## Troubleshooting
 
-### Why do deep links open in the browser instead of the app?
+<AccordionGroup>
+<Accordion title="Why do deep links open in the browser instead of the app?" id="why-do-deep-links-open-in-the-browser-instead-of-the-app">
 
-This typically indicates incorrect deep linking configuration. Verify hosted association files and ensure all intended domains are listed in `hosts` (without `https://` or `http://`).
+This typically indicates incorrect deep linking configuration. Verify hosted association files and ensure all intended domains are listed in **Deep Link Domains** (without `https://` or `http://`).
 
-### Why aren't Android push notifications being delivered?
+</Accordion>
+<Accordion title="Why aren't Android push notifications being delivered?" id="why-arent-android-push-notifications-being-delivered">
 
 Verify `google-services.json` is embedded in the app and Bloomreach push configuration includes the FCM server key.
 
-### Which identifier should I use in `identifyCustomer`?
+</Accordion>
+<Accordion title="Which identifier should I use in identifyCustomer?" id="which-identifier-should-i-use-in-identifycustomer">
 
 `registered` is a common default hard ID, but your project's actual hard ID may differ. Check your project's customer identification configuration in the Bloomreach Engagement web app to confirm which identifier to use.
+
+</Accordion>
+</AccordionGroup>
 
 <Info>
 **Still having trouble?**
