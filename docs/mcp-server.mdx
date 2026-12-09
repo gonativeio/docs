@@ -1,7 +1,7 @@
 ---
 title: "Median MCP server"
 description: "Connect Claude, Cursor, VS Code, and other AI agents to Median App Studio through the Model Context Protocol to manage and build your apps."
-keywords: ["MCP", "Model Context Protocol", "AI agents", "AI assistants", "Claude", "Cursor", "App Studio"]
+keywords: ["MCP", "Model Context Protocol", "AI agents", "AI assistants", "Claude", "Cursor", "Lovable", "Base44", "Replit", "App Studio"]
 searchable: true
 ---
 
@@ -74,14 +74,37 @@ https://mcp.median.co/mcp
 
   </Tab>
 
+  <Tab title="Base44">
+    1. In your Base44 workspace sidebar, click **Connectors**, then click **Add custom MCP**.
+    2. Enter `Median` as the **Name** and `https://mcp.median.co/mcp` as the **URL**.
+    3. Under **Authentication**, choose **OAuth**. Click **Sign in and add**, then sign in to your Median account and allow access.
+    4. If the server has a **Tools** tab, choose **Read & write** so Base44 can change your Median app and start builds. New servers start as **Read-only**.
+
+    You need a [Base44 Builder plan or higher](https://base44.com/pricing), and you must be a workspace owner or admin. Name Median in your prompts so Base44 uses the server.
+
+    For more about custom MCP servers in Base44, see [Base44's documentation](https://docs.base44.com/documentation/account-and-billing/setting-up-a-custom-mcp).
+
+  </Tab>
+
   <Tab title="Lovable">
-    1. In Lovable, go to **Connectors**, click **+**, and select **MCP server**.
-    2. Enter `Median App Studio` as the server name and `https://mcp.median.co/mcp` as the server URL.
+    1. In Lovable, open **Connectors**, select **Add custom**, and choose **MCP server**.
+    2. Enter `Median App Studio` as the **Server name** and `https://mcp.median.co/mcp` as the **Server URL**.
     3. Keep **OAuth (default)** selected and click **Add & authorize**.
 
     You can then ask Lovable to create a Median app for your project, configure native features, and start builds from the Lovable chat.
 
-    For more about custom connectors, see [Lovable's documentation](https://docs.lovable.dev/integrations/custom-mcp).
+    For more about custom MCP servers in Lovable, see [Lovable's documentation](https://docs.lovable.dev/integrations/custom-mcp).
+
+  </Tab>
+
+  <Tab title="Replit">
+    1. In Replit, go to **Settings → Integrations → Your integrations**. Select **Add custom**, then **Add personal MCP server**.
+    2. Enter `Median` as the display name and `https://mcp.median.co/mcp` as the **MCP Server URL**.
+    3. Click **Test & save**, then click **Authorize Median**. On the Median sign-in page that opens, sign in to your Median account and allow access.
+
+    Name Median in your prompts so Replit Agent uses the server.
+
+    For more about custom MCP servers in Replit, see [Replit's documentation](https://docs.replit.com/build/connect-via-mcp).
 
   </Tab>
 

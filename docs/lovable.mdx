@@ -77,34 +77,74 @@ You'll learn how to:
 - Avoid AI "hallucinations" by providing documentation
 - Test and validate the code your AI agent generates
 
+## Set up the Median MCP server in Lovable
+
+Use [Median's MCP server](/docs/mcp-server) to create, design, and manage your app by prompting your Lovable AI agent. Ask your agent to create the app, add native navigation components, enable plugins, and start app builds.
+
+You can add the custom MCP server on any Lovable plan.
+
+<Steps>
+  <Step title="Add the MCP server in Lovable">
+    In Lovable, open **Connectors**, select **Add custom**, and choose **MCP server**.
+
+    If **MCP server** is unavailable, a workspace admin has turned off the [**Custom MCP** setting](https://docs.lovable.dev/integrations/custom-mcp#manage-custom-mcp-servers).
+  </Step>
+  <Step title="Enter the Median MCP server details">
+    Enter `Median App Studio` as the **Server name** and `https://mcp.median.co/mcp` as the **Server URL**.
+  </Step>
+  <Step title="Sign in to your Median account">
+    Keep **OAuth (default)** selected and click **Add & authorize**. Sign in to your Median account and allow access.
+  </Step>
+  <Step title="Test the connection">
+    <Prompt description="Copy the prompt and send it to your Lovable AI agent to test the connection.">
+      Use the Median App Studio connector to list my Median apps.
+    </Prompt>
+  </Step>
+</Steps>
+
 ## Frequently asked questions
 
-### How do I turn my Lovable web app into a native app?
+<AccordionGroup>
+<Accordion title="How do I turn my Lovable web app into a native app?" id="how-do-i-turn-my-lovable-web-app-into-a-native-app">
 
-Paste the public URL of your Lovable app into the **Website URL** field in App Studio. Next, go to the **Build and Deploy** section and click **Rebuild all**. You can use the app on a simulator or build it on a mobile device.
+Paste the public URL of your Lovable app into the **Website URL** field in App Studio. Next, go to the **Build and Deploy** section and click **Rebuild all**. You can use the app on a [simulator](/docs/simulators) or [build it on a mobile device](/docs/development-test-deep-dive#physical-device-testing).
 
-### Can I publish my app to the Apple App Store and Google Play?
+</Accordion>
+<Accordion title="Can I publish my app to the Apple App Store and Google Play?" id="can-i-publish-my-app-to-the-apple-app-store-and-google-play">
 
 Yes. Start with [Prepare your Lovable app for publishing](/docs/prepare-your-lovable-app-for-publishing), then use the [Lovable app publishing guide](https://median.co/blog/how-to-convert-your-lovable-app-to-a-mobile-app-and-publish) for the complete store review checklist.
 
-### Does Median work with .lovable.app URLs?
+</Accordion>
+<Accordion title="Does Median work with .lovable.app URLs?" id="does-median-work-with-lovable-app-urls">
 
 Yes. Median accepts .lovable.app URLs and custom domain URLs. Paste the public URL of your Lovable app into the **Website URL** field in App Studio. To publish your Lovable app and find its public URL, see Lovable's guide [How to publish a web app](https://lovable.dev/guides/how-to-publish-a-web-app).
 
-### Do I need to rebuild my Lovable app in React Native?
+</Accordion>
+<Accordion title="Do I need to rebuild my Lovable app in React Native?" id="do-i-need-to-rebuild-my-lovable-app-in-react-native">
 
 No, your Lovable app codebase stays the same. You only need the public URL of your Lovable app. See the [Median architecture overview](/docs/architecture) to learn how Median's apps work.
 
-### How is a Median native app different from a Lovable PWA?
+</Accordion>
+<Accordion title="How is a Median native app different from a Lovable PWA?" id="how-is-a-median-native-app-different-from-a-lovable-pwa">
 
 A PWA is still a web application users add to their home screen as a URL bookmark. It doesn't directly integrate with the native device features and cannot be published to app stores.
 
 Median wraps your Lovable web app in a native mobile app. This gives your app access to native device features through Median's [native plugin library](https://median.co/plugins). Median also provides the native source code required to publish your app to the Apple App Store and Google Play.
 
-### Can I add push notifications to a Lovable web app?
+</Accordion>
+<Accordion title="Can I add push notifications to a Lovable web app?" id="can-i-add-push-notifications-to-a-lovable-web-app">
 
 Yes. First, add the Median JavaScript Bridge in your Lovable project. Then, connect OneSignal to your app. Use OneSignal to register users and to send push notifications. See [Add push notifications to your Lovable app](/docs/add-push-notifications-to-your-lovable-app) for step-by-step instructions.
 
-### Why does my social login fail?
+</Accordion>
+<Accordion title="Why does my social login fail?" id="why-does-my-social-login-fail">
 
 If native Google Sign-In works (the picker opens, a token comes back) but your app fails to authenticate the user, this is usually a nonce verification mismatch on the Supabase side, not a Median issue. Lovable's managed Supabase instance doesn't expose the Auth setting needed to fix this. You'll need to transfer your project to your own Supabase account, where you can disable nonce checks.
+
+</Accordion>
+<Accordion title="Can my Lovable AI agent set up my Median app for me?" id="can-my-lovable-ai-agent-set-up-my-median-app-for-me">
+
+Yes. Connect the Median MCP server to Lovable, then ask Lovable to create your Median app, add native navigation, turn on plugins, and start builds. See [Set up the Median MCP server in Lovable](#set-up-the-median-mcp-server-in-lovable).
+
+</Accordion>
+</AccordionGroup>

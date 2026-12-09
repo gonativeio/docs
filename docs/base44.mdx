@@ -80,6 +80,77 @@ You'll learn how to:
 - Test and validate the code your AI agent generates
 - Use Discussion mode to plan features before implementation
 
+## Set up the Median MCP server in Base44
+
+Use [Median's MCP server](/docs/mcp-server) to create, design, and manage your app by prompting your Base44 AI agent. Ask your agent to create the app, add native navigation components, enable plugins, and start app builds.
+
+To add the custom MCP server, you need a [Base44 Builder plan or higher](https://base44.com/pricing), and you must be a workspace owner or admin.
+
+<Steps>
+  <Step title="Add the MCP server in Base44">
+    In your Base44 workspace sidebar, click **Connectors**, then click **Add custom MCP**.
+  </Step>
+  <Step title="Enter the Median MCP server details">
+    Enter `Median` as the **Name** and `https://mcp.median.co/mcp` as the **URL**.
+  </Step>
+  <Step title="Sign in to your Median account">
+    Under **Authentication**, choose **OAuth**. Click **Sign in and add**, then sign in to your Median account and allow access.
+  </Step>
+  <Step title="Let Base44 make changes">
+    If the server has a **Tools** tab, new servers start as **Read-only**. Choose **Read & write** so Base44 can change your Median app and start builds.
+  </Step>
+  <Step title="Test the connection">
+    <Prompt description="Copy the prompt and send it to your Base44 AI agent to test the connection.">
+      Use the Median MCP server to list my Median apps.
+    </Prompt>
+  </Step>
+</Steps>
+
+## Frequently asked questions
+
+<AccordionGroup>
+<Accordion title="How do I turn my Base44 app into a native app?" id="how-do-i-turn-my-base44-app-into-a-native-app">
+
+Publish your Base44 app, then paste its public URL into the **Website URL** field in App Studio. Median wraps your web app in a native iOS and Android app, and you can try it right away in the App Studio simulator. To get started, follow [Getting started with Base44](/docs/getting-started-with-base44).
+
+</Accordion>
+<Accordion title="Can I publish my Base44 app to the App Store and Google Play?" id="can-i-publish-my-base44-app-to-the-app-store-and-google-play">
+
+Yes. Connect your Apple Developer account in App Studio, set **Upload to App Store Connect** to **Automatic**, test the build in TestFlight, and submit it for App Review. See [Connecting App Store Connect](/docs/connecting-median-appstore-connect) and the [publishing guide](/docs/app-publishing), which also covers Google Play.
+
+</Accordion>
+<Accordion title="Does Median work with custom domains?" id="does-median-work-with-custom-domains">
+
+Yes. Median accepts your Base44 app's public URL and custom domains. Use the URL from Base44's share menu, and check that it loads in a private browser window without signing in.
+
+</Accordion>
+<Accordion title="Do I need to rebuild my Base44 app in React Native?" id="do-i-need-to-rebuild-my-base44-app-in-react-native">
+
+No. Your Base44 app stays the same, and Median only needs its public URL. See the [Median architecture overview](/docs/architecture) to learn how Median apps work.
+
+</Accordion>
+<Accordion title="Why don't my Base44 changes show up in the app?" id="why-dont-my-base44-changes-show-up-in-the-app">
+
+Base44 changes only go live after you publish them. Publish your app in Base44, then reopen the Median app. You don't need to rebuild the Median app for web changes.
+
+</Accordion>
+<Accordion title="Can I add push notifications to a Base44 web app?" id="can-i-add-push-notifications-to-a-base44-web-app">
+
+Yes. Add the Median JavaScript Bridge to your Base44 project, then connect OneSignal to register users and send push notifications. See [Add push notifications to your Base44 app](/docs/add-push-notifications-to-your-base44-app) for step-by-step instructions.
+
+</Accordion>
+<Accordion title="Can I add native features to my Base44 app?" id="can-i-add-native-features-to-my-base44-app">
+
+Yes. Add the [Median JavaScript Bridge](/docs/javascript-bridge) to your Base44 project, turn on the plugin you need in App Studio, and rebuild the app. Then ask Base44 to call the plugin's JavaScript Bridge methods. Start with [Add haptic feedback to your Base44 app](/docs/add-haptic-feedback-to-your-base44-app), or browse the [native plugins overview](/docs/native-plugins-overview).
+
+</Accordion>
+<Accordion title="Can my Base44 AI agent set up my Median app for me?" id="can-my-base44-ai-agent-set-up-my-median-app-for-me">
+
+Yes. Connect the Median MCP server to Base44, then ask Base44 to create your Median app, add native navigation, turn on plugins, and start builds. See [Set up the Median MCP server in Base44](#set-up-the-median-mcp-server-in-base44).
+
+</Accordion>
+</AccordionGroup>
+
 ## Important notes for Base44 users
 
 - **Publishing required:** Remember that changes must be published to take effect in your live app.
