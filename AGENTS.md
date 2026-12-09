@@ -191,7 +191,7 @@ if (typeof median !== "undefined") {
 
 ### MCP callouts
 
-Pages for an App Studio setting that the [Median MCP server](/docs/mcp-server) can change use the `McpCallout` snippet after the App Studio steps for that setting. On a page that covers several settings, such as the Navigation Editor or Top navigation bar buttons, put the callout once, after the intro, so readers see before the steps that their AI agent can do the whole setup:
+Pages for an App Studio setting that the [Median MCP server](/docs/mcp-server) can change use the `McpCallout` snippet after the App Studio steps for that setting. On a page that covers several settings, such as Top navigation bar buttons, put the callout once, after the intro, so readers see before the steps that their AI agent can do the whole setup:
 
 ```mdx
 <McpCallout task="add a bottom tab bar with Home, Shop, and Account tabs" />
@@ -288,10 +288,11 @@ To record:
 To convert the recording, run:
 
 ```bash
-ffmpeg -i recording.mov -vf "crop=iw-4:ih-6:2:4,fps=10,scale=800:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle" output.gif
+ffmpeg -i recording.mov -vf "crop=1540:1634:2:4,fps=10,scale=800:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle" output.gif
 ```
 
-- `crop` trims the thin dark border that macOS records at the edge of the selection. Crop more to cut out anything outside the editor.
+- `crop` trims the thin dark border that macOS records at the edge of the selection, and keeps the instances panel, the preview, and any settings box that opens beside the preview. It's sized for a 900 × 820-point selection (1800 × 1640 pixels).
+- Use the same crop for every GIF, so they all come out 800 × 849 and look the same size on the page.
 - 800 pixels wide, 10 frames per second, and 128 colors keep text sharp and the file small.
 - `ffmpeg` is the command-line program from [ffmpeg.org](https://ffmpeg.org), not the npm package with the same name.
 

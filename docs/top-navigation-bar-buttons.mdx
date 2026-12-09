@@ -1,7 +1,7 @@
 ---
 title: "Top navigation bar buttons"
-description: "Add refresh, share, and custom buttons to your app's native top navigation bar, on all pages or only on specific pages."
-keywords: ["refresh button", "share button", "custom buttons", "shopping cart", "cart badge", "top navigation bar", "action bar", "navigation bar"]
+description: "Add refresh, share, search, and custom buttons to your app's native top navigation bar, on all pages or only on specific pages."
+keywords: ["refresh button", "share button", "search button", "search form", "custom buttons", "shopping cart", "cart badge", "top navigation bar", "action bar", "navigation bar"]
 searchable: true
 ---
 
@@ -14,23 +14,94 @@ You can add buttons to your app's native [top navigation bar](/docs/top-navigati
 | ----------- | --------------------------------------------------------------------------------------------------- |
 | **Refresh** | Reloads the current page. Users can also [pull to refresh](/docs/swipe-gestures#pull-to-refresh).   |
 | **Share**   | Opens the native iOS or Android share menu to share the current page.                               |
+| **Search**  | Opens a native search form and sends what users type to your website's search.                      |
 | **Custom**  | Shows an icon you choose, such as a shopping cart, and loads a page or runs JavaScript when tapped. |
 
 <McpCallout task="add refresh, share, or custom buttons to the top navigation bar in your mobile app" />
 
 ## Add a button
 
-You add buttons in the **Top Navbar** of a navigation instance in the [Navigation Editor](/docs/navigation-editor). Each instance has its own buttons, so you can show different buttons on different pages. See [Native navigation instances](/docs/navigation-instances).
+You add buttons in the **Top Navbar** of a navigation instance in the [Navigation Editor](/docs/navigation-instances#using-the-navigation-editor). Each instance has its own buttons, so you can show different buttons on different pages. See [Native navigation instances](/docs/navigation-instances).
+
+<Steps>
+  <Step title="In Median App Studio, go to Native Navigation." />
+  <Step title="Click the instance you want to edit, such as Default." />
+  <Step title="Under Components, turn on Top Navbar if it's off, and click Top Navbar." />
+  <Step title="In the preview, click the + icon in the top navigation bar." />
+  <Step title="Choose a Button Type: Open URL, Run JavaScript, Refresh, Share, or Search." />
+  <Step title="Fill in the button's settings, such as its URL, Label, and Icon." />
+  <Step title="Click Add Button." />
+</Steps>
+
+<Frame caption="App Studio Navigation Editor – Top navigation bar buttons">
+  <img
+    src="/images/docs/docs/top-navigation-bar-buttons/add-button.gif"
+    alt="App Studio – Add a refresh button to the top navigation bar"
+  />
+</Frame>
+
+## Add a search button
+
+A search button opens a native search form in the top navigation bar. When users search, the app adds their search terms to your website's search URL and opens that page.
+
+<Columns cols={2}>
+  <Frame caption="iOS – native search form">
+    <img src="/images/docs/20e3b9b-native_search_ios.png" alt="iOS app with the native search field open in the navigation bar, a search term entered and the keyboard showing" />
+  </Frame>
+  <Frame caption="Android – native search form">
+    <img src="/images/docs/45290b6-native_search_android.png" alt="Android app with the native search field open in the action bar, a search term entered and the keyboard showing" />
+  </Frame>
+</Columns>
+
+<Steps>
+  <Step title="In Median App Studio, go to Native Navigation." />
+  <Step title="Click the instance you want to edit, such as Default." />
+  <Step title="Under Components, click Top Navbar." />
+  <Step title="In the preview, click the + icon in the top navigation bar." />
+  <Step title="Set Button Type to Search." />
+  <Step title="Enter your website's Search Base URL, and click Add Button." />
+</Steps>
+
+<Info>
+  **Search URL format**
+
+  Search terms are added to the end of the **Search Base URL**. For example, for Google you'd enter `https://www.google.com/?q=`.
+</Info>
+
+The Median MCP can add a search button to your top navigation bar, but it can't set the **Search Base URL**. Enter that in App Studio.
 
 ## Add a custom button and badge
 
-Custom buttons show an icon of your choice. You can set each button to load a page or run JavaScript. To run JavaScript, set the button's URL to a `javascript:` URL, such as `javascript:console.log('Cart tapped')`. See [Run JavaScript from a menu item or tab](/docs/navigation-editor#run-javascript-from-a-menu-item-or-tab).
+Custom buttons show an icon of your choice. Set **Button Type** to **Open URL** to load a page when users tap the button, or to **Run JavaScript** to run code on the current page.
 
-To use your own icons, see [Custom icons](/docs/custom-icons).
+To pick the icon, click the **Icon** box. The icon picker has **FontAwesome**, **Material**, and **Custom** icons. To use your own icons, see [Custom icons](/docs/custom-icons).
 
 ### Example: shopping cart button
 
-A shopping cart is a common custom button. Give it a cart icon, such as `fas fa-cart-shopping`, and set its URL to your cart page or use JavaScript to open or close the cart on the page.
+A shopping cart is a common custom button. Set its URL to your cart page or use JavaScript to open or close the cart on the page.
+
+<Steps>
+  <Step title="In Median App Studio, go to Native Navigation." />
+  <Step title="Click the instance you want to edit, such as Default." />
+  <Step title="Under Components, click Top Navbar." />
+  <Step title="In the preview, click the + icon in the top navigation bar." />
+  <Step title="Set Button Type to Open URL and enter your cart page's URL, or to Run JavaScript and enter the code that opens your cart.">
+    For example, if your page has a cart button that opens a cart drawer, this code clicks it:
+
+    ```javascript title="Open the cart"
+    document.querySelector('#cart-button').click();
+    ```
+  </Step>
+  <Step title="Click the Icon box, search for cart, choose a cart icon, and click Select." />
+  <Step title="Click Add Button." />
+</Steps>
+
+<Frame caption="App Studio Navigation Editor – Shopping cart button">
+  <img
+    src="/images/docs/docs/top-navigation-bar-buttons/shopping-cart-button.gif"
+    alt="App Studio – Add a shopping cart button that runs JavaScript"
+  />
+</Frame>
 
 To show how many items are in the cart, set a badge on the button from your website whenever the cart changes:
 

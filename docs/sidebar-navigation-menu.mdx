@@ -11,7 +11,7 @@ import { DeveloperDemo } from "/snippets/developer-demo.jsx";
 import { McpCallout } from "/snippets/mcp-callout.jsx";
 import { MedianLogo } from "/snippets/median-logo.jsx";
 
-The sidebar navigation menu is a native slide-out menu, opened from the top navigation bar, that gives users quick access to the main sections of your app. Set up the menu items in Median App Studio with the [Navigation Editor](/docs/navigation-editor#sidebar-menu), or update them at runtime with the [Median JavaScript Bridge](/docs/dynamic-menu-items).
+The sidebar navigation menu is a native slide-out menu, opened from the top navigation bar, that gives users quick access to the main sections of your app. Set up the menu items in the Navigation Editor in Median App Studio, as shown in [Set up sidebar](#set-up-sidebar), or update them at runtime with the [Median JavaScript Bridge](/docs/dynamic-menu-items).
 
 <Columns cols={2}>
   <Frame caption="iOS – sidebar menu">
@@ -34,14 +34,64 @@ The sidebar navigation menu is a native slide-out menu, opened from the top navi
 
 ## Set up sidebar
 
-<Columns cols={2}>
-  <Card title="App Studio Navigation Editor" icon="pen-to-square" href="/docs/navigation-editor#sidebar-menu">
-    Edit, reorder, and group sidebar menu items, add your logo, and run JavaScript from menu items.
-  </Card>
-  <Card title="Dynamic menu items" icon="code" href="/docs/dynamic-menu-items">
-    Change your app's sidebar menu items from your website's JavaScript at runtime, without rebuilding your app.
-  </Card>
-</Columns>
+After you enter your app's Initial URL, Median crawls your site and creates sidebar menu items from its navigation. You can edit, reorder, and group them in the Navigation Editor. To change them from your website at runtime, without rebuilding your app, see [Dynamic menu items](/docs/dynamic-menu-items).
+
+### Add menu items and groups
+
+<Steps>
+  <Step title="In Median App Studio, go to Native Navigation." />
+  <Step title="Click the instance you want to edit, such as Default." />
+  <Step title="Under Components, turn on Sidebar if it's off, and click Sidebar." />
+  <Step title="In the preview, click Add Item." />
+  <Step title="Choose Menu Item for a single link, or Menu Group for a collapsible set of links." />
+  <Step title="Enter the menu item's URL and Label." />
+  <Step title="To add an icon, click the Icon box, search for an icon, choose it, and click Select." />
+</Steps>
+
+<Frame caption="App Studio Navigation Editor – Sidebar menu items">
+  <img
+    src="/images/docs/docs/sidebar-navigation/sidebar-menu-item.gif"
+    alt="App Studio – Add a menu item to the sidebar menu"
+  />
+</Frame>
+
+To reorder menu items, drag their handles in the preview. To remove one, click it, and click **Remove Menu Item**. Users can expand and collapse a menu group in the sidebar menu.
+
+### Add image (Global Theme)
+
+On iOS, you can use your app icon or upload a custom image, with a separate image for dark mode. On Android, you can only use your app icon.
+
+<Steps>
+  <Step title="In Median App Studio, go to Native Navigation." />
+  <Step title="Click Global Theme." />
+  <Step title="Click Sidebar." />
+  <Step title="Upload a custom image, or turn on Use App Icon to use your app icon." />
+  <Step title="Click the X icon to close the settings box." />
+  <Step title="Click the Android tab, and enable the Image setting." />
+</Steps>
+
+<Frame caption="App Studio Navigation Editor – Sidebar menu">
+  <img
+    src="/images/docs/docs/sidebar-navigation/sidebar-logo.gif"
+    alt="App Studio – Add a logo to the sidebar menu"
+  />
+</Frame>
+
+### Run JavaScript from a menu item
+
+To run JavaScript when users tap a menu item, set its URL to a `javascript:` URL instead of a page URL:
+
+```javascript title="Run JavaScript"
+javascript:console.log('test');
+```
+
+This example clicks an element on the current page if it exists, and otherwise loads a page:
+
+```javascript title="Click an element or load a page"
+javascript:var el = document.querySelector('#linkElement'); if (el) el.click(); else window.location = 'https://example.com/target';
+```
+
+When you change menu items from your website, set the item's `url` to the same `javascript:` URL. See [Dynamic menu items](/docs/dynamic-menu-items).
 
 ## Try the demo app
 
@@ -104,7 +154,7 @@ Try the sidebar menu in live iOS and Android demo apps. The configuration and Ja
   </Accordion>
 
   <Accordion title="Can I group items into collapsible sections?" id="can-i-group-items-into-collapsible-sections">
-    Yes. Add a menu group in the Navigation Editor and put items in it. Users expand the group to see its items. At runtime, use a group item with `subLinks`. See [Add menu items and groups](/docs/navigation-editor#add-menu-items-and-groups).
+    Yes. Add a menu group in the Navigation Editor and put items in it. Users expand the group to see its items. At runtime, use a group item with `subLinks`. See [Add menu items and groups](#add-menu-items-and-groups).
   </Accordion>
 
   <Accordion title="Can I add icons to menu items?" id="can-i-add-icons-to-menu-items">
@@ -112,11 +162,15 @@ Try the sidebar menu in live iOS and Android demo apps. The configuration and Ja
   </Accordion>
 
   <Accordion title="Can a menu item run JavaScript?" id="can-a-menu-item-run-javascript">
-    Yes. Set the item's URL to a `javascript:` URL, such as `javascript:console.log('test')`. Tapping the item then runs that JavaScript instead of opening a page. See [Run JavaScript from a menu item or tab](/docs/navigation-editor#run-javascript-from-a-menu-item-or-tab).
+    Yes. Set the item's URL to a `javascript:` URL, such as `javascript:console.log('test')`. Tapping the item then runs that JavaScript instead of opening a page. See [Run JavaScript from a menu item](#run-javascript-from-a-menu-item).
   </Accordion>
 
   <Accordion title="Can I add a logo at the top of the sidebar?" id="can-i-add-a-logo-at-the-top-of-the-sidebar">
-    Yes. On iOS, the sidebar shows your app icon or an image you upload. On Android, you can turn the logo on or off. See [Add image to sidebar menu](/docs/navigation-editor#add-image-global-theme).
+    Yes. On iOS, the sidebar shows your app icon or an image you upload. On Android, you can turn the logo on or off. See [Add image](#add-image-global-theme).
+  </Accordion>
+
+  <Accordion title="Can I show the app name next to the sidebar logo on Android?" id="can-i-show-the-app-name-next-to-the-sidebar-logo-on-android">
+    Yes. In the **Sidebar** settings on the Android tab, set **Show App Name** to **Enable**. See [Add image](#add-image-global-theme).
   </Accordion>
 
   <Accordion title="Can I show the sidebar only on some pages?" id="can-i-show-the-sidebar-only-on-some-pages">

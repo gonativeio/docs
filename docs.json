@@ -175,18 +175,20 @@
             "group": "Native navigation",
             "pages": [
               "docs/native-navigation-overview",
-              "docs/navigation-instances",
-              "docs/navigation-editor",
+              {
+                "group": "Native navigation instances",
+                "root": "docs/navigation-instances",
+                "pages": [
+                  "docs/native-navigation-changes"
+                ]
+              },
               "docs/navigation-runtime-api",
-              "docs/native-navigation-changes",
               "docs/native-page-transitions",
               {
                 "group": "Top navigation bar",
                 "root": "docs/top-navigation-bar",
                 "pages": [
-                  "docs/dynamic-titles",
                   "docs/auto-new-windows",
-                  "docs/search-bar-form",
                   "docs/top-navigation-bar-buttons"
                 ]
               },
@@ -757,11 +759,11 @@
     },
     {
       "source": "/docs/sidebar-configuration",
-      "destination": "/docs/navigation-editor#sidebar-menu"
+      "destination": "/docs/sidebar-navigation-menu#set-up-sidebar"
     },
     {
       "source": "/docs/tab-configuration",
-      "destination": "/docs/navigation-editor#bottom-tab-bar"
+      "destination": "/docs/bottom-tab-bar#run-javascript-from-a-tab"
     },
     {
       "source": "/docs/refresh-button",
@@ -774,6 +776,14 @@
     {
       "source": "/docs/add-custom-buttons",
       "destination": "/docs/top-navigation-bar-buttons#add-a-custom-button-and-badge"
+    },
+    {
+      "source": "/docs/search-bar-form",
+      "destination": "/docs/top-navigation-bar-buttons#add-a-search-button"
+    },
+    {
+      "source": "/docs/dynamic-titles",
+      "destination": "/docs/top-navigation-bar"
     }
   ],
   "integrations": {

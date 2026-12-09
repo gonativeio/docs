@@ -17,7 +17,7 @@ import { AppetizeEmbed } from "/snippets/appetize-embed.jsx";
 import { DeveloperDemo } from "/snippets/developer-demo.jsx";
 import { McpCallout } from "/snippets/mcp-callout.jsx";
 
-The bottom tab bar is a native menu of tabs along the bottom of the screen that links to the main sections of your app. Set up the tabs in Median App Studio with the [Navigation Editor](/docs/navigation-editor#bottom-tab-bar). To change them from your website at runtime with the Median JavaScript Bridge, see [Dynamic tab menu](/docs/dynamic-tab-menu).
+The bottom tab bar is a native menu of tabs along the bottom of the screen that links to the main sections of your app. Set up the tabs in the Navigation Editor in Median App Studio, as shown in [Set up bottom tab bar](#set-up-bottom-tab-bar). To change them from your website at runtime with the Median JavaScript Bridge, see [Dynamic tab menu](/docs/dynamic-tab-menu).
 
 <Frame caption="iOS bottom tab bar">
   <img
@@ -39,12 +39,29 @@ The bottom tab bar is a native menu of tabs along the bottom of the screen that 
 
 ## Set up bottom tab bar
 
+<Steps>
+  <Step title="In Median App Studio, go to Native Navigation." />
+  <Step title="Click the instance you want to edit, such as Default." />
+  <Step title="Under Components, turn on Bottom Navbar if it's off, and click Bottom Navbar." />
+  <Step title="In the preview, click the + icon in the tab bar." />
+  <Step title="Choose a Button Type: Open URL to load a page, or Run JavaScript to run code." />
+  <Step title="Enter the tab's URL or JavaScript, and its Label." />
+  <Step title="Click the Inactive Icon box, search for an icon, choose it, and click Select. App Studio fills in a matching Active Icon." />
+  <Step title="Click Add Tab." />
+</Steps>
+
+<Frame caption="App Studio Navigation Editor – Bottom tab bar">
+  <img
+    src="/images/docs/docs/bottom-tab-bar/add-tab.gif"
+    alt="App Studio – Add a tab to the bottom tab bar"
+  />
+</Frame>
+
+Repeat for each tab. To reorder tabs, drag their handles in the preview.
+
 <Columns cols={2}>
   <Card title="Selecting tabs" icon="hand-pointer" href="/docs/selecting-tabs">
     Select or deselect bottom tab bar items from your website with the JavaScript Bridge, or automatically with URL rules.
-  </Card>
-  <Card title="App Studio Navigation Editor" icon="pen-to-square" href="/docs/navigation-editor#bottom-tab-bar">
-    Add a bottom tab bar to an instance, and run JavaScript from tabs.
   </Card>
   <Card title="Dynamic tab menu" icon="code" href="/docs/dynamic-tab-menu">
     Select, deselect, set, and hide bottom tab menu items at runtime from your website with the Median JavaScript Bridge.
@@ -53,6 +70,16 @@ The bottom tab bar is a native menu of tabs along the bottom of the screen that 
     Translate bottom tab bar labels based on the user's device language with a translation dictionary and the JavaScript Bridge.
   </Card>
 </Columns>
+
+## Run JavaScript from a tab
+
+To run JavaScript when users tap a tab, set the tab's **Button Type** to **Run JavaScript**, and enter the code in the **JavaScript** field. This example clicks an element on the current page if it exists, and otherwise loads a page:
+
+```javascript title="Click an element or load a page"
+var el = document.querySelector('#linkElement'); if (el) el.click(); else window.location = 'https://example.com/target';
+```
+
+When you change tabs from your website, set the tab's `url` to a `javascript:` URL with the same code, such as `javascript:console.log('test')`. See [Dynamic tab menu](/docs/dynamic-tab-menu).
 
 ## Platform guidelines
 
