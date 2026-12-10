@@ -104,7 +104,8 @@ Create a Supabase cron job that runs check-notifications every [hour/day/week]. 
 
 ## Common issues
 
-### Users not receiving notifications
+<AccordionGroup>
+<Accordion title="Users not receiving notifications" id="users-not-receiving-notifications">
 
 Try this prompt:
 
@@ -118,13 +119,17 @@ Add better logging to show:
 Add console.logs at each step of the OneSignal registration process.
 ```
 
-### Want to test without a real device?
+</Accordion>
+<Accordion title="Want to test without a real device?" id="want-to-test-without-a-real-device">
 
 Push notifications only work on physical iOS/Android devices. But you can:
 
 - Check the OneSignal dashboard to see if users are registered
 - View Edge Function logs in Supabase to see if notifications are being sent
 - Use `console.log`s to confirm the OneSignal registration code is running
+
+</Accordion>
+</AccordionGroup>
 
 ## Next steps
 

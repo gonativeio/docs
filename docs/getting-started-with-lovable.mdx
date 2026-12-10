@@ -201,36 +201,51 @@ When you’re ready for the stores, use [Prepare your Lovable app for publishing
 
 ## Troubleshooting
 
-### Health cards still show "—" inside the Median app
+<AccordionGroup>
+<Accordion title="Health cards still show “—” inside the Median app" id="health-cards-still-show-no-data-inside-the-median-app">
 
 Confirm you are testing on a **physical device**, not the App Studio virtual simulator. Verify **Health Bridge** is enabled, then go to **Build & Deploy** and click **Build all**. In the app, tap **Connect Health / Refresh**, grant permissions when prompted, and confirm `Median.isNativeApp()` is true. For more information, see [Health Bridge](/docs/health-bridge).
 
-### Health permission prompt never appears
+</Accordion>
+<Accordion title="Health permission prompt never appears" id="health-permission-prompt-never-appears">
 
-Make sure the Connect Health flow only runs when `Median.isNativeApp()` is true and calls `Median.healthBridge.requestPermissions(["steps", "heartRate", "activeEnergy"])` before `getData`. On iOS, the system may not report grant status from `requestPermissions`; the OS can prompt when data is first requested. If the user previously denied access, they must enable Health permissions in iOS **Settings → Health** / Android Health Connect settings.
+Make sure the Connect Health flow only runs when `Median.isNativeApp()` is true and calls `Median.healthBridge.requestPermissions(["steps", "heartRate", "activeEnergy"])` before `getData`.
 
-### Median JavaScript Bridge functions are undefined or not working
+On iOS, the system may not report grant status from `requestPermissions`; the OS can prompt when data is first requested. If the user previously denied access, they must enable Health permissions in iOS **Settings → Health** / Android Health Connect settings.
+
+</Accordion>
+<Accordion title="Median JavaScript Bridge functions are undefined or not working" id="median-javascript-bridge-functions-are-undefined-or-not-working">
 
 Confirm the Lovable project installed `median-js-bridge`, and in App Studio go to **Web Overrides → JavaScript Frameworks and NPM** and set it to **Use NPM package**, then rebuild. Calling Health Bridge, OneSignal, or Haptics in a normal browser will fail; those APIs only work inside the Median app. For more information on the library, see [npm package](/docs/npm-package).
 
-### Haptic feedback does not trigger
+</Accordion>
+<Accordion title="Haptic feedback does not trigger" id="haptic-feedback-does-not-trigger">
 
 Verify the **Haptic Feedback** plugin is enabled in App Studio and your app build is up to date. Haptics trigger after the health data renders, using `Median.haptics.trigger({ style: "notificationSuccess" })`, and only when `Median.isNativeApp()` is true. Tap the refresh button to trigger another render. Haptics cannot be tested reliably in a desktop browser. See [Haptics](/docs/haptics).
 
-### Push notifications are not arriving
+</Accordion>
+<Accordion title="Push notifications are not arriving" id="push-notifications-are-not-arriving">
 
-Confirm the OneSignal App ID is set under **Native Plugins → OneSignal**, APNS (iOS) and/or FCM (Android) credentials are configured in OneSignal, and the app has been rebuilt after. Test on a physical device. Check that the user opted in (first sign-in prompt and Profile toggle) per [User consent management](/docs/user-consent-management). For more information, see [OneSignal](/docs/onesignal).
+Confirm the OneSignal App ID is set under **Native Plugins → OneSignal**, APNS (iOS) and/or FCM (Android) credentials are configured in OneSignal, and the app has been rebuilt after. Test on a physical device.
 
-### Lovable public URL does not load outside the editor
+Check that the user opted in (first sign-in prompt and Profile toggle) per [User consent management](/docs/user-consent-management). For more information, see [OneSignal](/docs/onesignal).
+
+</Accordion>
+<Accordion title="Lovable public URL does not load outside the editor" id="lovable-public-url-does-not-load-outside-the-editor">
 
 Publish the Lovable app again and copy the public URL from the publish settings (top right of the Lovable dashboard). Go to the URL in a private/incognito window. If it still fails, check Lovable’s publish status and any build/deploy errors before building the app in App Studio.
 
-### App Studio preview looks fine but native features fail
+</Accordion>
+<Accordion title="App Studio preview looks fine but native features fail" id="app-studio-preview-looks-fine-but-native-features-fail">
 
 The app won't display health data in the App Studio simulator, only on a physical device or in an [Xcode simulator using mock data](/docs/health-bridge#integration-testing). To install a device build, see [Install iOS IPA](/docs/install-ios-ipa) or [Install Android APK](/docs/install-android-apk), then retest Connect Health, haptics, and push on hardware.
 
-### What's the difference between median. and Median.?
+</Accordion>
+<Accordion title="What's the difference between median. and Median.?" id="whats-the-difference-between-median-and-median">
 
 These are the two ways to reach the Median JavaScript Bridge from your website.
 
 `median.` commands use the library injected into the app. `Median.` commands use the `median-js-bridge` npm package. This guide uses the npm package.
+
+</Accordion>
+</AccordionGroup>
