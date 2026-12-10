@@ -77,7 +77,7 @@ To configure auto new windows settings, define your navigation levels structure 
   ```
 </CodeGroup>
 
-To revert to the `appConfig.json` definition built into your app, run the command in the **Revert** tab.
+To go back to the rules set in App Studio, run the code in the **Revert** tab.
 
 **Parameters**
 
@@ -88,7 +88,7 @@ To revert to the `appConfig.json` definition built into your app, run the comman
   Set to `true` to save the navigation levels for the next time the app launches. Otherwise, the changes only take effect for the current app session.
 </ParamField>
 <ParamField body="levels" type="object[]">
-  The rules, checked from top to bottom. Leave it out to go back to the rules built into your app, as shown in the **Revert** tab.
+  The rules, checked from top to bottom. Leave it out to go back to the rules set in App Studio, as shown in the **Revert** tab.
   <Expandable title="properties">
     <ParamField body="regex" type="string">
       Regular expression matched against the URL of the link.
@@ -106,25 +106,9 @@ To revert to the `appConfig.json` definition built into your app, run the comman
   androidEmbedCode="zvtbs3zw6iij3c7miqit5mlmlu"
 />
 
-<CodeGroup>
-  ```json Auto new windows configuration
-  /* Auto new windows configuration */
-  [
-    {
-      "regex": "https://median.dev/auto-new-windows/index.html/?",
-      "level": 1
-    },
-    {
-      "regex": "https://median.dev/auto-new-windows/contact.html/?",
-      "level": 2
-    },
-    {
-      "regex": "https://median.dev/auto-new-windows/about.html/?",
-      "level": 3
-    }
-  ]
-  ```
+Here's the JavaScript Bridge code the demo uses.
 
+<CodeGroup>
 ```javascript Set auto new windows
 /* Set auto new windows */
 if (typeof median !== 'undefined') {

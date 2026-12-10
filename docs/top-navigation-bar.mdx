@@ -137,24 +137,24 @@ To go back to the titles set in App Studio, run the code in the **Revert** tab.
 
 ### Set the current page's title
 
-For a one-off setting of the current page's title, URL encode the desired title and run the following command:
+To set only the current page's title, call `median.navigationTitles.setCurrent()` with a URL-encoded title:
 
 <MedianLogo />
 <CodeGroup>
   ```javascript JavaScript
-  if (navigator.userAgent.indexOf('median') > -1) {
-      median.navigationTitles.setCurrent({'title':'Hello%20World'})
+  if (typeof median !== 'undefined') {
+    median.navigationTitles.setCurrent({ title: 'Hello%20World' });
   }
   ```
 
-```html HTML
-<a onclick="median.navigationTitles.setCurrent({'title':'Hello%20World'})">Set Current Page's Title</a>
-```
+  ```html HTML
+  <a onclick="median.navigationTitles.setCurrent({ title: 'Hello%20World' })">Set current page's title</a>
+  ```
 </CodeGroup>
 
 **Parameters**
 
-<ParamField body="title" type="string">
+<ParamField body="title" type="string" required>
   The title for the current page, URL encoded.
 </ParamField>
 
@@ -248,30 +248,13 @@ If you pass a `callback` function instead, it receives `{ success: false, error:
 
 ## Try the demo app
 
-Try the top navigation bar in live iOS and Android demo apps, with dynamic titles and a custom icon button. The code behind them is below.
+Try the top navigation bar in live iOS and Android demo apps, with dynamic titles and a custom icon button. Here's the JavaScript Bridge code the demo uses.
 
 <AppetizeEmbed iosEmbedCode="aapujrjx6goyr2vgottjbkhldy" androidEmbedCode="kt2gxucvu2nf2bc7jtmzzyqkjy" />
 
 <MedianLogo />
 
 <CodeGroup>
-  ```json title="Dynamic title configuration"
-  [
-    {
-      "regex": "https://median.dev/advanced-navigation/index.html",
-      "title": "Home"
-    },
-    {
-      "regex": "https://median.dev/advanced-navigation/contact.html",
-      "title": "Contact Us"
-    },
-    {
-      "regex": "https://median.dev/advanced-navigation/about.html",
-      "title": "About"
-    }
-  ]
-  ```
-
   ```javascript title="Set dynamic title"
   if (typeof median !== 'undefined') {
     median.navigationTitles.set({
@@ -301,29 +284,7 @@ Try the top navigation bar in live iOS and Android demo apps, with dynamic title
 
   ```javascript Revert dynamic titles
   if (typeof median !== 'undefined') {
-    median.navigationTitles.set({
-      persist: true
-    });
-  }
-  ```
-
-  ```json title="Custom icon configuration"
-  "navigation": {
-      "actionConfig": {
-        "actionSelection": [{
-          "id": "cartAction",
-          "regex": ".*"
-        }],
-        "actions": [{
-          "items": [{
-            "url": "javascript:console.log('shopping cart clicked');",
-            "icon": "fas fa-shopping-cart",
-            "label": "Shopping Cart"
-          }],
-          "id": "cartAction"
-        }],
-        "active": true
-      }
+    median.navigationTitles.revert();
   }
   ```
 </CodeGroup>
