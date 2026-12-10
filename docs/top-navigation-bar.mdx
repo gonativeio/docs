@@ -86,57 +86,51 @@ Use the Median JavaScript Bridge to set titles or a title image from your websit
 
 ### Set titles for multiple pages
 
-Create your navigation title structure, and then run the `median.navigationTitles.set()` JavaScript Bridge function to set the values. To set the example navigation title run the following:
+Call `median.navigationTitles.set()` with a list of title rules. Each rule matches page URLs with a regular expression, and sets the title or shows the top navigation bar image on those pages. This example shows the image on `/home` and the title "my title" on every other page:
 
 <MedianLogo />
 <CodeGroup>
   ```javascript Set
-  var menuItems = {
-    active: true,
-    titles: [
-      { showImage: true, regex: '/home' },
-      { title: 'my%20title', regex: '.*' }
-    ]
-  };
-
   if (typeof median !== 'undefined') {
-    median.navigationTitles.set({ persist: true, data: menuItems });
+    median.navigationTitles.set({
+      active: true,
+      persist: true,
+      titles: [
+        { showImage: true, regex: '/home' },
+        { title: 'my%20title', regex: '.*' }
+      ]
+    });
   }
   ```
 
   ```javascript Revert
-  if (navigator.userAgent.indexOf('median') > -1) {
-      median.navigationTitles.set({'persist':true});
+  if (typeof median !== 'undefined') {
+    median.navigationTitles.revert();
   }
   ```
 </CodeGroup>
 
-To revert the navigation titles to the configuration set at build time, run the command in the **Revert** tab.
+To go back to the titles set in App Studio, run the code in the **Revert** tab.
 
 **Parameters**
 
-<ParamField body="persist" type="boolean">
-  Set to `true` to save the navigation titles for the next time the app launches. Otherwise, they only take effect for the current session.
+<ParamField body="active" type="boolean" required>
+  Set to `true` to use these titles.
 </ParamField>
-<ParamField body="data" type="object">
-  The navigation titles. Leave it out to go back to the titles configured at build time, as shown in the **Revert** tab.
+<ParamField body="persist" type="boolean" required>
+  Set to `true` to keep the titles after the app restarts. Otherwise, they last until the app closes.
+</ParamField>
+<ParamField body="titles" type="object[]" required>
+  The title rules, checked from top to bottom.
   <Expandable title="properties">
-    <ParamField body="active" type="boolean">
-      Set to `true` to use these titles.
+    <ParamField body="regex" type="string" required>
+      Regular expression matched against the page URL.
     </ParamField>
-    <ParamField body="titles" type="object[]">
-      The title rules, checked from top to bottom.
-      <Expandable title="properties">
-        <ParamField body="regex" type="string">
-          Regular expression matched against the page URL.
-        </ParamField>
-        <ParamField body="title" type="string">
-          Text to show as the title, URL encoded.
-        </ParamField>
-        <ParamField body="showImage" type="boolean">
-          Set to `true` to show the top navigation bar image instead of text.
-        </ParamField>
-      </Expandable>
+    <ParamField body="title" type="string">
+      Text to show as the title, URL encoded.
+    </ParamField>
+    <ParamField body="showImage" type="boolean">
+      Set to `true` to show the top navigation bar image instead of text.
     </ParamField>
   </Expandable>
 </ParamField>
