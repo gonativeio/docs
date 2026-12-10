@@ -204,7 +204,6 @@
                 "root": "docs/bottom-tab-bar",
                 "pages": [
                   "docs/selecting-tabs",
-                  "docs/dynamic-tab-menu",
                   "docs/localized-tab-menu"
                 ]
               },
@@ -784,6 +783,10 @@
     {
       "source": "/docs/dynamic-titles",
       "destination": "/docs/top-navigation-bar"
+    },
+    {
+      "source": "/docs/dynamic-tab-menu",
+      "destination": "/docs/selecting-tabs"
     }
   ],
   "integrations": {
