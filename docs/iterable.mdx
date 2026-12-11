@@ -222,25 +222,33 @@ Use this checklist to ensure Iterable is working correctly in your app:
 
 ## Troubleshooting
 
-### Why are Iterable JavaScript Bridge functions undefined or not working?
+<AccordionGroup>
+<Accordion title="Iterable JavaScript Bridge functions are undefined or not working" id="why-are-iterable-javascript-bridge-functions-undefined-or-not-working">
 
 Confirm the JavaScript Bridge is enabled in App Studio, call JavaScript Bridge APIs after the `median_library_ready()` event, and verify Iterable is enabled under **Native Plugins**.
 
-### Why is `isInitialized` false, or why does initialize keep failing?
+</Accordion>
+<Accordion title="isInitialized is false or initialize keeps failing" id="why-is-isinitialized-false-or-why-does-initialize-keep-failing">
 
 Check that the **API key** and optional **data region** match your Iterable project. If you rely on runtime initialization, ensure `median.iterable.initialize()` runs before other Iterable calls and that network access is available.
 
-### Why aren't test notifications reaching the device?
+</Accordion>
+<Accordion title="Test notifications aren't reaching the device" id="why-arent-test-notifications-reaching-the-device">
 
 Ensure you have called `setEmail` or `setUserId` for the test profile, then `registerPush`, and that the user has granted notification permission. Confirm the device is registered in Iterable for that identifier.
 
-### Why do notification links open in the browser instead of the app?
+</Accordion>
+<Accordion title="Notification links open in the browser instead of the app" id="why-do-notification-links-open-in-the-browser-instead-of-the-app">
 
 Enable and configure **Deep linking** for your Median app so URLs from Iterable notifications route in-app. Verify URL patterns match your app’s deep link configuration.
 
-### Why isn't my EU data region working correctly?
+</Accordion>
+<Accordion title="EU data region isn't working correctly" id="why-isnt-my-eu-data-region-working-correctly">
 
 If your Iterable workspace uses the EU stack, set `dataRegion` (for example `EU`) consistently in App Studio config or in `initialize()` so the SDK talks to the correct endpoints.
+
+</Accordion>
+</AccordionGroup>
 
 <Info>
   **Still having issues?**

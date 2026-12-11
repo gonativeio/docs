@@ -129,14 +129,20 @@ Use this checklist to ensure GTM is working correctly:
 
 ## Troubleshooting
 
-### GTM tags are not firing
+<AccordionGroup>
+<Accordion title="GTM tags aren't firing" id="gtm-tags-are-not-firing">
 
 Verify that you replaced `ENTER-GTM-ID-HERE` with your actual GTM Container ID in the Custom JavaScript snippet under **Web Overrides**. Use [GTM's Preview mode](https://support.google.com/tagmanager/answer/6107056?hl=en-US) to ensure your triggers are configured correctly and firing on the expected events.
 
-### JavaScript Bridge commands are not executing
+</Accordion>
+<Accordion title="JavaScript Bridge commands aren't executing" id="javascript-bridge-commands-are-not-executing">
 
 Ensure you have imported the Median Tag template (`.tpl`) into your GTM workspace and created the initialization tag set to fire on **All Pages**. Also, confirm you generated a new app build in App Studio after saving your Web Overrides.
 
-### App is not reflecting GTM changes
+</Accordion>
+<Accordion title="App isn't reflecting GTM changes" id="app-is-not-reflecting-gtm-changes">
 
 Changes made within Google Tag Manager do not require a new app build, but they must be published to go live. Make sure you have clicked **Submit** and **Publish** in your GTM workspace after creating or modifying tags.
+
+</Accordion>
+</AccordionGroup>

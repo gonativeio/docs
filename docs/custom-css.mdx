@@ -98,13 +98,18 @@ This has a few practical consequences worth planning around:
 
 ## Troubleshooting
 
-### My CSS isn't applying at all
+<AccordionGroup>
+<Accordion title="My CSS isn't applying at all" id="my-css-isnt-applying-at-all">
 
 Confirm the rules were saved under **Web Overrides → Custom CSS** in App Studio. During development, use App Studio's preview/simulator to check changes, but remember that once your app is live, any edit to Custom CSS requires a full republish before real users see it (see [Maintainability and risks](#maintainability-and-risks)). Also check the browser console for CSS syntax errors, which will silently fail to apply.
 
-### My CSS applies, then gets overridden a moment later (flicker)
+</Accordion>
+<Accordion title="My CSS applies, then gets overridden a moment later (flicker)" id="my-css-applies-then-gets-overridden-a-moment-later-flicker">
 
 This is almost always a missing `!important` flag. Since your website's own stylesheets may load or re-render after Median injects your custom CSS, `!important` is what guarantees your rules win.
+
+</Accordion>
+</AccordionGroup>
 
 ## Additional resources
 

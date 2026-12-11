@@ -116,10 +116,30 @@ Confirm that all three permissions show **Granted** in the **Status** column bef
 
 ## Troubleshooting
 
-| Issue                                         | Cause                                                  | Solution                                                                     |
-| --------------------------------------------- | ------------------------------------------------------ | ---------------------------------------------------------------------------- |
-| **Grant admin consent** button is disabled    | Your account lacks the required administrator role     | Ask a Global Administrator or Privileged Role Administrator to grant consent |
-| **Status** does not show **Granted**          | Admin consent was not completed                        | Click **Grant admin consent** and confirm                                    |
-| Error `AADSTS7000215` (invalid client secret) | The Secret ID was used instead of the Secret **Value** | Use the secret **Value**. If you no longer have it, create a new secret      |
-| Error `AADSTS7000222` (expired client secret) | The Client Secret has expired                          | Create a new secret in **Certificates & secrets** and update it in Median    |
-| Cannot find the Client ID or Tenant ID        | You are not on the app's **Overview** page             | Open **App registrations**, select your app, and view **Overview**           |
+<AccordionGroup>
+<Accordion title="Grant admin consent button is disabled" id="grant-admin-consent-button-is-disabled">
+
+Your account lacks the required administrator role. Ask a Global Administrator or Privileged Role Administrator to grant consent.
+
+</Accordion>
+<Accordion title="Status doesn't show Granted" id="status-does-not-show-granted">
+
+Admin consent was not completed. Click **Grant admin consent** and confirm.
+
+</Accordion>
+<Accordion title="Error AADSTS7000215 (invalid client secret)" id="error-aadsts7000215-invalid-client-secret">
+
+The Secret ID was used instead of the Secret **Value**. Use the secret **Value**. If you no longer have it, create a new secret.
+
+</Accordion>
+<Accordion title="Error AADSTS7000222 (expired client secret)" id="error-aadsts7000222-expired-client-secret">
+
+The Client Secret has expired. Create a new secret in **Certificates & secrets** and update it in Median.
+
+</Accordion>
+<Accordion title="Can't find the Client ID or Tenant ID" id="cannot-find-the-client-id-or-tenant-id">
+
+You aren't on the app's **Overview** page. Open **App registrations**, select your app, and view **Overview**.
+
+</Accordion>
+</AccordionGroup>

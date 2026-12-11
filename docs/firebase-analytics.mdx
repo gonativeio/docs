@@ -333,25 +333,33 @@ By default, Firebase Analytics automatically logs key events such as `screen_vie
 
 ## Troubleshooting
 
-### Firebase Analytics functions are undefined or not working
+<AccordionGroup>
+<Accordion title="Firebase Analytics functions are undefined or not working" id="firebase-analytics-functions-are-undefined-or-not-working">
 
 Enable the JavaScript Bridge in App Studio, then call Firebase methods after the `median_library_ready()` event. In App Studio (`Native Plugins > Google Firebase Analytics`), confirm the plugin is enabled and that `GoogleService-Info.plist` (iOS) and `google-services.json` (Android) are uploaded under `Build & Deploy > Google Services`. Save and rebuild after configuration changes.
 
-### Custom events are not appearing in Firebase Analytics
+</Accordion>
+<Accordion title="Custom events aren't appearing in Firebase Analytics" id="custom-events-are-not-appearing-in-firebase-analytics">
 
 Verify event collection is enabled with `median.firebaseAnalytics.event.collection({'enabled': true})`. Then trigger a known test event, for example `median.firebaseAnalytics.event.logEvent({'event': 'test_event', 'data': {...}})`, and confirm your app build includes the latest plugin and Google Services configuration files.
 
-### Consent behavior does not match the selected policy
+</Accordion>
+<Accordion title="Consent behavior doesn't match the selected policy" id="consent-behavior-does-not-match-the-selected-policy">
 
 Check the default consent option in Plugin Settings (`Follow EU Consent Policy`, `Deny`, or `Allow`) and confirm you are not overriding it unexpectedly at runtime. If you call `setConsent`, verify each key (`adStorage`, `analyticsStorage`, `adUserData`, `adPersonalization`) is set to the intended boolean value.
 
-### User ID or user properties are missing from analytics data
+</Accordion>
+<Accordion title="User ID or user properties are missing from analytics data" id="user-id-or-user-properties-are-missing-from-analytics-data">
 
 Set the user ID only after the user is authenticated using `median.firebaseAnalytics.event.setUser({'ID': 'your_user_id'})`, then apply properties with `setUserProperty`. Trigger a follow-up event after those calls so the updated identity and properties are attached to event data.
 
-### E-commerce events are incomplete or rejected
+</Accordion>
+<Accordion title="E-commerce events are incomplete or rejected" id="e-commerce-events-are-incomplete-or-rejected">
 
 Confirm your e-commerce payload includes valid `currency` (3-letter uppercase code), numeric `price`, and `quantity` where required. For `data`, include a valid ProductItem map and provide at least `item_id` or `item_name` to improve event quality and reporting reliability.
+
+</Accordion>
+</AccordionGroup>
 
 <Info>
   **Still having trouble?**

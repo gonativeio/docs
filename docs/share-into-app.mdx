@@ -110,25 +110,25 @@ Use this checklist to ensure Share into App is working correctly in your app:
 ## Frequently asked questions
 
 <AccordionGroup>
-  <Accordion title="Share into App functions don't load or don't run">
+  <Accordion title="Share into App functions don't load or don't run" id="share-into-app-functions-dont-load-or-dont-run">
     Enable the JavaScript Bridge in Median App Studio and define `median_share_to_app` on your website before the native callback fires. Also confirm that you enabled the plugin in your app configuration.
   </Accordion>
 
-<Accordion title="App doesn't appear in the iOS share sheet">
+<Accordion title="App doesn't appear in the iOS share sheet" id="app-doesnt-appear-in-the-ios-share-sheet">
   Verify that the App Group identifier in the Share into App plugin
   configuration matches the App Group you registered in your Apple Developer
   Account. Also confirm that you have configured the URL scheme protocol in the
   Link Handling section of App Studio.
 </Accordion>
 
-<Accordion title="The callback fires but data.url or data.subject is empty">
+<Accordion title="The callback fires but data.url or data.subject is empty" id="the-callback-fires-but-data-url-or-data-subject-is-empty">
   Check that your `median_share_to_app` function reads `data.url` for the shared
   URL and `data.subject` for the page title or shared text. Confirm the user is
   sharing a URL that provides both values as not all share sources supply a
   subject.
 </Accordion>
 
-  <Accordion title="Share into App doesn't work after enabling the plugin">
+  <Accordion title="Share into App doesn't work after enabling the plugin" id="share-into-app-doesnt-work-after-enabling-the-plugin">
     After enabling the plugin in App Studio, rebuild and redeploy your app. Plugin configuration changes require a new binary before they take effect on device.
   </Accordion>
 </AccordionGroup>

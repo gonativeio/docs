@@ -169,18 +169,25 @@ Use this checklist to ensure Clerk is working correctly in your app:
 
 ## Troubleshooting
 
-### `median.clerk` functions are undefined or not working
+<AccordionGroup>
+<Accordion title="median.clerk functions are undefined or not working" id="median-clerk-functions-are-undefined-or-not-working">
 
 Ensure the JavaScript Bridge is enabled in Median App Studio and that the Clerk plugin is enabled and configured.
 
-### Sign-in completes but token is missing or `hasValidToken` is false
+</Accordion>
+<Accordion title="Sign-in completes but token is missing or hasValidToken is false" id="sign-in-completes-but-token-is-missing-or-hasvalidtoken-is-false">
 
 Check that your Clerk application is configured correctly in the Clerk Dashboard and that the publishable key matches your app environment. Also verify that the user fully completed the sign-in flow rather than dismissing it — a dismissed flow returns `state: "signedOut"` with no token.
 
-### `SDK_ERROR` on sign-in or sign-out
+</Accordion>
+<Accordion title="SDK_ERROR on sign-in or sign-out" id="sdk-error-on-sign-in-or-sign-out">
 
 Check the `error.message` field for details. Common causes include network connectivity issues, an invalid or revoked publishable key, or a temporary Clerk service issue. Verify the publishable key in App Studio matches your Clerk Dashboard and that the device has network access.
 
-### Session token is rejected by your API
+</Accordion>
+<Accordion title="Session token is rejected by your API" id="session-token-is-rejected-by-your-api">
 
 Always call `median.clerk.getAuthStatus()` immediately before making an API request to get a fresh token and do not cache the token from a previous call. Ensure your backend is validating the JWT against your Clerk instance's public key, not a hardcoded secret.
+
+</Accordion>
+</AccordionGroup>

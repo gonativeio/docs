@@ -168,14 +168,20 @@ Use this checklist to validate Braze integration:
 
 ## Troubleshooting
 
-### Test users are not appearing in Braze test send flow
+<AccordionGroup>
+<Accordion title="Test users aren't appearing in Braze test send flow" id="test-users-are-not-appearing-in-braze-test-send-flow">
 
 Ensure your app calls `median.braze.changeUser({ userId: "..." })` so the user is identified before sending test notifications.
 
-### Push deep links open incorrectly
+</Accordion>
+<Accordion title="Push deep links open incorrectly" id="push-deep-links-open-incorrectly">
 
 Confirm deep linking is set up in your app. Notification links rely on the app’s deep linking configuration.
 
-### Permission prompt behavior differs on Android versions
+</Accordion>
+<Accordion title="Permission prompt behavior differs on Android versions" id="permission-prompt-behavior-differs-on-android-versions">
 
 On Android 13 and above, explicit permission is required. On Android 12 and below, permissions are granted automatically.
+
+</Accordion>
+</AccordionGroup>

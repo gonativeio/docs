@@ -375,11 +375,11 @@ Use this checklist, together with the [demo page](https://median.dev/firebase-me
 ## Troubleshooting
 
 <AccordionGroup>
-  <Accordion title="App Studio reports missing Google services configuration files" icon="file-circle-exclamation">
+  <Accordion title="App Studio reports missing Google services configuration files" icon="file-circle-exclamation" id="app-studio-reports-missing-google-services-configuration-files">
     FCM requires Google Services to be configured for your app. Follow the steps in our [Google Services guide](/docs/google-services) to add `google-services.json` (Android) and `GoogleService-Info.plist` (iOS).
   </Accordion>
 
-  <Accordion title="Test push from the sender isn't arriving" icon="paper-plane">
+  <Accordion title="Test push from the sender isn't arriving" icon="paper-plane" id="test-push-from-the-sender-isnt-arriving">
     Check that everything points to the same Firebase project:
 
     - The **project ID** in the Test Sender matches the project in your app's `google-services.json` / `GoogleService-Info.plist`.
@@ -392,14 +392,13 @@ Use this checklist, together with the [demo page](https://median.dev/firebase-me
 
   <Accordion
     title="Deep links open in the browser instead of the app"
-    icon="link"
-  >
+    icon="link" id="deep-links-open-in-the-browser-instead-of-the-app">
     Configure Median [deep linking](/docs/deep-linking) (URL scheme, Universal
     Links, and App Links) so the target URL in your FCM payload matches a route
     the app handles.
   </Accordion>
 
-  <Accordion title="Custom notification sound doesn't play (Android)" icon="volume-high">
+  <Accordion title="Custom notification sound doesn't play (Android)" icon="volume-high" id="custom-notification-sound-doesnt-play-android">
     On Android, a notification's sound belongs to its **notification channel**, not the individual message. To play a custom sound, set `channel_id` alongside `sound` in the message's `android.notification` block:
 
     ```json FCM message
@@ -423,14 +422,13 @@ Use this checklist, together with the [demo page](https://median.dev/firebase-me
 
   <Accordion
     title="Tapping grouped notifications doesn't open the target URL (Android)"
-    icon="layer-group"
-  >
+    icon="layer-group" id="tapping-grouped-notifications-doesnt-open-the-target-url-android">
     When several notifications from your app are showing, Android may bundle them
     into a group. Tapping the group summary opens the app without a target URL.
     Expand the group and tap an individual notification to open its URL.
   </Accordion>
 
-  <Accordion title="Badge count isn't showing (Android)" icon="hashtag">
+  <Accordion title="Badge count isn't showing (Android)" icon="hashtag" id="badge-count-isnt-showing-android">
     Badge counts are best-effort and depend on launcher support. They work on Samsung, Xiaomi, and similar launchers, but have no effect on stock Android (AOSP/Pixel-style) launchers. This is a platform limitation, not a problem with your integration.
   </Accordion>
 </AccordionGroup>

@@ -204,25 +204,33 @@ Use this checklist to verify Crashlytics is configured and logging as expected:
 
 ## Troubleshooting
 
-### Crashlytics functions are undefined or not working
+<AccordionGroup>
+<Accordion title="Crashlytics functions are undefined or not working" id="crashlytics-functions-are-undefined-or-not-working">
 
 Ensure the JavaScript Bridge is enabled in App Studio and that you call functions after the `median_library_ready()` event. Verify the plugin is enabled and `GoogleService-Info.plist` (iOS) and `google-services.json` (Android) are uploaded in **Build & Deploy → Google Services**.
 
-### Logs do not appear in Firebase Crashlytics
+</Accordion>
+<Accordion title="Logs don't appear in Firebase Crashlytics" id="logs-do-not-appear-in-firebase-crashlytics">
 
 Confirm the app was rebuilt after uploading Google services files and saving plugin settings. Also verify log collection is enabled with `median.firebaseCrashlytics.enable(true)` and that the correct Firebase project files were uploaded for each platform.
 
-### WebView errors are not being captured
+</Accordion>
+<Accordion title="WebView errors aren't being captured" id="webview-errors-are-not-being-captured">
 
 Check that `webErrorLogsEnabled` is enabled in plugin settings (and at runtime if you manage it dynamically).
 
-### Android toast errors are not being captured
+</Accordion>
+<Accordion title="Android toast errors aren't being captured" id="android-toast-errors-are-not-being-captured">
 
 `toastErrorLogsEnabled` applies to Android only. Ensure it is enabled in settings and test on an Android build.
 
-### User consent prompt does not appear
+</Accordion>
+<Accordion title="User consent prompt doesn't appear" id="user-consent-prompt-does-not-appear">
 
 The prompt only appears when `requestOptIn` is enabled and is shown on first launch post-installation. Reinstall the app to retest first-launch behavior.
+
+</Accordion>
+</AccordionGroup>
 
 <Info>
   **Still having trouble?**

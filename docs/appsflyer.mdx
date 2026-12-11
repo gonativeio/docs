@@ -445,29 +445,38 @@ Use this checklist to confirm AppsFlyer is working in your app:
 
 ## Troubleshooting
 
-### AppsFlyer functions are undefined or not working
+<AccordionGroup>
+<Accordion title="AppsFlyer functions are undefined or not working" id="appsflyer-functions-are-undefined-or-not-working">
 
 Ensure the JavaScript Bridge is enabled in your Median app and that you are calling `median.appsflyer` after the app and bridge are ready (e.g. after `median_library_ready()` or when your main app script runs). Confirm the AppsFlyer plugin is enabled under **Native Plugins** in App Studio.
 
-### Conversion callback is never called
+</Accordion>
+<Accordion title="Conversion callback is never called" id="conversion-callback-is-never-called">
 
 Conversion data is provided when the app is launched or brought to the foreground. Ensure you define the global function names exactly: `median_appsflyer_cd_success` (legacy), `median_appsflyer_cd` (new), or `median_appsflyer_deeplink_result` (UDL). The SDK may take a moment to return data; avoid removing or redefining these callbacks during the first launch.
 
-### ATT prompt does not appear on iOS
+</Accordion>
+<Accordion title="ATT prompt doesn't appear on iOS" id="att-prompt-does-not-appear-on-ios">
 
 Confirm [App Tracking Transparency](/docs/apple-att) is implemented in your app and that you have configured the ATT prompt (and optional delay) as required. The simulator may not show the system ATT dialog; test on a real device.
 
-### Events or installs do not show in the AppsFlyer dashboard
+</Accordion>
+<Accordion title="Events or installs don't show in the AppsFlyer dashboard" id="events-or-installs-do-not-show-in-the-appsflyer-dashboard">
 
 Verify **Android Dev Key**, **Apple Dev Key**, and **Apple App ID** in **Native Plugins > AppsFlyer > Settings** match the app in your AppsFlyer dashboard. Ensure you are testing on a real device; the SDK does not fully work in the simulator. Allow some time for data to appear in the dashboard.
 
-### Wrong or missing conversion data
+</Accordion>
+<Accordion title="Wrong or missing conversion data" id="wrong-or-missing-conversion-data">
 
 Conversion data is cached after the first callback. For a fresh install, the first launch may have limited data until attribution is resolved. Check [AppsFlyer’s documentation](https://support.appsflyer.com/) on timing and testing.
 
-### Deep link callback not firing
+</Accordion>
+<Accordion title="Deep link callback not firing" id="deep-link-callback-not-firing">
 
 Confirm your deep link URL scheme and link format are configured correctly in AppsFlyer and that the app is opened via that link (not only from the home screen). Use [AppsFlyer's deep link validator](https://support.appsflyer.com/hc/en-us/articles/207032096) and test on a real device.
+
+</Accordion>
+</AccordionGroup>
 
 <Info>
 **Still having trouble?**

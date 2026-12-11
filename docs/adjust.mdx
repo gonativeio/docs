@@ -173,21 +173,28 @@ Use this checklist to confirm Adjust is working in your app:
 
 ## Troubleshooting
 
-### Adjust functions are undefined or not working
+<AccordionGroup>
+<Accordion title="Adjust functions are undefined or not working" id="adjust-functions-are-undefined-or-not-working">
 
 Ensure the JavaScript Bridge is enabled in App Studio and that you're calling the functions after the `median_library_ready()` event. Verify that the plugin is enabled in your app configuration. If you use manual initialization, call `median.adjust.initialize()` before other Adjust calls.
 
-### Events or revenue not showing in the Adjust dashboard
+</Accordion>
+<Accordion title="Events or revenue not showing in the Adjust dashboard" id="events-or-revenue-not-showing-in-the-adjust-dashboard">
 
 Confirm your event token (`'abc123'` in the examples) is replaced with a valid token from your Adjust dashboard. Check that the Adjust environment is set to production before publishing. Allow a short delay for events to appear in the dashboard.
 
-### Attribution data is missing or always organic
+</Accordion>
+<Accordion title="Attribution data is missing or always organic" id="attribution-data-is-missing-or-always-organic">
 
 Attribution is populated when users install via an Adjust-tracked campaign or deep link. Organic installs (e.g. direct from the store) may return organic status or limited data. Ensure your campaign and deep link setup in Adjust is correct and that you're testing with a real install or re-engagement from a tracked link.
 
-### Wrong or missing revenue on events
+</Accordion>
+<Accordion title="Wrong or missing revenue on events" id="wrong-or-missing-revenue-on-events">
 
 Verify you're calling `adjustEvent.setRevenue(amount, currency)` with the correct numeric amount and 3-letter currency code (e.g. `'USD'`, `'EUR'`) before passing the event to `median.adjust.trackEvent(adjustEvent)`.
+
+</Accordion>
+</AccordionGroup>
 
 <Info>
   **Still having trouble?**

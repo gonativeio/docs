@@ -263,10 +263,15 @@ Use this checklist to ensure Customer.io is working correctly in your app:
 
 ## Troubleshooting
 
-### Push permission returns denied even though I expect it to work
+<AccordionGroup>
+<Accordion title="Push permission returns denied even though I expect it to work" id="push-permission-returns-denied-even-though-i-expect-it-to-work">
 
 On **iOS**, check that the user has not disabled notifications for the app in Settings. On **Android 13+**, ensure you triggered a runtime permission request (`requestPermission` or startup flow). If **Automatic Registration** is **Disabled**, you must prompt explicitly before expecting tokens.
 
-### Deep links open in the browser instead of the app
+</Accordion>
+<Accordion title="Deep links open in the browser instead of the app" id="deep-links-open-in-the-browser-instead-of-the-app">
 
 Configure Median [deep linking](/docs/deep-linking) (URL scheme, Universal Links, App Links) so the URL Customer.io uses matches routes handled inside the app.
+
+</Accordion>
+</AccordionGroup>

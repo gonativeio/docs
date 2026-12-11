@@ -215,6 +215,7 @@ Use this checklist to verify OneSignal is working correctly in your app:
 
 ## Troubleshooting
 
+
 **Test notification doesn't arrive on iOS**
 
 Confirm four things:
@@ -231,19 +232,25 @@ Confirm two things:
 - Your FCM Service Account JSON is uploaded in OneSignal under **Settings > Push & In-App > Google Android (FCM)**.
 - You rebuilt the app after entering the OneSignal App ID in Median App Studio.
 
-### Notifications don't appear on a simulator
+<AccordionGroup>
+<Accordion title="Notifications don't appear on a simulator" id="notifications-dont-appear-on-a-simulator">
 
 Install the app on a physical device. Push notifications don't work on most simulators. Accept the push permission prompt when it appears.
 
-### Badge counts, rich images, or confirmed delivery aren't working on iOS
+</Accordion>
+<Accordion title="Badge counts, rich images, or confirmed delivery aren't working on iOS" id="badge-counts-rich-images-or-confirmed-delivery-arent-working-on-ios">
 
 Enable the App Groups capability on both your main app target and the OneSignalNotificationServiceExtension target using the same identifier: `group.YOUR_BUNDLE_IDENTIFIER.onesignal`. Without App Groups on both targets, badge counts won't sync, rich notification images won't render, and confirmed delivery analytics won't report.
 
 > **Confirmed delivery analytics also require an eligible OneSignal plan** — they're not available on free plans, even with App Groups configured correctly.
 
-### App was built before Median adopted OneSignal SDK v5
+</Accordion>
+<Accordion title="App was built before Median adopted OneSignal SDK v5" id="app-was-built-before-median-adopted-onesignal-sdk-v5">
 
 Median's integration runs on **OneSignal SDK v5+** by default and uses a user-centric data model. Apps built before Median adopted v5 should confirm behavior against [Legacy Mode](/docs/onesignal-legacy-mode) before proceeding.
+
+</Accordion>
+</AccordionGroup>
 
 <Info>
   **Still having trouble?**
