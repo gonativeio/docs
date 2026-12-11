@@ -9,9 +9,60 @@ Native navigation menus give your app platform-consistent UI that matches the lo
 
 These menus improve user experience by displaying instantly, before your web content loads, and persisting across internal or third-party pages in your app. That makes them especially useful for enterprise and multi-source web apps, with consistent navigation between embedded services.
 
-## Related documentation
+## Native components
 
 <Columns cols={2}>
+  <Card
+    title="Top navigation bar"
+    icon="bars"
+    href="/docs/top-navigation-bar"
+  >
+    Add dynamic titles, a back button, action buttons (refresh, share, custom),
+    and native search.
+  </Card>
+  <Card
+    title="Sidebar navigation"
+    icon="th-list"
+    href="/docs/sidebar-navigation-menu"
+  >
+    Add a slide-out menu with collapsible items and icons.
+  </Card>
+  <Card
+    title="Bottom tab bar"
+    icon="th-large"
+    href="/docs/bottom-tab-bar"
+  >
+    Add tabs with icons, labels, active and inactive states, and URL-based
+    highlighting for your app's main sections.
+  </Card>
+  <Card
+    title="iOS contextual navigation toolbar"
+    icon="mobile-alt"
+    href="/docs/contextual-navigation-toolbar"
+  >
+    Add back, forward, and refresh buttons in the toolbar at the bottom of the
+    screen on iOS devices.
+  </Card>
+</Columns>
+
+## Configure navigation components
+
+<Columns cols={2}>
+  <Card
+    title="App Studio Navigation Editor"
+    icon="pen-to-square"
+    href="/docs/navigation-instances#using-the-navigation-editor"
+  >
+    Open Native Navigation in App Studio, and edit each component in the preview.
+  </Card>
+  <Card
+    title="Custom icons"
+    icon="icons"
+    href="/docs/custom-icons"
+  >
+    Upload your own SVG icons or use supported libraries (Font Awesome, Material
+    Design) for items in top bars, sidebars, and bottom tab bars.
+  </Card>
   <Card
     title="Navigation instances"
     icon="layer-group"
@@ -19,49 +70,6 @@ These menus improve user experience by displaying instantly, before your web con
   >
     Show different navigation on different pages, and match pages with wildcard
     URL patterns.
-  </Card>
-  <Card
-    title="Top navigation bar"
-    icon="bars"
-    href="/docs/top-navigation-bar"
-  >
-    Configure the header bar with dynamic titles, back button, action buttons
-    (refresh, share, custom), and native search. Control how in-app pages are
-    presented.
-  </Card>
-  <Card
-    title="Sidebar navigation"
-    icon="th-list"
-    href="/docs/sidebar-navigation-menu"
-  >
-    Add a slide-out sidebar with collapsible menu items, visual editor, and
-    icons. Ideal for apps with many pages or complex navigation hierarchies.
-  </Card>
-  <Card
-    title="Bottom tab bar"
-    icon="th-large"
-    href="/docs/bottom-tab-bar"
-  >
-    Define a bottom tab bar with icons and labels, active/inactive states, and
-    URL-based highlighting. Best for 2–5 main sections (e.g. Home, Search,
-    Profile).
-  </Card>
-  <Card
-    title="Custom icons"
-    icon="icons"
-    href="/docs/custom-icons"
-  >
-    Use custom SVG icons or supported libraries (Font Awesome, Material Design)
-    for menu items. Configure icons per item in top bars, sidebars, and bottom
-    tab bars.
-  </Card>
-  <Card
-    title="iOS contextual navigation toolbar"
-    icon="mobile-alt"
-    href="/docs/contextual-navigation-toolbar"
-  >
-    Configure the contextual navigation toolbar on iOS for platform-consistent
-    navigation and actions in your app.
   </Card>
 </Columns>
 
@@ -87,6 +95,30 @@ Median follows platform-specific UI/UX best practices for compatibility with cur
 - **iOS:** [Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/platforms/designing-for-ios): navigation bars, tab bars, and sidebars.
 - **Android:** [Material Design Guidelines](https://material.io/design/guidelines-overview): app bars, bottom navigation, and navigation drawer.
 
-## Summary
+## Frequently asked questions
 
-Native navigation menus help you create an intuitive native app experience comparable to widely used iOS and Android apps. Median supports a Top Navigation Bar, Sidebar Navigation, Bottom Tab Bar, and on iOS a Contextual Navigation Toolbar. Configure them at build time or at runtime via the JavaScript Bridge to match your app’s structure and branding.
+<AccordionGroup>
+  <Accordion title="Can I show different navigation on different pages?" id="can-i-show-different-navigation-on-different-pages">
+    Yes. Create a navigation instance for those pages, and choose which components it shows and what they contain. The app uses the first instance whose URL patterns match the current page. See [Native navigation instances](/docs/navigation-instances).
+  </Accordion>
+
+  <Accordion title="Can I change navigation from my website at runtime?" id="can-i-change-navigation-from-my-website-at-runtime">
+    Yes. With the JavaScript Bridge, your website can replace sidebar items and bottom tabs, set titles, and change top bar buttons and colors while the app runs, for example to show different menus to signed-in users. See [Change navigation at runtime](/docs/navigation-runtime-api).
+  </Accordion>
+
+  <Accordion title="Can I use my own icons?" id="can-i-use-my-own-icons">
+    Yes. Upload your SVG files in App Studio, and they're packaged into an icon font with Fontello. You can then use them anywhere native navigation icons are supported. See [Custom icons](/docs/custom-icons).
+  </Accordion>
+
+  <Accordion title="Can an AI agent set this up?" id="can-an-ai-agent-set-this-up">
+    Yes. With the Median MCP server, your AI agent can read and update the top navigation bar, bottom tab bar, sidebar menu, and iOS contextual navigation toolbar, and create instances for groups of pages. See [Median MCP server](/docs/mcp-server).
+  </Accordion>
+
+  <Accordion title="Where is the Visual Editor?" id="where-is-the-visual-editor">
+    It's now called the Navigation Editor. In App Studio, go to **Native Navigation**. See [Using the Navigation Editor](/docs/navigation-instances#using-the-navigation-editor) and [What changed in native navigation](/docs/native-navigation-changes).
+  </Accordion>
+
+  <Accordion title="Do I need to rebuild my app if I update my native navigation?" id="do-i-need-to-rebuild-my-app-if-i-update-my-native-navigation">
+    Yes, if you update it in App Studio. App Studio configuration changes take effect after you rebuild your app. The simulator in App Studio rebuilds automatically each time you save. To change navigation without a new build, use the JavaScript Bridge from your website. See [App Studio Simulators](/docs/simulators) and [Change navigation at runtime](/docs/navigation-runtime-api).
+  </Accordion>
+</AccordionGroup>

@@ -175,30 +175,28 @@
             "group": "Native navigation",
             "pages": [
               "docs/native-navigation-overview",
-              "docs/navigation-instances",
+              {
+                "group": "Native navigation instances",
+                "root": "docs/navigation-instances",
+                "pages": [
+                  "docs/native-navigation-changes"
+                ]
+              },
               "docs/navigation-runtime-api",
-              "docs/native-navigation-changes",
               "docs/native-page-transitions",
               {
                 "group": "Top navigation bar",
                 "root": "docs/top-navigation-bar",
                 "pages": [
-                  "docs/dynamic-titles",
                   "docs/auto-new-windows",
-                  "docs/search-bar-form",
-                  "docs/refresh-button",
-                  "docs/share-button",
-                  "docs/add-custom-buttons",
-                  "docs/top-nav-bar-demo-app"
+                  "docs/top-navigation-bar-buttons"
                 ]
               },
               {
                 "group": "Sidebar navigation",
                 "root": "docs/sidebar-navigation-menu",
                 "pages": [
-                  "docs/sidebar-configuration",
-                  "docs/dynamic-menu-items",
-                  "docs/sidebar-demo-app"
+                  "docs/dynamic-menu-items"
                 ]
               },
               {
@@ -206,10 +204,7 @@
                 "root": "docs/bottom-tab-bar",
                 "pages": [
                   "docs/selecting-tabs",
-                  "docs/tab-configuration",
-                  "docs/dynamic-tab-menu",
-                  "docs/localized-tab-menu",
-                  "docs/bottom-tab-demo-app"
+                  "docs/localized-tab-menu"
                 ]
               },
               "docs/custom-icons",
@@ -749,6 +744,50 @@
     {
       "source": "/docs/development-tools",
       "destination": "/docs/debug-tools"
+    },
+    {
+      "source": "/docs/top-nav-bar-demo-app",
+      "destination": "/docs/top-navigation-bar#try-the-demo-app"
+    },
+    {
+      "source": "/docs/sidebar-demo-app",
+      "destination": "/docs/sidebar-navigation-menu#try-the-demo-app"
+    },
+    {
+      "source": "/docs/bottom-tab-demo-app",
+      "destination": "/docs/bottom-tab-bar#try-the-demo-app"
+    },
+    {
+      "source": "/docs/sidebar-configuration",
+      "destination": "/docs/sidebar-navigation-menu#set-up-sidebar"
+    },
+    {
+      "source": "/docs/tab-configuration",
+      "destination": "/docs/bottom-tab-bar#run-javascript-from-a-tab"
+    },
+    {
+      "source": "/docs/refresh-button",
+      "destination": "/docs/top-navigation-bar-buttons"
+    },
+    {
+      "source": "/docs/share-button",
+      "destination": "/docs/top-navigation-bar-buttons"
+    },
+    {
+      "source": "/docs/add-custom-buttons",
+      "destination": "/docs/top-navigation-bar-buttons#add-a-custom-button-and-badge"
+    },
+    {
+      "source": "/docs/search-bar-form",
+      "destination": "/docs/top-navigation-bar-buttons#add-a-search-button"
+    },
+    {
+      "source": "/docs/dynamic-titles",
+      "destination": "/docs/top-navigation-bar"
+    },
+    {
+      "source": "/docs/dynamic-tab-menu",
+      "destination": "/docs/selecting-tabs"
     }
   ],
   "integrations": {

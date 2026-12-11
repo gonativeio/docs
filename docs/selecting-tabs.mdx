@@ -1,42 +1,42 @@
 ---
-title: "Selecting tabs"
-description: "Select or deselect bottom tab bar items from your website with the JavaScript Bridge, or automatically with URL rules."
-keywords: ["bottom tab bar", "select tab", "tabs", "JavaScript Bridge"]
+title: "Select and change tabs"
+description: "Control which bottom tab bar item is highlighted, and replace or hide the tabs from your website with the Median JavaScript Bridge."
+keywords: ["bottom tab bar", "select tab", "dynamic tab menu", "setTabs", "tabs", "runtime", "JavaScript Bridge"]
 searchable: true
 ---
 
 import { MedianLogo } from "/snippets/median-logo.jsx";
 
-Use tab selection to control which bottom tab bar item appears active in your Median app. Tabs are automatically selected when users tap them, but you can also update the active tab programmatically with the Median JavaScript Bridge or by matching page URLs with tab selection rules.
-
-This is useful when:
-
-* A user navigates to a tab page from a link, push notification, or redirect.
-* Your website uses custom navigation instead of only the native bottom tab bar.
-* You need to highlight the correct tab for dynamic routes, account pages, nested pages, or single-page app views.
+Your app highlights bottom tab bar items automatically. With the Median JavaScript Bridge, you can also change the highlighted tab from your website, and replace or hide the tabs while the app runs.
 
 ## How tab selection works
 
-Median bottom tab bar items are selected automatically when a user taps a tab. The selected tab displays using the active tab color configured for your app.
+Your app highlights a tab when:
 
-For advanced navigation flows, you can control the selected tab in two ways:
+* The user taps the tab.
+* The app opens the tab's URL another way, for example from a link on your website.
 
-| Method            | Best for                                                                  |
-| ----------------- | ------------------------------------------------------------------------- |
-| JavaScript Bridge | Selecting or deselecting tabs from your website code                      |
-| URL rules         | Automatically selecting a tab when the current page URL matches a pattern |
+When a page doesn't match any tab's URL, the last highlighted tab stays highlighted. The highlighted tab uses the active tab color set for your app.
 
-## Implementation guide
+## JavaScript Bridge
 
-### Select tab via JavaScript Bridge
+Select or deselect a tab from your website when the automatic selection doesn't fit your pages:
 
-Use the Median JavaScript Bridge to select a bottom tab bar item from your website code.
+* A page belongs to a tab but has a different URL, such as an order details page under your Account tab.
+* A page doesn't belong to any tab, and no tab should be highlighted.
+* Your website is a single-page app that changes routes without a full page load.
+
+### Select a tab
+
+Highlight a tab by its position. The page doesn't change.
 
 <MedianLogo />
 
 <CodeGroup>
   ```javascript JavaScript
-  median.tabNavigation.selectTab(1);
+  if (typeof median !== 'undefined') {
+    median.tabNavigation.selectTab(1);
+  }
   ```
 </CodeGroup>
 
@@ -50,54 +50,130 @@ Use the Median JavaScript Bridge to select a bottom tab bar item from your websi
   Position of the tab to select, starting at `0`. Pass it as the only argument.
 </ParamField>
 
-#### Deselect all tabs
+### Deselect all tabs
+
+Remove the highlight from every tab. The page doesn't change.
 
 <MedianLogo />
 
 <CodeGroup>
   ```javascript JavaScript
-  median.tabNavigation.deselect();
+  if (typeof median !== 'undefined') {
+    median.tabNavigation.deselect();
+  }
   ```
 </CodeGroup>
 
-### Select tabs using URL rules
+### Set or change the tab buttons
 
-A given page that corresponds to a tab bar button may be opened through other means, for example a link on another page. In this case, you'll want to show that tab bar button as active when the page is displayed, even though there was no click event. To do this, specify a URL pattern in the `regex` field for each tab link defined in your JSON. The tab button is then active whenever a page matching the rule is displayed.
+Set default tabs in App Studio, and replace them from your website while the app runs. You can also leave the tabs empty in App Studio and set them all from your website.
 
-In the below example we show the "My Account" tab button as active whenever a page under `/account` is displayed within the app.
+Call `median.tabNavigation.setTabs()` with a list of tabs to replace the tabs of the [navigation instance](/docs/navigation-instances#change-navigation-at-runtime) that matches the current page. To change one instance's tabs, or one tab at a time, use the `median.navigation` methods in [Change navigation at runtime](/docs/navigation-runtime-api#bottom-tab-bar).
+
+`setTabs()` also replaces which tab is highlighted. Add `selected: true` to the tab that should be highlighted after the call. Without it, no tab is highlighted.
+
+<MedianLogo />
 
 <CodeGroup>
-  ```json JSON
-  {
-    "tabSelectionConfig": [
-      {
-        "id": "1",
-        "regex": ".*"
-      }
-    ],
-    "tabMenus": [
-      {
-        "id": "1",
-        "items": [
-          {
-            "subLinks": [],
-            "label": "My Account",
-            "icon": "fas fa-user",
-            "url": "https://domain.com/account",
-            "regex": "https://domain\\.com/account.*"
-          }
-        ]
-      }
-    ],
-    "active": true
+  ```javascript JavaScript
+  var tabItems = [
+    {
+      icon: 'fas fa-cloud', // optional
+      label: 'Tab 1',
+      url: "javascript:console.log('You selected tab 1')",
+      selected: true // optional
+    },
+    {
+      icon: 'fas fa-globe', // optional
+      label: 'Tab 2',
+      url: "javascript:console.log('You selected tab 2')"
+    },
+    {
+      icon: 'fas fa-users', // optional
+      label: 'Tab 3',
+      url: "javascript:console.log('You selected tab 3')"
+    }
+  ];
+  if (typeof median !== 'undefined') {
+    median.tabNavigation.setTabs({ enabled: true, items: tabItems });
+  }
+  ```
+
+  ```javascript npm package
+  import Median from "median-js-bridge";
+
+  const tabItems = [
+    {
+      icon: "fas fa-cloud", // optional
+      label: "Tab 1",
+      url: "javascript:console.log('You selected tab 1')",
+      selected: true, // optional
+    },
+    {
+      icon: "fas fa-globe", // optional
+      label: "Tab 2",
+      url: "javascript:console.log('You selected tab 2')",
+    },
+    {
+      icon: "fas fa-users", // optional
+      label: "Tab 3",
+      url: "javascript:console.log('You selected tab 3')",
+    },
+  ];
+
+  if (Median.isNativeApp()) {
+    Median.tabNavigation.setTabs({ enabled: true, items: tabItems });
+  }
+  ```
+</CodeGroup>
+
+<Warning>
+  **Set `selected: true` when you call `setTabs()` on every page change**
+
+  If you call `setTabs()` each time the URL changes, for example from a single-page app's router, each call clears the highlight. Set `selected: true` on the tab that matches the current page in every call.
+
+  If the tabs don't change between pages, call `setTabs()` once, and use [`selectTab()`](#select-a-tab) to change the highlighted tab.
+</Warning>
+
+**Parameters**
+
+<ParamField body="enabled" type="boolean">
+  Set to `true` to show the bottom tab bar, or `false` to hide it.
+</ParamField>
+<ParamField body="items" type="object[]">
+  The tabs to show. These replace the current tabs.
+  <Expandable title="properties">
+    <ParamField body="label" type="string" required>
+      Text shown on the tab.
+    </ParamField>
+    <ParamField body="url" type="string" required>
+      Page to open when the user taps the tab, or a `javascript:` URL to run code instead.
+    </ParamField>
+    <ParamField body="icon" type="string">
+      A Font Awesome icon class, for example `fas fa-globe`.
+    </ParamField>
+    <ParamField body="selected" type="boolean">
+      Set to `true` to highlight this tab after the tabs are replaced. Set it on one tab only. If no tab has `selected: true`, no tab is highlighted.
+    </ParamField>
+  </Expandable>
+</ParamField>
+
+### Hide the tab menu
+
+Hide the bottom tab bar, for example while the keyboard is open. To show it again, call `setTabs()` with `enabled: true`. See [Keyboard state tracking](/docs/keyboard-state-tracking).
+
+<MedianLogo />
+
+<CodeGroup>
+  ```javascript JavaScript
+  if (typeof median !== 'undefined') {
+    median.tabNavigation.setTabs({ enabled: false });
   }
   ```
 </CodeGroup>
 
 ## Best practices
 
-- Use JavaScript Bridge tab selection when your website controls the navigation state directly.
-- Use URL rules when the active tab should be determined automatically from the current page URL.
-- Use specific URL patterns for each tab to avoid conflicting active states.
-- Test tab selection on both iOS and Android after updating your tab configuration.
-- For single-page apps, update tab selection when the route changes if the app does not perform a full page load.
+- Set each tab's URL to the page the tab represents, so the tab highlights when that page opens from a link.
+- For single-page apps, call `selectTab()` on each route change if the app doesn't do a full page load.
+- Test tab selection on both iOS and Android after you change your tabs.

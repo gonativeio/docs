@@ -19,12 +19,21 @@ Native navigation in your app is organized into **instances**. An instance is a 
 
 Every app has at least one instance, which is shown on **All Pages**. Add more instances to change the navigation on specific pages.
 
-<Frame caption="App Studio: Native Navigation">
+<Frame caption="Median App Studio: Native Navigation">
   <img
-    src="/images/docs/63f179f58948817211e019889456520da6fd5003dbc9fb41239263f8dd378979-Screenshot_2026-11-04_at_16.26.46.png"
+    src="/images/docs/docs/native-navigation/default-instance.png"
     alt="The Native Navigation page in App Studio, showing a list of navigation instances"
   />
 </Frame>
+
+## Using the Navigation Editor
+
+You set up native navigation in the Navigation Editor. To open it, go to **Native Navigation** in App Studio. The editor has two panels:
+
+- **Instances:** your instances, with **Global Theme** at the bottom. Open an instance to set its name, its pages under **Visibility**, and its **Components**.
+- **Preview:** shows the component you're editing. Switch between **iOS** and **Android**, and between light and dark mode.
+
+Click a component in the left panel to edit it. Then tap an item in the preview, such as a button, to change its settings.
 
 ## Components
 
@@ -41,7 +50,7 @@ When an instance turns a component off, that component is hidden on the instance
 
 ### Global Theme
 
-Colors, fonts, and images for each component are set once in **Global Theme** and shared by all instances. Instances control what each component shows. The Global Theme controls how it looks.
+Colors, fonts, and images for each component are set once in **Global Theme** and shared by all instances. Instances control what each component shows. The Global Theme controls how it looks. You can also set a logo in an instance's **Top Navbar** or **Sidebar** settings, so it only shows on that instance's pages.
 
 ---
 
@@ -108,11 +117,11 @@ Instances and [link handling rules](/docs/internal-vs-external-links) match page
 
 ## Change navigation at runtime
 
-JavaScript Bridge methods that change navigation, such as [`median.sidebar.setItems()`](/docs/sidebar-navigation-menu), [`median.tabNavigation.setTabs()`](/docs/bottom-tab-bar), and [`median.navigationTitles.set()`](/docs/top-navigation-bar), change the items of the instance that matches the current page.
+Median JavaScript Bridge methods that change navigation, such as [`median.sidebar.setItems()`](/docs/sidebar-navigation-menu), [`median.tabNavigation.setTabs()`](/docs/selecting-tabs#set-or-change-the-tab-buttons), and [`median.navigationTitles.set()`](/docs/top-navigation-bar), change the items of the instance that matches the current page.
 
 The change stays in place while the user navigates, including on pages that belong to other instances, until another call replaces it or the app restarts.
 
-The [`median.navigation` methods](/docs/navigation-runtime-api) are the exception, including [`setTitleImage()`](/docs/dynamic-titles#set-a-title-image-at-runtime). Their changes only show on pages of the instance they apply to.
+The [`median.navigation` methods](/docs/navigation-runtime-api) are the exception, including [`setTitleImage()`](/docs/top-navigation-bar#set-a-title-image-at-runtime). Their changes only show on pages of the instance they apply to.
 
 <Warning>
   **Runtime changes reset when the app restarts**

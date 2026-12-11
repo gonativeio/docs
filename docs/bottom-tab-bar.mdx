@@ -8,35 +8,109 @@ keywords:
     "tab bar navigation",
     "native navigation",
     "tabs",
+    "demo app",
   ]
 searchable: true
 ---
 
+import { AppetizeEmbed } from "/snippets/appetize-embed.jsx";
 import { DeveloperDemo } from "/snippets/developer-demo.jsx";
 import { McpCallout } from "/snippets/mcp-callout.jsx";
+
+The bottom tab bar is a native menu of tabs along the bottom of the screen that links to the main sections of your app. Set up the tabs in the Navigation Editor in Median App Studio, as shown in [Set up bottom tab bar](#set-up-bottom-tab-bar). To change them from your website at runtime with the Median JavaScript Bridge, see [Select and change tabs](/docs/selecting-tabs#set-or-change-the-tab-buttons).
+
+<Frame caption="iOS bottom tab bar">
+  <img
+    src="/images/docs/docs/bottom-tab-bar/bottom-tab-ios.png"
+    alt="iOS app with a Liquid Glass bottom tab bar showing Home, Shop, Shipping, and Cart, with Shop selected and products showing through the bar"
+  />
+</Frame>
+
+<Frame caption="Android bottom tab bar">
+  <img
+    src="/images/docs/docs/bottom-tab-bar/bottom-tab-android.png"
+    alt="Android app with a bottom tab bar showing Home, Shop, Shipping, and Cart, with Shop selected"
+  />
+</Frame>
 
 <DeveloperDemo path="tab-bar-navigation" />
 
 <McpCallout task="add a bottom tab bar to your mobile app" />
 
-## iOS
+## Set up bottom tab bar
 
-The iOS implementation follows [Apple's Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/components/navigation-and-search/tab-bars).
+<Steps>
+  <Step title="In Median App Studio, go to Native Navigation." />
+  <Step title="Click the instance you want to edit, such as Default." />
+  <Step title="Under Components, turn on Bottom Navbar if it's off, and click Bottom Navbar." />
+  <Step title="In the preview, click the + icon in the tab bar." />
+  <Step title="Choose a Button Type: Open URL to load a page, or Run JavaScript to run code." />
+  <Step title="Enter the tab's URL or JavaScript, and its Label." />
+  <Step title="Click the Inactive Icon box, search for an icon, choose it, and click Select. App Studio fills in a matching Active Icon." />
+  <Step title="Click Add Tab." />
+</Steps>
 
-<Frame caption="iOS bottom tab bar">
+<Frame caption="App Studio Navigation Editor – Bottom tab bar">
   <img
-    src="/images/docs/8cd52ff-bottom-tab-ios.png"
-    alt="Bottom tab bar menu in an iOS app"
+    src="/images/docs/docs/bottom-tab-bar/add-tab.gif"
+    alt="App Studio – Add a tab to the bottom tab bar"
   />
 </Frame>
 
-## Android
+Repeat for each tab. To reorder tabs, drag their handles in the preview.
 
-The Android implementation follows [Google's Material Design guidelines](https://material.io/components/bottom-navigation).
+<Columns cols={2}>
+  <Card title="Select and change tabs" icon="hand-pointer" href="/docs/selecting-tabs">
+    Control which tab is highlighted, and replace or hide the tabs from your website with the JavaScript Bridge.
+  </Card>
+  <Card title="Localized tab menu" icon="language" href="/docs/localized-tab-menu">
+    Translate bottom tab bar labels based on the user's device language with a translation dictionary and the JavaScript Bridge.
+  </Card>
+</Columns>
 
-<Frame caption="Android bottom tab bar">
-  <img
-    src="/images/docs/6f7811e-bottom-tab-android.png"
-    alt="Bottom tab bar menu in an Android app"
-  />
-</Frame>
+## Run JavaScript from a tab
+
+To run JavaScript when users tap a tab, set the tab's **Button Type** to **Run JavaScript**, and enter the code in the **JavaScript** field. This example clicks an element on the current page if it exists, and otherwise loads a page:
+
+```javascript title="Click an element or load a page"
+var el = document.querySelector('#linkElement'); if (el) el.click(); else window.location = 'https://example.com/target';
+```
+
+When you change tabs from your website, set the tab's `url` to a `javascript:` URL with the same code, such as `javascript:console.log('test')`. See [Set or change the tab buttons](/docs/selecting-tabs#set-or-change-the-tab-buttons).
+
+## Platform guidelines
+
+The iOS implementation follows [Apple's Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/tab-bars). The Android implementation follows [Google's Material Design guidelines](https://material.io/components/bottom-navigation).
+
+## Try the demo app
+
+Try the bottom tab bar in live iOS and Android demo apps.
+
+<AppetizeEmbed
+  iosEmbedCode="6kkgvghch6zgeofhmb4i3u63r4"
+  androidEmbedCode="vlf4jqq3gjern3tzia2ktoyl54"
+/>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Can I highlight a tab when users arrive from a link?" id="can-i-highlight-a-tab-when-users-arrive-from-a-link">
+    Yes, it happens automatically. A tab highlights when the app opens its URL, including from a link. To highlight a tab on a page with a different URL, call `median.tabNavigation.selectTab()` from your website. See [Select and change tabs](/docs/selecting-tabs).
+  </Accordion>
+
+  <Accordion title="Can I show a badge on a tab, such as a cart count?" id="can-i-show-a-badge-on-a-tab-such-as-a-cart-count">
+    Yes. Call `median.navigation.updateBottomItem()` with a `badge` number. Badges are numbers only, and your app must use navigation instances. See [Change navigation at runtime](/docs/navigation-runtime-api).
+  </Accordion>
+
+  <Accordion title="Can I translate the tab labels?" id="can-i-translate-the-tab-labels">
+    Yes. Set the tabs from your website with labels from a translation dictionary, based on the user's device language. See [Localized tab menu](/docs/localized-tab-menu).
+  </Accordion>
+
+  <Accordion title="Can I hide the tab bar on some pages or at runtime?" id="can-i-hide-the-tab-bar-on-some-pages-or-at-runtime">
+    Yes. To hide it on some pages, create a navigation instance for them and turn off its **Bottom Navbar**. To hide it at runtime, call `median.tabNavigation.setTabs({ enabled: false })`. See [Native navigation instances](/docs/navigation-instances) and [Hide the tab menu](/docs/selecting-tabs#hide-the-tab-menu).
+  </Accordion>
+
+  <Accordion title="Does the tab bar work with single-page apps?" id="does-the-tab-bar-work-with-single-page-apps">
+    Yes. If your app doesn't do a full page load when the route changes, call `median.tabNavigation.selectTab()` on each route change so the right tab stays active. See [Select and change tabs](/docs/selecting-tabs).
+  </Accordion>
+</AccordionGroup>

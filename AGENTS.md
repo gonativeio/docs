@@ -47,6 +47,7 @@ Use **Median** for the company and product in prose. `Median.co` is the domain a
 | Apple App Store on first mention, then App Store; Google Play Store, then Google Play     | iTunes, Play Market                             |
 | instance (native navigation)                                                              | navigation profile                              |
 | Global Theme                                                                              | theme settings                                  |
+| Navigation Editor (the App Studio editor for native navigation)                           | Visual Editor (except to say it was renamed)    |
 | URL pattern                                                                               | regex (for App Studio rules)                    |
 | sign in, sign out                                                                         | log in, login (as a verb)                       |
 | demo page (the prebuilt pages on `median.dev`)                                            | demo site, test page, Developer Demo (in prose) |
@@ -103,7 +104,7 @@ Plugin and feature pages follow this order. Leave out sections that don't apply.
 4. Configuration: App Studio settings as a table with **Setting**, **Description**, and, where helpful, **Recommendation** columns.
 5. JavaScript Bridge methods: one H3 per method or feature.
 6. Testing checklist, for complex integrations.
-7. Troubleshooting: an `<AccordionGroup>` with one `<Accordion>` per problem. Title it as the symptom ("Push notifications aren't arriving") and give it an `id` so support replies can link to it.
+7. Troubleshooting: an `<AccordionGroup>` with one `<Accordion>` per problem. Title it as the symptom ("Push notifications aren't arriving") and give it an `id` so support replies can link to it. When you convert an H3, use the heading's existing anchor as the `id`, so old links keep working. Don't add icons to troubleshooting or FAQ accordions.
 8. Related documentation: a `CardGroup`.
 
 When combining several old articles into one page, keep the most-linked slug and add redirects from the others to the matching section anchors.
@@ -190,7 +191,7 @@ if (typeof median !== "undefined") {
 
 ### MCP callouts
 
-Pages for an App Studio setting that the [Median MCP server](/docs/mcp-server) can change use the `McpCallout` snippet after the App Studio steps for that setting:
+Pages for an App Studio setting that the [Median MCP server](/docs/mcp-server) can change use the `McpCallout` snippet after the App Studio steps for that setting. On a page that covers several settings, such as Top navigation bar buttons, put the callout once, after the intro, so readers see before the steps that their AI agent can do the whole setup:
 
 ```mdx
 <McpCallout task="add a bottom tab bar with Home, Shop, and Account tabs" />
@@ -267,6 +268,33 @@ Extra colors, for illustrations only: purple `#3F3EDF` and orange `#ED4F06`.
 - Never reference `files.readme.io` or other ReadMe-hosted images. Download them into the repo.
 - Every image needs descriptive `alt` text.
 - Check that logos and screenshots are readable in both light and dark mode.
+
+### GIFs
+
+Use a GIF to show an App Studio task that takes several clicks, such as adding a logo in the Navigation Editor. Use a screenshot for a single screen.
+
+- Put the GIF in a `<Frame>` right after the steps it shows.
+- The caption names the App Studio area and the component: `App Studio Navigation Editor – Top navigation bar`.
+- The `alt` text is `App Studio – ` followed by the action or goal the GIF shows: `App Studio – Add a logo to the top navigation bar`.
+- Store GIFs with the page's other images, with a short kebab-case name, for example `images/docs/docs/contextual-navigation-toolbar/toolbar-instance.gif`.
+- Keep each GIF under 1.5 MB.
+
+To record:
+
+- Use a demo account. Don't show real names, organizations, email addresses, or app IDs.
+- Record only the part of App Studio the task uses. On macOS, press **Cmd+Shift+5** and choose **Record Selected Portion**. A selection of about 900 × 820 points fits the instances panel and the preview.
+- Keep it under 20 seconds, and pause briefly after each click so readers can follow.
+
+To convert the recording, run:
+
+```bash
+ffmpeg -i recording.mov -vf "crop=1540:1634:2:4,fps=10,scale=800:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle" output.gif
+```
+
+- `crop` trims the thin dark border that macOS records at the edge of the selection, and keeps the instances panel, the preview, and any settings box that opens beside the preview. It's sized for a 900 × 820-point selection (1800 × 1640 pixels).
+- Use the same crop for every GIF, so they all come out 800 × 849 and look the same size on the page.
+- 800 pixels wide, 10 frames per second, and 128 colors keep text sharp and the file small.
+- `ffmpeg` is the command-line program from [ffmpeg.org](https://ffmpeg.org), not the npm package with the same name.
 
 ## Links
 

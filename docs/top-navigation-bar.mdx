@@ -1,22 +1,16 @@
 ---
 title: "Top navigation bar"
-description: "Show a native top navigation bar in your app for the sidebar menu, search, and other buttons, and set its title text from your website."
-keywords: ["top navigation bar", "title bar", "toolbar", "native navigation"]
+description: "Show a native top navigation bar in your app, set its title or logo in App Studio or from your website, and add buttons such as search and refresh."
+keywords: ["top navigation bar", "title bar", "dynamic titles", "page title", "title image", "logo", "native navigation", "demo app"]
 searchable: true
 ---
 
+import { AppetizeEmbed } from "/snippets/appetize-embed.jsx";
 import { DeveloperDemo } from "/snippets/developer-demo.jsx";
-
 import { McpCallout } from "/snippets/mcp-callout.jsx";
 import { MedianLogo } from "/snippets/median-logo.jsx";
 
-The top navigation bar is only visible if you're using [sidebar navigation](/docs/sidebar-navigation-menu), [auto new windows](/docs/auto-new-windows), the [search form](/docs/search-bar-form), the [refresh button](/docs/refresh-button), or [custom buttons](/docs/add-custom-buttons).
-
-<DeveloperDemo path="top-navigation-bar" />
-
-<McpCallout task="add buttons to the top navigation bar or change its colors" />
-
-## Example
+The top navigation bar is the native bar at the top of the screen, with the page title, menu button, and action buttons such as refresh, share, and custom buttons. It's only visible if you're using [sidebar navigation](/docs/sidebar-navigation-menu), [auto new windows](/docs/auto-new-windows), the [search button](/docs/top-navigation-bar-buttons#add-a-search-button), the [refresh button](/docs/top-navigation-bar-buttons), or [custom buttons](/docs/top-navigation-bar-buttons#add-a-custom-button-and-badge).
 
 <Frame caption="iOS top navigation bar">
   <img
@@ -32,11 +26,274 @@ The top navigation bar is only visible if you're using [sidebar navigation](/doc
   />
 </Frame>
 
+<McpCallout task="set the title, add buttons, or change the colors of the top navigation bar in your mobile app" />
+
+## Set up top navigation bar
+
+<Columns cols={2}>
+  <Card title="Auto new windows" icon="window-restore" href="/docs/auto-new-windows">
+    Open pages in new windows with a Back button for multi-level navigation, configured in App Studio or at runtime with the JavaScript Bridge.
+  </Card>
+  <Card title="Top navigation bar buttons" icon="square-plus" href="/docs/top-navigation-bar-buttons">
+    Add refresh, share, search, and custom buttons, on all pages or only on specific pages.
+  </Card>
+</Columns>
+
+## Add a title or image
+
+You can set default titles in App Studio and override them from your website at runtime. Or leave them blank and set all titles from your website.
+
+### Add title for all pages (Global Theme)
+
+On both iOS and Android, you can show the page title or an image. For an image, you can use your app icon or upload a custom image, with a separate image for dark mode. For a custom image, use a PNG, JPEG, or WebP file.
+
+<Steps>
+  <Step title="In Median App Studio, go to Native Navigation." />
+  <Step title="Click Global Theme." />
+  <Step title="Click Top Navbar." />
+  <Step title="Set Default Display to Text to show a title, or to Image." />
+  <Step title="For an image, upload a custom image, or turn on Use App Icon to use your app icon." />
+  <Step title="Click the X icon to close the settings box." />
+  <Step title="Click the Android tab, and repeat steps 3 to 6." />
+</Steps>
+
+<Frame caption="App Studio Navigation Editor – Top navigation bar">
+  <img
+    src="/images/docs/docs/top-navigation-bar/top-nav-logo.gif"
+    alt="App Studio – Add a logo to the top navigation bar"
+  />
+</Frame>
+
+To show a different logo at runtime, see [Set a title image at runtime](#set-a-title-image-at-runtime).
+
+### Add title or image for specific pages (Instances)
+
+<Steps>
+  <Step title="In Median App Studio, go to Native Navigation." />
+  <Step title="Click New instance, and give it a name." />
+  <Step title="Under Visibility, choose the pages for this instance." />
+  <Step title="Under Components, turn on Top Navbar, and click Top Navbar." />
+  <Step title="In the preview, click the title area in the top navigation bar." />
+  <Step title="Set Display Mode to Page Title, Custom Title, or Image." />
+  <Step title="For Custom Title, enter the title in Title Display." />
+</Steps>
+
+The app uses the first instance whose URL patterns match the current page. See [How the app chooses an instance](/docs/navigation-instances#how-the-app-chooses-an-instance).
+
+## Change titles at runtime
+
+Use the Median JavaScript Bridge to set titles or a title image from your website while the app runs.
+
+### Set titles for multiple pages
+
+Call `median.navigationTitles.set()` with a list of title rules. Each rule matches page URLs with a regular expression, and sets the title or shows the top navigation bar image on those pages. This example shows the image on `/home` and the title "my title" on every other page:
+
+<MedianLogo />
+<CodeGroup>
+  ```javascript Set
+  if (typeof median !== 'undefined') {
+    median.navigationTitles.set({
+      active: true,
+      persist: true,
+      titles: [
+        { showImage: true, regex: '/home' },
+        { title: 'my%20title', regex: '.*' }
+      ]
+    });
+  }
+  ```
+
+  ```javascript Revert
+  if (typeof median !== 'undefined') {
+    median.navigationTitles.revert();
+  }
+  ```
+</CodeGroup>
+
+To go back to the titles set in App Studio, run the code in the **Revert** tab.
+
+**Parameters**
+
+<ParamField body="active" type="boolean" required>
+  Set to `true` to use these titles.
+</ParamField>
+<ParamField body="persist" type="boolean" required>
+  Set to `true` to keep the titles after the app restarts. Otherwise, they last until the app closes.
+</ParamField>
+<ParamField body="titles" type="object[]" required>
+  The title rules, checked from top to bottom.
+  <Expandable title="properties">
+    <ParamField body="regex" type="string" required>
+      Regular expression matched against the page URL.
+    </ParamField>
+    <ParamField body="title" type="string">
+      Text to show as the title, URL encoded.
+    </ParamField>
+    <ParamField body="showImage" type="boolean">
+      Set to `true` to show the top navigation bar image instead of text.
+    </ParamField>
+  </Expandable>
+</ParamField>
+
+### Set the current page's title
+
+To set only the current page's title, call `median.navigationTitles.setCurrent()` with a URL-encoded title:
+
+<MedianLogo />
+<CodeGroup>
+  ```javascript JavaScript
+  if (typeof median !== 'undefined') {
+    median.navigationTitles.setCurrent({ title: 'Hello%20World' });
+  }
+  ```
+
+  ```html HTML
+  <a onclick="median.navigationTitles.setCurrent({ title: 'Hello%20World' })">Set current page's title</a>
+  ```
+</CodeGroup>
+
+**Parameters**
+
+<ParamField body="title" type="string" required>
+  The title for the current page, URL encoded.
+</ParamField>
+
+### Set a title image at runtime
+
+Show an image in place of the title, such as a logo for the signed-in user's organization.
+
+Use a PNG, JPEG, or WebP image. SVG images aren't supported.
+
+The image is scaled to the same height as the top navigation bar image set in App Studio, and keeps its aspect ratio. It replaces any title or image already showing.
+
+The image applies to the [navigation instance](/docs/navigation-instances) that matches the current page, and shows again whenever the user returns to a page of that instance. If your app doesn't use instances, it applies to every page. It stays until you reset it or the app restarts.
+
+<DeveloperDemo path="title-image" feature="title image" />
+
+<MedianLogo />
+
+<CodeGroup>
+
+```javascript URL
+if (typeof median !== 'undefined') {
+  median.navigation
+    .setTitleImage({ url: "https://example.com/images/logo.png" })
+    .catch((error) => console.log(error.code, error.message));
+}
+```
+
+```javascript Blob
+if (typeof median !== 'undefined') {
+  const response = await fetch("/images/logo.png");
+  const blob = await response.blob();
+
+  median.navigation
+    .setTitleImage({ image: blob })
+    .catch((error) => console.log(error.code, error.message));
+}
+```
+
+```javascript Reset
+if (typeof median !== 'undefined') {
+  median.navigation.resetTitleImage();
+}
+```
+
+</CodeGroup>
+
+`resetTitleImage()` goes back to the title or image configured at build time.
+
+**Parameters**
+
+Pass either `url` or `image`.
+
+<ParamField body="url" type="string">
+  Image URL. The app downloads it, so the server doesn't need to allow cross-origin requests. Relative URLs are resolved against the current page.
+</ParamField>
+<ParamField body="image" type="Blob | string">
+  Image data from your page: a `Blob`, a data URL, or a base64 string.
+</ParamField>
+
+Both methods return a promise. It resolves when the call succeeds, and rejects with an error object if setting the image fails.
+
+**Response**
+
+<ResponseField name="success" type="boolean" required>
+  `true` when the call succeeds.
+</ResponseField>
+
+**Error**
+
+<ResponseField name="code" type="string" required>
+  The error code. See the table below.
+</ResponseField>
+<ResponseField name="message" type="string" required>
+  A description of the error.
+</ResponseField>
+
+```json JSON
+{
+  "code": "NETWORK_ERROR",
+  "message": "Download failed with HTTP 404"
+}
+```
+
+If you pass a `callback` function instead, it receives `{ success: false, error: { code, message } }` on failure.
+
+| Error code | Cause |
+| ---------- | ----- |
+| `INVALID_PARAMETERS` | Neither `url` nor `image` was passed, or `url` isn't a valid URL. |
+| `NETWORK_ERROR` | The image couldn't be downloaded. |
+| `INVALID_IMAGE` | The data isn't valid base64 or isn't an image the device can display. |
+
+## Try the demo app
+
+Try the top navigation bar in live iOS and Android demo apps, with dynamic titles and a custom icon button. Here's the JavaScript Bridge code the demo uses.
+
+<AppetizeEmbed iosEmbedCode="aapujrjx6goyr2vgottjbkhldy" androidEmbedCode="kt2gxucvu2nf2bc7jtmzzyqkjy" />
+
+<MedianLogo />
+
+<CodeGroup>
+  ```javascript title="Set dynamic title"
+  if (typeof median !== 'undefined') {
+    median.navigationTitles.set({
+      active: true,
+      titles: [{
+        title: 'Example%20Title%20%231',
+        regex: 'https://median.dev/advanced-navigation/index.html'
+      },
+      { title: 'Example%20Title%20%232',
+        regex: 'https://median.dev/advanced-navigation/contact.html'
+      },
+      { title: 'Example%20Title%20%233',
+        regex: 'https://median.dev/advanced-navigation/about.html'
+      }],
+      persist: true
+    });
+  }
+  ```
+
+  ```javascript title="Set current page title"
+  if (typeof median !== 'undefined') {
+    median.navigationTitles.setCurrent({
+      title: 'Hello%20World'
+    });
+  }
+  ```
+
+  ```javascript Revert dynamic titles
+  if (typeof median !== 'undefined') {
+    median.navigationTitles.revert();
+  }
+  ```
+</CodeGroup>
+
 ## Frequently asked questions
 
 <AccordionGroup>
-<Accordion title="How do I change the title text in the top navigation bar?">
-  Add the following to each page where you want to set a title.
+<Accordion title="How do I change the title text in the top navigation bar?" id="how-do-i-change-the-title-text-in-the-top-navigation-bar">
+  Change this from your website using the Median JavaScript Bridge. Here's an example snippet:
 
 <MedianLogo />
 
@@ -45,15 +302,46 @@ The top navigation bar is only visible if you're using [sidebar navigation](/doc
 ```html HTML
 <script>
   function median_library_ready() {
-    median.navigationTitles.setCurrent({ title: "Your Title" });
+    median.navigationTitles.setCurrent({ title: "Your%20Title" });
   }
 </script>
 ```
 
   </CodeGroup>
 
-For more details, see [dynamic titles](/docs/dynamic-titles).
+See [Change titles at runtime](#change-titles-at-runtime).
 
 </Accordion>
 
+  <Accordion title="Can I show my logo instead of the page title?" id="can-i-show-my-logo-instead-of-the-page-title">
+    Yes. You can show an image, such as your logo, in place of the title text. To change it at runtime, for example to show the logo of the signed-in user's organization, call `median.navigation.setTitleImage()` from your website. See [Add title for all pages](#add-title-for-all-pages-global-theme) and [Set a title image at runtime](#set-a-title-image-at-runtime).
+  </Accordion>
+
+  <Accordion title="Can I show different buttons on different pages?" id="can-i-show-different-buttons-on-different-pages">
+    Yes. Create a navigation instance for those pages, and set the buttons in its **Top Navbar**. You can also change the buttons at runtime with the JavaScript Bridge. See [Native navigation instances](/docs/navigation-instances).
+  </Accordion>
+
+  <Accordion title="Can a button run JavaScript instead of page navigation?" id="can-a-button-run-javascript-instead-of-page-navigation">
+    Yes. Set the button's **Button Type** to **Run JavaScript**, and enter the code to run. Tapping the button then runs that JavaScript instead of opening a page. See [Top navigation bar buttons](/docs/top-navigation-bar-buttons#add-a-custom-button-and-badge).
+  </Accordion>
+
+  <Accordion title="Can I change the bar's color at runtime?" id="can-i-change-the-bars-color-at-runtime">
+    Yes. Call `median.navigation.setTopNavBarColor()` from your website to change the bar's background color and, optionally, its title and button colors, including in dark mode. Your app must use navigation instances. See [Change navigation at runtime](/docs/navigation-runtime-api).
+  </Accordion>
+
+  <Accordion title="Can I add a search box?" id="can-i-add-a-search-box">
+    Yes. Add a native search button that opens a search form in the top navigation bar and sends what users type to your website's search URL. See [Add a search button](/docs/top-navigation-bar-buttons#add-a-search-button).
+  </Accordion>
+
+  <Accordion title="Can I show different logos on different pages?" id="can-i-show-different-logos-on-different-pages">
+    Yes. Set the logo in an instance's **Top Navbar** or **Sidebar** settings instead of **Global Theme**, and it only shows on that instance's pages. See [Native navigation instances](/docs/navigation-instances).
+  </Accordion>
+
+  <Accordion title="Can I use a different logo in dark mode?" id="can-i-use-a-different-logo-in-dark-mode">
+    Yes, for the top navigation bar on iOS and Android, and for the sidebar on iOS. Upload a dark mode image next to the light mode one. On Android, the sidebar uses your app icon. See [Add title for all pages](#add-title-for-all-pages-global-theme).
+  </Accordion>
+
+  <Accordion title="Why does my top navigation bar still show the page title?" id="why-does-my-top-navigation-bar-still-show-the-page-title">
+    Check that **Default Display** is set to **Image** in the **Top Navbar** settings, in **Global Theme** or in the instance for that page. See [Add title for all pages](#add-title-for-all-pages-global-theme).
+  </Accordion>
 </AccordionGroup>

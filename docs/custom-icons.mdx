@@ -7,7 +7,7 @@ searchable: true
 
 Median includes a large library of built-in icons, but many apps need icons that match their own brand or represent app-specific features. With **Custom Icons**, you can upload your own SVG files and use them anywhere native navigation icons are supported, including the bottom tab bar, top navigation bar, sidebar menu, and contextual navigation toolbar.
 
-Custom icons are packaged into an icon font using [Fontello](https://fontello.com), an integrated tool that opens directly inside App Studio. Once imported, your icons appear alongside the built-in icon sets in the icon picker.
+Custom icons are packaged into an icon font using [Fontello](https://fontello.com), an integrated tool that opens directly inside Median App Studio. Once imported, your icons appear alongside the built-in icon sets in the icon picker.
 
 <Frame>
   <iframe
@@ -35,7 +35,7 @@ Make sure you have the following ready:
   images, so icons render in the color configured for each navigation component.
 </Tip>
 
-## Adding custom icons
+## Add custom icons
 
 The steps below use the bottom tab bar as the entry point, but once uploaded, your custom icons are available to every native navigation component.
 
@@ -44,10 +44,10 @@ The steps below use the bottom tab bar as the entry point, but once uploaded, yo
     Open [Median App Studio](https://median.co/app), select the app you'd like to edit, and click **Edit App**.
   </Step>
   <Step title="Go to Native Navigation">
-    In the Configuration Menu, click **Native Navigation**, then select **Bottom Tab Bar**.
+    Click **Native Navigation**, and open the instance whose bottom tab bar you want to change. Under **Components**, turn on **Bottom Navbar** if it's off.
   </Step>
-  <Step title="Open the Bottom Tab Bar Visual Editor">
-    Scroll to the **Bottom Tab Bar Visual Editor** section at the bottom of the page. If your app doesn't have a Bottom Tab Bar yet, click **Add Bottom Tab Bar**.
+  <Step title="Open the bottom tab bar in the Navigation Editor">
+    Click **Bottom Navbar** to edit it. See [Set up bottom tab bar](/docs/bottom-tab-bar#set-up-bottom-tab-bar).
   </Step>
   <Step title="Select the icon to replace">
     Click the tab whose icon you want to change, then click its icon in the pop-up window to open the icon picker.
@@ -70,12 +70,12 @@ The steps below use the bottom tab bar as the entry point, but once uploaded, yo
     <Warning>
       **Use these exact values**
 
-      If the font name, CSS prefix, or suffix setting differs from the values above, your custom icons will not display in your app.
+      If the font name, CSS prefix, or suffix setting differs from the values above, your custom icons won't display in your app.
     </Warning>
 
   </Step>
   <Step title="Select and export your icons">
-    Click each icon you want to include so that it is highlighted, then click **Export font**. Fontello closes and returns you to App Studio.
+    Click each icon you want to include so that it's highlighted, then click **Export font**. Fontello closes and returns you to App Studio.
   </Step>
   <Step title="Assign your custom icon">
     Your icons now appear under the **Custom** tab of the icon picker. Select the icon you want to use for the tab and save your changes.
@@ -89,28 +89,30 @@ The steps below use the bottom tab bar as the entry point, but once uploaded, yo
   your app in App Studio to see your custom icons on device.
 </Note>
 
-## Using custom icons in other components
+## Use custom icons in other components
 
 Once exported, your custom icon font is shared across your entire app configuration. Open the icon picker in any native navigation component, select **Custom**, and choose from your uploaded icons. You don't need to import the same icons again.
 
-## Updating or adding icons
+## Update or add icons
 
 To add more icons later, repeat the steps above and import the new SVG files in Fontello. Make sure your existing custom icons are still selected (highlighted) before clicking **Export font**. Only highlighted icons are included in the exported font, so any icon left unselected will be removed from your app.
 
 ## Troubleshooting
 
-### My custom icon doesn't appear in the app
+<AccordionGroup>
+  <Accordion title="My custom icon doesn't appear in the app" id="my-custom-icon-doesnt-appear-in-the-app">
+    Check that the font name is set to `custom-icons`, the CSS prefix is set to `icon-`, and **Add after icon name** is unchecked. Then confirm the icon was highlighted when you clicked **Export font**, and rebuild your app.
+  </Accordion>
 
-Check that the font name is set to `custom-icons`, the CSS prefix is set to `icon-`, and **Add after icon name** is unchecked. Then confirm the icon was highlighted when you clicked **Export font**, and rebuild your app.
+  <Accordion title="My icon appears blank, distorted, or as a solid shape" id="my-icon-appears-blank-distorted-or-as-a-solid-shape">
+    This usually means the SVG uses strokes, masks, or overlapping shapes that Fontello can't convert. Open the file in a vector editor, convert strokes to outlines, combine shapes into a single compound path, and import it again.
+  </Accordion>
 
-### My icon appears blank, distorted, or as a solid shape
+  <Accordion title="My icon shows the wrong color" id="my-icon-shows-the-wrong-color">
+    Icon fonts are single-color. Colors defined in the SVG are ignored, and the icon uses the color set for the navigation component in App Studio. Adjust the component's icon color settings instead.
+  </Accordion>
 
-This usually means the SVG uses strokes, masks, or overlapping shapes that Fontello can't convert. Open the file in a vector editor, convert strokes to outlines, combine shapes into a single compound path, and import it again.
-
-### My icon shows the wrong color
-
-Icon fonts are single-color. Colors defined in the SVG are ignored, and the icon uses the color set for the navigation component in App Studio. Adjust the component's icon color settings instead.
-
-### Previously uploaded icons disappeared
-
-Only icons that are highlighted at export are included in the font. Reopen Fontello, select all the icons you want to keep, and export again.
+  <Accordion title="Previously uploaded icons disappeared" id="previously-uploaded-icons-disappeared">
+    Only icons that are highlighted at export are included in the font. Reopen Fontello, select all the icons you want to keep, and export again.
+  </Accordion>
+</AccordionGroup>

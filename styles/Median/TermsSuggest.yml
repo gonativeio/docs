@@ -11,3 +11,4 @@ swap:
   'emulators?': simulator
   logout: sign-out
   'support plan': Support & Updates Plan
+  'visual editor': Navigation Editor

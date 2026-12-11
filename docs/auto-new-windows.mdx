@@ -8,11 +8,9 @@ searchable: true
 import { MedianLogo } from "/snippets/median-logo.jsx";
 import { AppetizeEmbed } from "/snippets/appetize-embed.jsx";
 
-Many widely used apps ranging from news apps to banking apps provide a hierarchical or multi-level navigation experience for users. This allows users to view specific page(s) and easily return to the same place on the prior page by way of a "\< Back" button in the top navigation bar.
+Auto new windows opens pages in a new window with a **Back** button in the top navigation bar, for multi-level navigation like many news and banking apps. You assign pages or groups of pages to levels with rules. A link to a higher-level page opens in a new window, and **Back** returns users to the same place on the lower-level page, even if they browsed elsewhere at the current level.
 
-For example, a news app may have various categories such as "Local News", "International", "Business", "Sports", "Lifestyle" defined as level 2. When a user clicks a category, they will see news articles in that category which they can open and browse. At any time they can press "\< Back" in the top nav bar to return to the front page.
-
-Median allows you to configure this user experience easily by assigning individual pages or groups of pages to a Level by creating rules. When clicking a link to a page that has been assigned a higher level, the link will open in a new window within the app. The top navigation bar will show a "\< Back" button on the left to allow easy navigation to the lower level page even if the user has navigated elsewhere in that current level. The top navigation bar will show the page name in the center but this can be changed using the [Dynamic Titles](/docs/dynamic-titles) configuration.
+For example, a news app could set its categories, such as "Sports" and "Business," as level 2. Users open a category, browse its articles, and tap **Back** to return to the front page. The top navigation bar shows the page name in the center, which you can change with [dynamic titles](/docs/top-navigation-bar#add-a-title-or-image).
 
 See below for an example.
 
@@ -20,18 +18,20 @@ See below for an example.
   <img src="/images/docs/83ec6e7f125aa0114a3a7d8352a7e16d84a69303bfb65c5dda3a530671680d25-autonewwindows.gif" alt="Tapping a link opens the page in a new window with a Back button in the top navigation bar" />
 </Frame>
 
+<div id="navigation-history" style={{ scrollMarginTop: "120px" }} />
+
 <Warning>
   **Navigation history**
 
-When a page that is assigned a higher level opens in a new window within your app, it will not have the navigation history of the prior page. This means functionality such as swipe gestures will only take the user back to the originally opened URL for that window.
+When a page that is assigned a higher level opens in a new window within your app, it won't have the navigation history of the prior page. This means functionality such as swipe gestures will only take the user back to the originally opened URL for that window.
 
 </Warning>
 
-## Defining a navigation hierarchy for auto new windows
+## Define a navigation hierarchy for auto new windows
 
-You may define the navigation hierarchy for your app at build time within your app configuration or alternatively at run time from your website via the JavaScript Bridge.
+You can define the navigation hierarchy for your app in Median App Studio, or at runtime from your website with the Median JavaScript Bridge.
 
-### App configuration
+To add rules in App Studio, go to **Link Handling** → **Auto New Windows**, and click **Add Rule**.
 
 Whenever a user navigates to a URL that matches a higher level rule, the page will load in a new window (Android Activity or iOS ViewController). Rules are prioritized top to bottom. If no match is found for a link, the link will open in the current level.
 
@@ -42,15 +42,17 @@ Auto new windows will load the new page in a new webview, and requires a full pa
 
 </Warning>
 
-### JavaScript Bridge
+## JavaScript Bridge
 
-Auto new windows can be set dynamically from your website using the Median JavaScript Bridge. A default auto new windows setting can be defined in App Studio that is then overwritten dynamically as required. Or alternatively, the configuration can be left blank in App Studio and the auto new windows configuration set by your website.
+### Set navigation levels
+
+You can also set auto new windows rules at runtime from your website with the JavaScript Bridge. Set default rules in Median App Studio and override them from your website as needed. Or leave them blank in App Studio and set all the rules from your website.
 
 To configure auto new windows settings, define your navigation levels structure as a JSON object and run the following command:
 
 <MedianLogo />
 <CodeGroup>
-  ```javascript JavaScript
+  ```javascript Set
   var autoNewWindowsRules = {
       active: true,
       persist: true,
@@ -63,9 +65,19 @@ To configure auto new windows settings, define your navigation levels structure 
       }]
   };
 
-  median.navigationLevels.set(autoNewWindowsRules);
+  if (typeof median !== 'undefined') {
+    median.navigationLevels.set(autoNewWindowsRules);
+  }
+  ```
+
+  ```javascript Revert
+  if (typeof median !== 'undefined') {
+    median.navigationLevels.set({persist: true});
+  }
   ```
 </CodeGroup>
+
+To go back to the rules set in App Studio, run the code in the **Revert** tab.
 
 **Parameters**
 
@@ -76,7 +88,7 @@ To configure auto new windows settings, define your navigation levels structure 
   Set to `true` to save the navigation levels for the next time the app launches. Otherwise, the changes only take effect for the current app session.
 </ParamField>
 <ParamField body="levels" type="object[]">
-  The rules, checked from top to bottom. Leave it out to go back to the rules built into your app, as shown below.
+  The rules, checked from top to bottom. Leave it out to go back to the rules set in App Studio, as shown in the **Revert** tab.
   <Expandable title="properties">
     <ParamField body="regex" type="string">
       Regular expression matched against the URL of the link.
@@ -87,15 +99,6 @@ To configure auto new windows settings, define your navigation levels structure 
   </Expandable>
 </ParamField>
 
-To revert to the appConfig.json definition built into your app, run the following command:
-
-<MedianLogo />
-<CodeGroup>
-  ```javascript JavaScript
-  median.navigationLevels.set({persist: true});
-  ```
-</CodeGroup>
-
 ## Auto new windows demo app
 
 <AppetizeEmbed
@@ -103,48 +106,62 @@ To revert to the appConfig.json definition built into your app, run the followin
   androidEmbedCode="zvtbs3zw6iij3c7miqit5mlmlu"
 />
 
-<CodeGroup>
-  ```json Auto new windows configuration
-  /* Auto new windows configuration */
-  [
-    {
-      "regex": "https://median.dev/auto-new-windows/index.html/?",
-      "level": 1
-    },
-    {
-      "regex": "https://median.dev/auto-new-windows/contact.html/?",
-      "level": 2
-    },
-    {
-      "regex": "https://median.dev/auto-new-windows/about.html/?",
-      "level": 3
-    }
-  ]
-  ```
+Here's the JavaScript Bridge code the demo uses.
 
+<CodeGroup>
 ```javascript Set auto new windows
 /* Set auto new windows */
-median.navigationLevels.set({
-  active: true,
-  levels: [{
-    regex: "https://median.dev/auto-new-windows/index.html/?",
-    level: 1
-  }, {
-    regex: "https://median.dev/auto-new-windows/contact.html/?",
-    level: 1
-  }, {
-    regex: "https://median.dev/auto-new-windows/about.html/?",
-    level: 2
-  }],
-  persist:true
-});
+if (typeof median !== 'undefined') {
+  median.navigationLevels.set({
+    active: true,
+    levels: [{
+      regex: "https://median.dev/auto-new-windows/index.html/?",
+      level: 1
+    }, {
+      regex: "https://median.dev/auto-new-windows/contact.html/?",
+      level: 1
+    }, {
+      regex: "https://median.dev/auto-new-windows/about.html/?",
+      level: 2
+    }],
+    persist:true
+  });
+}
 ```
 
 ```javascript Revert auto new windows
 /* Revert auto new windows */
-if (navigator.userAgent.indexOf('median') > -1) {
+if (typeof median !== 'undefined') {
   median.navigationLevels.set({ persist: true });
 }
 ```
 
 </CodeGroup>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="How is this different from New windows?" id="how-is-this-different-from-new-windows">
+    New windows controls pages your website opens with `window.open()`. Auto new windows opens pages in a new window automatically, based on your level rules, and adds a **Back** button. See [New windows](/docs/new-windows).
+  </Accordion>
+
+  <Accordion title="What happens when a link doesn't match any rule?" id="what-happens-when-a-link-doesnt-match-any-rule">
+    It opens in the current window, at the current level. Rules are checked from top to bottom, and the first match wins. See [Define a navigation hierarchy](#define-a-navigation-hierarchy-for-auto-new-windows).
+  </Accordion>
+
+  <Accordion title="Why does swiping back go to the first page of the window?" id="why-does-swiping-back-go-to-the-first-page-of-the-window">
+    Each new window starts its own history, so back gestures only return to the page the window first opened. To go back to the previous level, tap **Back** in the top navigation bar. See [Navigation history](#navigation-history).
+  </Accordion>
+
+  <Accordion title="Why don't pages in my single-page app open in new windows?" id="why-dont-pages-in-my-single-page-app-open-in-new-windows">
+    Auto new windows needs a full page load. If your site changes pages with AJAX or client-side routing, force a full load, for example by setting `window.location.href`. See [Define a navigation hierarchy](#define-a-navigation-hierarchy-for-auto-new-windows).
+  </Accordion>
+
+  <Accordion title="Can I change the rules from my website?" id="can-i-change-the-rules-from-my-website">
+    Yes. Call `median.navigationLevels.set()` with your levels. To go back to the rules built into your app, call it with only `persist: true`. See [JavaScript Bridge](#javascript-bridge).
+  </Accordion>
+
+  <Accordion title="Can opening many windows slow down my app?" id="can-opening-many-windows-slow-down-my-app">
+    It can, especially on older devices. Set a maximum number of open windows. When it's reached, the oldest window closes first, and the main window always stays open. See [Maximum windows](/docs/maximum-windows).
+  </Accordion>
+</AccordionGroup>
