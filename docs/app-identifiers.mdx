@@ -1,57 +1,144 @@
 ---
 title: "App identifiers"
-description: "Set your iOS bundle ID, Android package name, and Android version name before you publish your app."
-keywords: ["bundle ID", "package name", "app identifiers", "iOS", "Android"]
+description: "Set your iOS bundle ID, Android package name, and version numbers, and learn where they appear and when you can change them."
+keywords: ["bundle ID", "package name", "application ID", "version name", "app identifiers", "iOS", "Android"]
 searchable: true
 ---
 
-Before publishing your app, you must set a **Bundle ID for iOS** and a **Package Name for Android**. These identifiers register your app with the Apple App Store and Google Play Store, respectively.
+Every app needs two kinds of identifier before you publish it:
 
-<Info>
-  **Note**
+- **An app ID** that tells the stores and devices which app this is: the **bundle ID** on iOS and the **package name** on Android.
+- **A version number** that tells the stores, and your users, which release this is.
 
-For licensed apps, you can update these identifiers any time **before your app is published**. Your license is attached to both identifiers, so contact Median Support to update them on your license. See [Licenses](/docs/licenses) for details.
+Set both in **Median App Studio** before your first build. The app ID is the hard one to change later, so choose it carefully.
 
-</Info>
+<Warning>
+**Choose your app IDs before you publish**
+ 
+You can't change your bundle ID or package name after your app is published, so review them before your first release.
+ 
+- **Free apps** can't change their app IDs.
+- **Licensed apps** can change their app IDs any time before publishing. Your license is attached to both IDs, so contact Median Support to update them on your license. See [Licenses](/docs/licenses).
+</Warning>
+
+<Frame caption="App Identifiers">
+  <img
+    src="/images/docs/docs/app-identifiers/app-identifiers.png"
+    alt="App Identifiers section of the App Studio app configuration"
+  />
+</Frame>
+
+## At a glance
+
+|                         | iOS bundle ID                                             | Android package name                                         |
+| ----------------------- | --------------------------------------------------------- | ------------------------------------------------------------ |
+| Example                 | `com.example.app`                                         | `com.example.app`                                            |
+| Visible to users        | No                                                        | Yes, in your Google Play URL                                 |
+| Appears in store URL    | No. App Store URLs use a numeric Apple ID.                | Yes: `play.google.com/store/apps/details?id=com.example.app` |
+| Change before publishing | Yes                                                      | Yes                                                          |
+| Change after publishing | No                                                        | No                                                           |
+
+## Choose your app IDs
+
+Apple and Google both recommend reverse domain notation: your domain backwards, followed by the app name. If your website is `example.com`, use `com.example.app`.
+
+You can use the same value on both platforms, and most teams do. It keeps support, analytics, and deep linking setup simpler.
+
+<Tip>
+**Don't use `com.example`**
+
+Google Play rejects package names that start with `com.example`. Always use a domain you own.
+</Tip>
 
 ## iOS bundle ID
 
-The iOS Bundle ID uniquely identifies your app within the Apple ecosystem. Although it is not visible to end users, it must match the provisioning profiles and certificates configured in your Apple Developer account.
+The bundle ID identifies your app across Apple's platforms. Users never see it, but it must match the App ID, provisioning profiles, and certificates in your Apple Developer account.
 
-Apple recommends using reverse domain name notation for your Bundle ID. For example:
+**Requirements**
 
-If your website is `example.com`, your Bundle ID could be: `com.example.app`
+- Unique across all apps in the Apple ecosystem.
+- Letters, numbers, hyphens, and dots only.
+- Must match the App ID registered in your Apple Developer account. See [Configure signing for your app](/docs/configure-signing-for-your-app).
 
-**Key requirements for bundle ID**
+**Where it appears**
 
-- It must be unique across all apps in the Apple ecosystem.
-- Follow reverse domain notation to ensure organization and clarity.
+Your App Store URL doesn't include the bundle ID. Apple assigns a numeric **Apple ID** when you create the app in App Store Connect, and the URL uses that number, for example `https://apps.apple.com/app/id1234567890`. That's why you can rename your app on the App Store without breaking existing links.
+
+**Changing it**
+
+You can change the bundle ID until you upload your first build to App Store Connect. After that, Apple locks it to that app record. To use a different bundle ID, you need to create a new app in App Store Connect.
 
 ## Android package name
 
-The Android Package Name uniquely identifies your app on the Google Play Store. Unlike the Bundle ID, the Package Name is visible to users through your app’s Google Play Store URL.
+The package name, also called the application ID, identifies your app on Android devices and on Google Play. Unlike the bundle ID, users can see it.
 
-<Info>
- **Important**
+**Requirements**
 
-Once your app is published, the Package Name cannot be changed.
+- At least two segments separated by dots, for example `com.example`.
+- Each segment starts with a letter.
+- Letters, numbers, and underscores only (`[a-zA-Z0-9_]`). No hyphens.
+- Unique on Google Play. Once any app uses a package name, no other app can, even if the original is deleted.
 
-</Info>
+### Where your package name appears
 
-Google recommends following reverse domain name notation as well. For example:
+Google Play builds your store URL from your package name:
 
-If your website is `example.com`, your Package Name could be: `com.example.app`
+```text Store URL
+https://play.google.com/store/apps/details?id=com.example.app
+```
 
-**Package name requirements**
+The same value appears in:
 
-- Must contain at least two segments (separated by one or more dots).
-- Each segment must start with a letter.
-- Only letters, numbers, and underscores are allowed (\[a-zA-Z0-9\_]).
+- Links that open the Play Store app directly: `market://details?id=com.example.app`.
+- Your [Android App Links](/docs/deep-linking) configuration (`assetlinks.json`).
+- Firebase, Google Sign-In, and other services you register your app with.
+- Device settings, under **Apps → [your app] → App info**.
+
+Renaming your app on Google Play changes the listing title only. The URL keeps the package name, so choose one you're happy for users to see.
+
+### Changing your package name
+ 
+You can't change the package name of an app that's already on Google Play. Google treats a build with a different package name as a separate app, with its own listing, URL, installs, and reviews. Existing users don't move to it automatically.
+
+## Version numbers
+
+Each platform uses two version values: one that users see and one that the store uses internally to order your releases.
+
+| Value           | iOS                                      | Android                  | Visible to users |
+| --------------- | ---------------------------------------- | ------------------------ | ---------------- |
+| Version name    | Version (`CFBundleShortVersionString`)   | Version name (`versionName`) | Yes          |
+| Build number    | Build (`CFBundleVersion`)                | Version code (`versionCode`) | No           |
 
 ### Android version name
 
-Your app's Android Version Name will be visible to users when they view your app on Google Play. The Version Name must be formatted as x.y or x.y.z (e.g., 1.7 or 2.14.3) and must be incremented each time an update is published to Google Play. We recommend setting the first version number for your app to be 1.0.0 or 1.0, and then incrementing thereafter.
+Users see your version name on Google Play. Open your listing, tap **About this app**, and it's shown as **Version**, alongside **Updated on**, **Requires Android**, and **Released on**.
 
-<Frame caption="Example Android version name">
-  <img src="/images/docs/81b3a44-androidVersionNameExample.png" alt="Example Android version name shown on a Google Play listing" />
+<Frame caption="The version name in a Google Play listing's About this app section">
+  <img src="/images/docs/docs/app-identifiers/android-version.png" alt="Google Play About this app section showing the app version" />
 </Frame>
+
+**Format rules**
+
+- Use `x.y` or `x.y.z`, for example `1.7` or `2.14.3`.
+- Start at `1.0` or `1.0.0`.
+- Increase it every time you publish an update to Google Play.
+
+Semantic versioning works well: bump the last number for fixes (`1.0.1`), the middle number for new features (`1.1.0`), and the first number for major changes (`2.0.0`).
+
+### iOS version
+
+Users see your iOS version on the App Store under **Version History**. Use the same `x.y.z` format and increase it with each release. Keeping your iOS and Android version names in step makes support easier: users can tell you one version number, whatever their device.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Google Play says the package name already exists" id="package-name-exists">
+    Another app, possibly one in your own Play Console account, already uses this package name. Check **All apps** in Google Play Console. If you find it, upload your build to that app. Otherwise, choose a new package name in App Studio and rebuild.
+  </Accordion>
+  <Accordion title="Google Play rejects my upload because the version code is too low" id="version-code-used">
+    Each upload needs a higher version code than the last one. Increase your version name in App Studio and rebuild.
+  </Accordion>
+  <Accordion title="App Store Connect doesn't show my bundle ID" id="bundle-id-missing">
+    Register the bundle ID as an App ID in your Apple Developer account first. It then appears in the list when you create your app in App Store Connect.
+  </Accordion>
+</AccordionGroup>
