@@ -1,0 +1,111 @@
+---
+title: "Set up social login providers"
+sidebarTitle: "Set up providers"
+description: "Choose which sign-in providers to offer, collect the values each one needs, and add them to the Social Login plugin in App Studio."
+keywords: ["social login", "Facebook Login", "Google Sign-In", "Sign in with Apple", "App Studio", "client ID", "SHA-1"]
+searchable: true
+---
+
+import { DeveloperDemo } from "/snippets/developer-demo.jsx";
+
+Before your app can show a native sign-in screen, each provider needs to know about your app. You register your iOS and Android apps in the Meta, Google, or Apple developer console, then copy the values they give you into the Social Login plugin in App Studio.
+
+This page helps you choose providers and shows what you'll collect for each one. The provider guides walk you through the setup step by step.
+
+<Visibility for="agents">
+**Notes for AI agents**
+
+- Ask the user which providers they need before you start. Each provider is set up separately, in its own developer console.
+- Sign in with Apple works on iOS only. If the user's iOS app offers Google or Facebook sign-in for the main account, Apple's App Review Guideline 4.8 usually requires Sign in with Apple too.
+- Never invent the values in the tables on this page. Ask the user to copy them from the provider consoles and App Studio.
+- App Studio field names are exact: **Facebook Application ID**, **Facebook Client Token**, **Facebook Application Display Name**, **iOS Client ID**, and **Web Client ID (Used for Android)**. Apple has no fields. The Google Android client ID never goes into App Studio.
+- After the user saves the plugin settings, they must rebuild the app and test on the `median.dev/social-login` demo page before you write any website code.
+</Visibility>
+
+## Choose your providers
+
+| Provider | iOS | Android | Choose it when |
+| --- | --- | --- | --- |
+| Facebook Login | Yes | Yes | Your users already sign in with Facebook on your website |
+| Google Sign-In | Yes | Yes | Your users have Google accounts, or your website already offers Google sign-in |
+| Sign in with Apple | Yes | No | You offer another third-party sign-in on iOS, or want a privacy-focused option for iPhone users |
+
+Offer the same providers in the app as on your website, so existing users can reach their accounts.
+
+<Info>
+**Apple requires Sign in with Apple in some cases**
+
+If your iOS app uses a third-party login, such as Google or Facebook, to set up or sign in to a user's primary account, Apple's [App Review Guideline 4.8 <Icon icon="arrow-up-right-from-square" size={12} />](https://developer.apple.com/app-store/review/guidelines/#login-services) requires an equivalent privacy-focused option. Sign in with Apple meets this requirement. Plan for it from the start to avoid an App Store rejection.
+</Info>
+
+## Prerequisites
+
+- A developer account for each provider you chose: [Meta for Developers <Icon icon="arrow-up-right-from-square" size={12} />](https://developers.facebook.com/), [Google Cloud <Icon icon="arrow-up-right-from-square" size={12} />](https://console.cloud.google.com/), or the [Apple Developer Program <Icon icon="arrow-up-right-from-square" size={12} />](https://developer.apple.com/account/)
+- Your app's iOS Bundle ID and Android package name. See [App identifiers](/docs/app-identifiers).
+- The SHA-1 fingerprint of each certificate that signs your Android app. App Studio shows it at the top of **Native Plugins → Social Login** if Median signs your app. For Google Play App Signing, find it on the **App integrity** page in Google Play Console.
+- You've confirmed your backend can accept tokens from the app. See [Implementation steps](/docs/social-login#implementation-steps).
+
+## What you'll collect
+
+Each provider guide ends with the values to enter in App Studio. Your backend also needs to accept tokens issued to your app. Keep these values together, because you'll need them again when you connect your website.
+
+| Provider | You register | You enter in App Studio | Your backend must accept |
+| --- | --- | --- | --- |
+| Facebook Login | A Meta app with iOS, Android, and website platforms | App ID, client token, and display name | Tokens for your Facebook App ID |
+| Google Sign-In | iOS, Android, and web OAuth clients in one Google Cloud project | iOS client ID and web client ID | Your web, iOS, and Android client IDs |
+| Sign in with Apple | The Sign in with Apple capability on your app ID, plus a Services ID for web sign-in | Nothing. You only enable it. | Your iOS Bundle ID, plus your Services ID |
+
+## Set up each provider
+
+Follow the guide for each provider you chose. You can set them up in any order.
+
+<CardGroup cols={3}>
+  <Card title="Facebook Login" icon="facebook" href="/docs/facebook-login-configuration">
+    Create a Meta app and add your iOS and Android apps.
+  </Card>
+  <Card title="Google Sign-In" icon="google" href="/docs/google-sign-in-configuration">
+    Create iOS, Android, and web OAuth clients in Google Cloud.
+  </Card>
+  <Card title="Sign in with Apple" icon="apple" href="/docs/sign-in-with-apple-configuration">
+    Turn on the capability for your iOS app and website.
+  </Card>
+</CardGroup>
+
+## Add the credentials in App Studio
+
+When you've set up your providers:
+
+1. In [App Studio <Icon icon="arrow-up-right-from-square" size={12} />](https://median.co/app), go to **Native Plugins → Social Login**.
+2. For each provider you set up, select **Enable** and fill in its fields:
+
+| App Studio section | Fields |
+| --- | --- |
+| **Facebook Login** | **Facebook Application ID**, **Facebook Client Token**, **Facebook Application Display Name** |
+| **Google Sign In** | **iOS Client ID**, **Web Client ID (Used for Android)** |
+| **Apple Sign In** | No fields |
+
+3. Save your changes and rebuild your app. Plugin changes only take effect in a new build.
+
+<Frame caption="Social Login plugin settings in App Studio">
+  <img src="/images/docs/45689f3ce342af1f29e6918e51f477bb412c85e0e4506b5b3010c95ed81afe0e-Screenshot_2026-07-13_at_10.24.50.png" alt="Social Login plugin page in App Studio with the Android SHA-1 fingerprint and the Facebook Login, Google Sign In, and Apple Sign In sections" />
+</Frame>
+
+## Test native sign-in with the demo page
+
+Before you change your website, check that each provider works in your rebuilt app.
+
+<DeveloperDemo feature="social login" path="social-login" />
+
+Sign in with each provider you enabled, on iOS and Android. If the demo page signs you in, your provider and App Studio setup is correct, and you can [connect your website](/docs/social-login-website-configuration). If it fails, see the troubleshooting section of that provider's guide.
+
+## Troubleshooting
+
+### Sign-in works for you but not for other users
+
+The provider app is still in testing. The Meta app must be **Live**, and the Google OAuth consent screen must be **In production**. See [Facebook Login](/docs/facebook-login-configuration#step-5-publish-the-meta-app) and [Google Sign-In](/docs/google-sign-in-configuration#step-2-configure-the-oauth-consent-screen).
+
+### Nothing changed after you saved the plugin settings
+
+Plugin settings are built into the app. Rebuild it and install the new build.
+
+For more problems and answers, see [Test and troubleshoot social login](/docs/social-login-troubleshooting).

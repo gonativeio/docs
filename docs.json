@@ -332,12 +332,24 @@
                     "group": "Social login",
                     "root": "docs/social-login",
                     "pages": [
-                      "docs/facebook-login-configuration",
-                      "docs/google-sign-in-configuration",
-                      "docs/sign-in-with-apple-configuration",
-                      "docs/social-login-website-configuration",
-                      "docs/social-login-server-side-redirects",
-                      "docs/social-login-javascript-callbacks"
+                      {
+                        "group": "1. Set up providers",
+                        "root": "docs/social-login-providers",
+                        "pages": [
+                          "docs/facebook-login-configuration",
+                          "docs/google-sign-in-configuration",
+                          "docs/sign-in-with-apple-configuration"
+                        ]
+                      },
+                      {
+                        "group": "2. Connect your website",
+                        "root": "docs/social-login-website-configuration",
+                        "pages": [
+                          "docs/social-login-server-side-redirects",
+                          "docs/social-login-javascript-callbacks"
+                        ]
+                      },
+                      "docs/social-login-troubleshooting"
                     ]
                   }
                 ]
