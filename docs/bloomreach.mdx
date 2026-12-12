@@ -37,6 +37,8 @@ This guide covers Bloomreach Engagement project setup, Median App Studio configu
 
 - For Android push, plan Firebase Cloud Messaging (FCM) with `google-services.json` and Bloomreach; see [Android push notifications](#android-push-notifications).
 
+- For iOS, an App Group registered in the Apple Developer Portal; see [iOS App Group](#ios-app-group).
+
 - For deep linking, plan the domains for **Deep Link Domains** and host platform verification files; see [Deep linking setup](#deep-linking-setup).
 
 ## Implementation guide
@@ -84,6 +86,20 @@ Android devices receive Bloomreach Engagement push notifications through Firebas
 2. **Firebase Cloud Messaging integration in Bloomreach Engagement**: In the Bloomreach Engagement web app, add a Firebase Cloud Messaging integration under **Data & Assets → Integrations**, then enable it under **Project Settings → Channels → Push notifications**.
 
 For Bloomreach-side steps (projects, keys, and campaigns), use [Bloomreach’s documentation](https://documentation.bloomreach.com/).
+
+#### iOS App Group
+
+On iOS, the Bloomreach SDK shares push notification data between your app and its notification service extension through an App Group. Register the App Group `group.<bundleId>` in the Apple Developer Portal and assign it to both of these App IDs:
+
+- `<bundleId>`, for example `com.example.app`
+- `<bundleId>.BloomreachNotificationServiceExtension`
+
+<Warning>
+**App Groups must be set up manually in the Apple Developer Portal**
+
+Apple doesn't let Median create the App Group or assign it to your App IDs. iOS builds fail until it's set up. See [Building an iOS binary with App Groups entitlement](/docs/building-an-ios-binary-for-apps-using-app-groups-entitlements) for the steps.
+
+</Warning>
 
 ### Deep linking setup
 
