@@ -87,7 +87,8 @@ How you get updated provisioning profiles depends on the signing mode in **Build
 
 ## Troubleshooting
 
-### iOS build fails asking you to set up App Groups
+<AccordionGroup>
+<Accordion title="iOS build fails asking you to set up App Groups" id="ios-build-fails-asking-you-to-set-up-app-groups">
 
 With **Automatic (API)** signing, Median checks that its provisioning profiles include the App Group before it builds. The build error names the App Group and lists every App ID that doesn't have it yet. Check that:
 
@@ -96,9 +97,13 @@ With **Automatic (API)** signing, Median checks that its provisioning profiles i
 
 Then rebuild.
 
-### iOS build fails with "Provisioning profile doesn't support the App Group"
+</Accordion>
+<Accordion title="iOS build fails with “Provisioning profile doesn't support the App Group”" id="ios-build-fails-with-provisioning-profile-doesnt-support-the-app-group">
 
 With **Manual** signing, this means an uploaded provisioning profile was created before the App Group was assigned to its App ID. Regenerate the profile in the Apple Developer Portal, upload it again, and rebuild.
+
+</Accordion>
+</AccordionGroup>
 
 ## Related documentation
 
