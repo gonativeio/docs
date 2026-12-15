@@ -220,17 +220,47 @@ median.sendbird.notificationEnabled({'callback':  function})
 
 Sign in a user on the Sendbird application using `userId`. If the user doesn't sign out, they stay signed in on future app starts. If `userId` does not exist, a new user is registered.
 
+If your Sendbird application requires access tokens, pass the user's access token with `userId`. The app stores the token and uses it to reconnect on future app starts and when the user opens a push notification. `logout` and `disconnect` remove it.
+
+<Note>
+  **Access tokens need Sendbird plugin 2.1.0 or later.** Session tokens aren't supported. Your server issues access tokens with the [Sendbird Platform API](https://sendbird.com/docs/chat/platform-api/v3/user/creating-users/create-a-user).
+</Note>
+
 <MedianLogo />
 
 <CodeGroup>
 
-```javascript JavaScript
+```javascript User ID
 median.sendbird.setUserId("USER_ID");
+```
+
+```javascript Access token
+median.sendbird
+  .setUserId({ userId: "USER_ID", accessToken: "ACCESS_TOKEN" })
+  .then((result) => console.log(result));
 ```
 
 </CodeGroup>
 
-**Parameters:** `userId` (string).
+**Parameters**
+
+<ParamField body="userId" type="string" required>
+  The Sendbird user ID.
+</ParamField>
+
+<ParamField body="accessToken" type="string">
+  The user's Sendbird access token. Pass it when your Sendbird application requires access tokens. Calling `setUserId` without it removes any stored token.
+</ParamField>
+
+**Response**
+
+<ResponseField name="success" type="boolean">
+  `true` when the user is connected to Sendbird.
+</ResponseField>
+
+<ResponseField name="error" type="string">
+  The Sendbird error message when `success` is `false`.
+</ResponseField>
 
 #### Get user ID
 
