@@ -21,7 +21,7 @@ You can't change your bundle ID or package name after your app is published, so 
 - **Licensed apps** can change their app IDs any time before publishing. Your license is attached to both IDs, so contact Median Support to update them on your license. See [Licenses](/docs/licenses).
 </Warning>
 
-<Frame caption="App Identifiers">
+<Frame caption="App Studio – App Identifiers">
   <img
     src="/images/docs/docs/app-identifiers/app-identifiers.png"
     alt="App Identifiers section of the App Studio app configuration"
@@ -44,11 +44,11 @@ Apple and Google both recommend reverse domain notation: your domain backwards, 
 
 You can use the same value on both platforms, and most teams do. It keeps support, analytics, and deep linking setup simpler.
 
-<Tip>
-**Don't use `com.example`**
+<Warning>
+**Use your real domain**
 
-Google Play rejects package names that start with `com.example`. Always use a domain you own.
-</Tip>
+Google Play rejects package names that start with `com.example`.
+</Warning>
 
 ## iOS bundle ID
 
@@ -113,7 +113,7 @@ Each platform uses two version values: one that users see and one that the store
 
 Users see your version name on Google Play. Open your listing, tap **About this app**, and it's shown as **Version**, alongside **Updated on**, **Requires Android**, and **Released on**.
 
-<Frame caption="The version name in a Google Play listing's About this app section">
+<Frame caption="Google Play app listing – About this app">
   <img src="/images/docs/docs/app-identifiers/android-version.png" alt="Google Play About this app section showing the app version" />
 </Frame>
 
