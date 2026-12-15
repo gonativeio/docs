@@ -4,11 +4,14 @@ link: https://github.com/gonativeio/docs/blob/main/AGENTS.md#style
 level: warning
 scope: heading
 match: $sentence
-# Allow a capital letter after a colon, as in "Step 1: Create an instance"
+# Words after a colon must be capitalized, as in "Step 1: Create an instance".
+# A colon right after an exception (for example "Android:") isn't detected,
+# so reword those headings instead.
 indicators:
   - ':'
 # Proper nouns that keep their capitalization in headings.
 # Add a product or brand here when it's flagged by mistake.
+# Matching ignores case, so a listed term written in another case is flagged.
 exceptions:
   # Median
   - Median
@@ -16,8 +19,13 @@ exceptions:
   - JavaScript Bridge
   - Publishing Service
   - Global Theme
+  - Navigation Editor
   - Support & Updates Plan
   - Median for Enterprise
+  # Median plugins
+  - Health Bridge
+  - Share into App
+  - Social Share
   # Apple
   - Apple
   - Apple Developer
@@ -107,6 +115,7 @@ exceptions:
   - OAuth
   - CSS
   - API
+  - HTTP
   - SDK
   - SDKs
   - URL
