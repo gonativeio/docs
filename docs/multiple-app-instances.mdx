@@ -104,7 +104,7 @@ For more advanced access control options, such as configuring a secure proxy ser
 
 ### HTTP basic authentication
 
-If your pre-production site uses HTTP basic authentication, you can include the username and password in the **Website URL** on the **Overview** tab in App Studio. The app sends the credentials when it loads your site, so testers don't see a sign-in prompt.
+If your pre-production site uses HTTP basic authentication, you can include the username and password in the **Website URL** on the **Overview** tab in App Studio. The app uses them to sign in when it loads your site. Without them, the page may be blank.
 
 Add the credentials before the domain, in the format `https://username:password@domain`:
 
@@ -112,7 +112,7 @@ Add the credentials before the domain, in the format `https://username:password@
 https://qa-tester:s3cret%3F@staging.example.com
 ```
 
-If the username or password contains reserved characters, percent-encode them. Otherwise the URL is parsed incorrectly. For example, a `?` ends the URL's path and starts its query string.
+If the username or password contains reserved characters, percent-encode them. Otherwise your site may not load. For example, a `?` in the password makes the URL invalid unless you encode it.
 
 | Character | Encoded as |
 | --------- | ---------- |
@@ -127,6 +127,8 @@ If the username or password contains reserved characters, percent-encode them. O
 **Only use credentials in the website URL for pre-production apps**
 
 The username and password are saved in your app configuration and built into the app, where anyone who has the app can extract them. Use a dedicated test account, and change its password if a build is shared outside your team.
+
+If you import this app's **Overview** settings into a production app, remove the credentials from its **Website URL**.
 </Warning>
 
 ### CI/CD integration for automated builds
