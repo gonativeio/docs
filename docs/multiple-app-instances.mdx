@@ -102,6 +102,33 @@ If your pre-production environments have access control restrictions, you may ne
 
 For more advanced access control options, such as configuring a secure proxy server to handle network requests from our browser-based simulator devices, [get in touch with our team](https://median.co/contact?topic=Enterprise).
 
+### HTTP basic authentication
+
+If your pre-production site uses HTTP basic authentication, you can include the username and password in the **Website URL** on the **Overview** tab in App Studio. The app sends the credentials when it loads your site, so testers don't see a sign-in prompt.
+
+Add the credentials before the domain, in the format `https://username:password@domain`:
+
+```text Website URL
+https://qa-tester:s3cret%3F@staging.example.com
+```
+
+If the username or password contains reserved characters, percent-encode them. Otherwise the URL is parsed incorrectly. For example, a `?` ends the URL's path and starts its query string.
+
+| Character | Encoded as |
+| --------- | ---------- |
+| `?`       | `%3F`      |
+| `@`       | `%40`      |
+| `:`       | `%3A`      |
+| `/`       | `%2F`      |
+| `#`       | `%23`      |
+| `%`       | `%25`      |
+
+<Warning>
+**Only use credentials in the website URL for pre-production apps**
+
+The username and password are saved in your app configuration and built into the app, where anyone who has the app can extract them. Use a dedicated test account, and change its password if a build is shared outside your team.
+</Warning>
+
 ### CI/CD integration for automated builds
 
 Enterprise customers can request API access to automatically fetch app sources and binaries to power their CI/CD workflows. This automates deployment of new builds in pre-production environments and whitelabel use cases, which simplifies testing and release management.
