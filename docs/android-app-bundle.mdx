@@ -19,7 +19,7 @@ To optimize app size, Google introduced Dynamic Delivery, which allows Google Pl
 
 Android devices install apps packaged as APKs. APKs are signed by a release key to protect against unauthorized changes. When an app is updated, the device verifies that the new APK is signed by the same release key as the currently installed APK.
 
-Median signs each app with a randomly generated release key. If you need to create release builds from source code, please contact support to obtain your release key.
+Median signs each app with a randomly generated release key. If your app has a paid license and you need to create release builds from source code, contact Median Support to obtain your release key. On the Free plan, Median doesn't provide this keystore or its passwords. Instead, [sign your build with your own keystore](/docs/build-android-from-source#step-6-generate-a-signed-apk-or-app-bundle). If your app already uses Google Play App Signing, you can also [reset your upload key](#reset-a-lost-upload-key) through Google.
 
 For APKs, Google Play supports the traditional app signing by the developer (either you or Median), or app signing by Google. Developer-signed APKs are delivered untouched to user devices. If you opt for app signing by Google for a new app, Google internally generates a release key and resigns any uploaded APKs with their key. It is impossible to retrieve the release key from Google. The key that signs the APK you upload to Google becomes an "upload key", used by Google Play to verify that new updates are coming from the same developer.
 
@@ -27,7 +27,7 @@ App Bundles must be signed using Google Play App Signing.
 
 Developer signing has the advantage of being able to update an app outside of Google Play, as you are able to create an APK with the same signing key as the user's device. The downside is that you are completely responsible for managing the release key. If the key is lost, your app cannot be updated and you will need to create a new app with a new identifier and Google Play listing.
 
-Google Play App Signing passes the key management responsibility to Google. The key used to sign the uploaded APK or AAB is only used to verify uploads to Google Play. If the upload key is lost, it can be reset by contacting Google support. Google Play signing is required to support Dynamic Delivery and Android App Bundles.
+Google Play App Signing passes the key management responsibility to Google. The key used to sign the uploaded APK or AAB is only used to verify uploads to Google Play. If the upload key is lost, it can be reset by contacting Google support (see [Reset a lost upload key](#reset-a-lost-upload-key)). Google Play signing is required to support Dynamic Delivery and Android App Bundles.
 
 To summarize:
 
@@ -52,3 +52,7 @@ To summarize:
 Note that you may have opted into Google signing when initially creating your app on Google Play. If so, you can immediately start using Android App Bundles.
 
 For Google to start signing your apps that have already been published, Google needs your original keystore. It needs to be encrypted in a special format readable only by Google. Please contact Median Support with the manage link for your app to request assistance converting to Google signing. Additionally, best practice dictates your apps (whether APK or AAB) uploaded to Google Play after conversion should be signed with a new key, known as the "upload key". Median support will make this change for you and provide you with a certificate for your upload key, which you will also send to Google.
+
+## Reset a lost upload key
+
+If your app uses Google Play App Signing and you don't have its upload key, request an upload key reset in the Google Play Console. Follow Google's [instructions for resetting a lost or compromised upload key](https://support.google.com/googleplay/android-developer/answer/9842756#reset). After Google accepts the new key, sign your future updates with it.
