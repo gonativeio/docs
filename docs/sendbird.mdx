@@ -494,6 +494,18 @@ Use this checklist to ensure Sendbird is working correctly in your app:
   key (HTTP v1) is set in Sendbird (as described in this guide).
 </Accordion>
 
+<Accordion title="Sign-in fails with error 400302" id="sign-in-fails-with-error-400302">
+
+The error appears if the user's access token was not provided or is invalid. Once Sendbird issues a token for a user, [every sign-in needs it](https://sendbird.com/docs/chat/platform-api/v3/user/creating-users/create-a-user#2-access-token-vs-session-token). Get the user's access token from your server, or from the user's page in your Sendbird dashboard, and pass it with the user ID:
+
+```javascript
+median.sendbird.setUserId({ userId: "USER_ID", accessToken: "ACCESS_TOKEN" });
+```
+
+Access tokens need Sendbird plugin 2.1.0 or later, so rebuild your app if you're on an older version.
+
+</Accordion>
+
   <Accordion title="Android build or FCM issues" id="android-build-or-fcm-issues">
     Verify `google-services.json` is uploaded under **Build & Deploy** and that FCM is configured in Sendbird, not only in Firebase alone.
   </Accordion>
