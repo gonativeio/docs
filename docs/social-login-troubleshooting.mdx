@@ -1,0 +1,120 @@
+---
+title: "Test and troubleshoot social login"
+sidebarTitle: "3. Test and troubleshoot"
+description: "Test native social login before release, find the cause of common sign-in errors, and get answers to frequent Social Login questions."
+keywords: ["social login", "troubleshooting", "testing", "FAQ", "disallowed_useragent", "nonce", "Lovable", "Base44"]
+searchable: true
+---
+Use this page to test your Social Login setup before release and to find the cause when sign-in fails. Most problems come from one of three places: provider settings, your website code, or your backend's token checks.
+
+<Visibility for="agents">
+**Notes for AI agents**
+
+When a user reports that social login doesn't work:
+
+1. Ask which provider, which platform (iOS or Android), how the app was installed (local build, TestFlight, or Google Play), and what happens on the `median.dev/social-login` demo page.
+2. If the demo page fails, the cause is in the provider settings or App Studio. Use the troubleshooting section of that provider's page.
+3. If the demo page works, the cause is in the website code or backend. Ask for console output from Safari Web Inspector or Chrome remote debugging, and for the backend's error message.
+4. Check token audiences and nonce settings before you suggest code changes. They cause most backend rejections.
+5. Don't tell the user that enabling the plugin alone will fix sign-in. The website and backend need changes.
+</Visibility>
+
+## Find where the problem is
+
+Load the demo page at `median.dev/social-login` in your app and sign in with the provider that fails. The result tells you where to look:
+
+| Demo page result | Where the problem is | Where to look |
+| --- | --- | --- |
+| Sign-in fails or the native screen doesn't open | Provider settings or App Studio | The provider's guide: [Facebook](/docs/facebook-login-configuration#troubleshooting), [Google](/docs/google-sign-in-configuration#troubleshooting), [Apple](/docs/sign-in-with-apple-configuration#troubleshooting) |
+| Sign-in works on the demo page but not on your site | Your website code | [Connect your website](/docs/social-login-website-configuration#troubleshooting) |
+| A token comes back but the user isn't signed in | Your backend or auth service | [Common problems](#common-problems) on this page |
+
+To see console errors and responses from your own site, inspect the app with [Safari Web Inspector](/docs/ios-debugging) or [Chrome remote debugging](/docs/android-debugging).
+
+## Testing checklist
+
+Test on real devices with a rebuilt app after every change to the plugin settings.
+
+- [ ] The demo page signs in with every provider you enabled, on iOS and Android
+- [ ] Your site shows the app buttons in the app and the web buttons in browsers
+- [ ] The Apple button is hidden on Android
+- [ ] A new user can sign up, and their name and email are saved
+- [ ] An existing user signs in to the same account as on the website
+- [ ] Cancelling sign-in leaves the user on the sign-in page with no error loop
+- [ ] Signing out and in again shows the account picker
+- [ ] Sign-in works in a release build installed from TestFlight or a Google Play testing track
+- [ ] Facebook sign-in works on iOS with tracking allowed and with tracking declined
+- [ ] The Meta app is **Live** and the Google consent screen is **In production**
+
+## Common problems
+
+### Sign-in works on the website but fails in the app
+
+The app runs your site in a webview, where Google and Facebook block their web sign-in. Your site needs app-only buttons that call the JavaScript Bridge. 
+
+See [Connect your website](/docs/social-login-website-configuration).
+
+### A token comes back, but the user isn't signed in
+
+Your backend or auth service rejected the token. The usual causes:
+
+- **Wrong audience.** Tokens from the app are issued to your iOS and Android client IDs, or your iOS Bundle ID for Apple, not to your website's client ID. Add them to your backend's accepted audiences. See [Google](/docs/google-sign-in-configuration#step-5-allow-the-apps-client-ids-on-your-backend) and [Apple](/docs/sign-in-with-apple-configuration#step-4-accept-both-client-ids-on-your-backend).
+- **Nonce check.** See [Google Sign-In works, but Supabase returns a nonce error](#google-sign-in-works-but-supabase-returns-a-nonce-error).
+- **Session not kept.** Check that your session cookie or token is stored on the domain the app loads.
+
+### Google Sign-In works, but Supabase returns a nonce error
+
+On iOS, Google adds a nonce to the ID token, and the plugin doesn't return the raw nonce your backend would compare it with. In Supabase, go to **Authentication → Providers → Google** and turn on **Skip nonce checks**.
+
+Lovable's managed Supabase doesn't show this setting. Move your project to your own Supabase account first. See [Lovable](/docs/lovable).
+
+### Sign-in worked in testing but fails in the published app
+
+Builds from the App Store and Google Play can be signed differently from the builds you tested:
+
+- **Android:** Google Play re-signs your app with the app signing key. Add its SHA-1 to a Google Android OAuth client and its key hash to Facebook.
+- **Facebook:** the Meta app must be **Live**, or only people with a role on the app can sign in.
+- **Google:** the consent screen must be **In production**, or only test users can sign in.
+
+### Users get a new, empty account instead of their existing one
+
+Your backend matched users by a different identifier in the app than on the website. Match by the provider's stable user ID (`sub` for Google and Apple), and link accounts by verified email only if your security rules allow it. 
+
+Apple users who hide their email get a private relay address, so it won't match the email on their existing account.
+
+## Frequently asked questions
+
+<AccordionGroup>
+<Accordion title="Does enabling Social Login change the sign-in on my website?" id="does-enabling-social-login-change-the-sign-in-on-my-website">
+No. The plugin only adds native sign-in that your website can call through the JavaScript Bridge. Your website must show app-only buttons, and your backend must accept the tokens. Browser visitors keep using your current sign-in.
+</Accordion>
+<Accordion title="Can I use Social Login with Lovable, Base44, Bolt, or Replit?" id="can-i-use-social-login-with-lovable-base44-bolt-or-replit">
+Only if your platform lets you edit the sign-in page code, sign users in with a provider token, and change your auth provider's settings. Base44 doesn't currently allow custom sign-in pages that call the JavaScript Bridge. Lovable works if your project uses your own Supabase account. Check these limits before you set up any provider. See [Check your backend if you use an AI app builder](/docs/social-login#check-your-backend-if-you-use-an-ai-app-builder).
+</Accordion>
+<Accordion title="Do I need Sign in with Apple?" id="do-i-need-sign-in-with-apple">
+If your iOS app offers Google or Facebook sign-in for the user's main account, Apple's App Review Guideline 4.8 usually requires an equivalent privacy-focused option, and Sign in with Apple meets it. 
+
+See [Apple's guidelines <Icon icon="arrow-up-right-from-square" size={12} />](https://developer.apple.com/app-store/review/guidelines/#login-services).
+</Accordion>
+<Accordion title="Can I use Sign in with Apple on Android?" id="can-i-use-sign-in-with-apple-on-android">
+Not through the Social Login plugin. It supports Sign in with Apple on iOS only. Hide the Apple button in your Android app.
+</Accordion>
+<Accordion title="Should I use server-side redirects or JavaScript callbacks?" id="should-i-use-server-side-redirects-or-javascript-callbacks">
+Use server-side redirects if your server sets session cookies. Use JavaScript callbacks if your page or an auth SDK such as Supabase or Firebase creates the session. 
+
+See [Connect your website](/docs/social-login-website-configuration#step-3-choose-how-your-website-receives-the-token).
+</Accordion>
+<Accordion title="Why do I need three Google OAuth clients?" id="why-do-i-need-three-google-oauth-clients">
+iOS uses the iOS client, Android identifies your app through the Android client's package name and SHA-1, and the Android SDK and your backend use the web client. App Studio needs only the iOS and web client IDs. 
+
+See [Google Sign-In configuration](/docs/google-sign-in-configuration#which-oauth-clients-you-need).
+</Accordion>
+<Accordion title="Where do I find my Bundle ID and package name?" id="where-do-i-find-my-bundle-id-and-package-name">
+For apps in development, see [App identifiers](/docs/app-identifiers) in App Studio. For a published app, call [`median.deviceInfo()`](/docs/device-info) and read the `appId` key.
+</Accordion>
+<Accordion title="Can Median set up Social Login for me?" id="can-median-set-up-social-login-for-me">
+Median can't access your provider accounts or backend, so the setup on those sides is yours. 
+
+If you're stuck after following these guides, [contact Median support](/docs/support) with the provider, platform, the result on the demo page, and any console errors.
+</Accordion>
+</AccordionGroup>

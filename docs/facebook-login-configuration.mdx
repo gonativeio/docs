@@ -1,102 +1,102 @@
 ---
 title: "Facebook Login configuration"
-description: "Create and configure a Meta app for Facebook Login on iOS and Android, then add its credentials to the Social Login plugin in App Studio."
-keywords: ["Facebook Login", "Meta for Developers", "social login", "app ID", "client token"]
+sidebarTitle: "Facebook Login"
+description: "Create a Meta app for Facebook Login, add your iOS and Android apps, and enter the credentials in the Social Login plugin in App Studio."
+keywords: ["Facebook Login", "Meta for Developers", "social login", "app ID", "client token", "key hash", "Limited Login"]
 searchable: true
 ---
 
-This guide walks you through creating and configuring a Facebook app to enable Facebook Login. You'll configure settings in Meta's Developer Portal and gather the credentials needed for Median App Studio.
+Set up a Meta app so the Social Login plugin can show the native Facebook Login screen on iOS and Android. You'll create the app in Meta for Developers, register your iOS and Android apps, and copy three values into App Studio.
 
-## Before you begin
+<Info>
+**Facebook Login on iOS depends on App Tracking Transparency**
 
-Make sure you have:
+If a user doesn't allow tracking through [App Tracking Transparency](/docs/apple-att), Facebook uses Limited Login. Limited Login returns a signed token (JWT) instead of an access token, and that token can't call the Graph API. Your backend must handle both. See [Facebook Limited Login on iOS](#facebook-limited-login-on-ios).
+</Info>
 
-* A [Facebook Developer account](https://developers.facebook.com/)
-* Your app's **iOS Bundle ID** (example: `co.median.ios.soclogin`)
-* Your app's **Android Package Name** (example: `co.median.android.soclogin`)
-* Your app's **Android Key Hash** (available from [`median.deviceInfo()`](/docs/device-info#example-deviceinfo-payload) or from the Social Login plugin page in App Studio)
-* An Admin or Developer role in your Facebook account
-* A verified Business in Meta Business Manager
+<Visibility for="agents">
+**Notes for AI agents**
 
-## Step 1: Create your Facebook app
+- App Studio needs three values: **Facebook Application ID**, **Facebook Client Token**, and **Facebook Application Display Name**. Ask the user for them. Don't invent them.
+- Facebook needs a Base64 key hash, not a SHA-1 fingerprint. Convert a SHA-1 with `echo <SHA1 without colons> | xxd -r -p | openssl base64`.
+- Builds installed from Google Play are signed with the Play app signing key. Its key hash must be registered, not only the upload key's.
+- The Android **Class Name** is always `co.median.android.MainActivity`.
+- "App not active" means the Meta app is in development mode. The user must add testers or switch it to **Live**.
+- On iOS, the response can be a Limited Login JWT (`authToken`, `limitedLogin: true`) instead of an `accessToken`. Backend code must handle both and must not call the Graph API with the JWT.
+</Visibility>
 
-### 1.1 Start a new app
+## Prerequisites
 
-1. Sign in to [Facebook Developers](https://developers.facebook.com/).
-2. Click **My Apps** → **Create App**.
+| You need | Where to find it |
+| --- | --- |
+| A Meta for Developers account with the Admin or Developer role on the app | [Meta for Developers <Icon icon="arrow-up-right-from-square" size={12} />](https://developers.facebook.com/) |
+| A verified business in Meta Business Manager, to publish the app | Meta Business Manager |
+| iOS Bundle ID, for example `co.median.ios.soclogin` | [App identifiers](/docs/app-identifiers) |
+| Android package name, for example `co.median.android.soclogin` | [App identifiers](/docs/app-identifiers) |
+| Android key hash | [Step 4](#step-4-add-your-ios-android-and-website-platforms) shows how to create it from your SHA-1 fingerprint |
+| Your website domain and redirect URL, if you use server-side redirects | Your website |
 
-<Frame caption="Click 'Create App'">
-  <img alt="Create App button on the My Apps page in Meta for Developers" src="/images/docs/6d59778c0c579873d8246e9caa9db44e351d4e2d32a5debe48a3e18cef8dbd13-1.png" />
-</Frame>
+## Implementation guide
 
-3. Select **Authenticate and request data from users with Facebook Login**.
-4. Click **Next**.
+### Step 1: Create your Meta app
 
-### 1.2 Add app details
+1. Sign in to [Meta for Developers <Icon icon="arrow-up-right-from-square" size={12} />](https://developers.facebook.com/) and go to **My Apps → Create App**.
 
-1. **App Name**: Enter a user-friendly name (shown to users during sign-in)
-2. **App Contact Email**: Enter a valid contact email
-3. Click **Create App**.
+   <Frame caption="Create App in Meta for Developers">
+     <img alt="Create App button on the My Apps page in Meta for Developers" src="/images/docs/6d59778c0c579873d8246e9caa9db44e351d4e2d32a5debe48a3e18cef8dbd13-1.png" />
+   </Frame>
 
-**Save your App ID and Display Name**: After creation, you'll see your **App ID** and **Display Name** in the top-left corner. Copy these values. You'll need them later for Median App Studio configuration.
+2. Select the use case **Authenticate and request data from users with Facebook Login**, then click **Next**.
+3. Enter an **App Name** and **App Contact Email**. Users see the app name on the sign-in screen.
+4. Click **Create App**.
+5. Copy the **App ID** and **Display Name** shown at the top left of the app dashboard. You'll enter both in App Studio.
 
-<Frame caption="Display Name (for example, 'Test App') and App ID (for example, 845xxxxxxxx5)">
+<Frame caption="Display name and App ID in the Meta app dashboard">
   <img alt="App ID and Display Name in the top-left corner of the Meta app dashboard" src="/images/docs/4c736eea6960a56d537c26f4a38ab8af5a03594dfcd9f18854aa192855d6c19d-image.png" />
 </Frame>
 
-## Step 2: Configure basic settings
+### Step 2: Configure Facebook Login settings
 
-### 2.1 Configure OAuth settings
+1. In the left sidebar, click **Use cases**.
+2. Next to **Authenticate and request data from users with Facebook Login**, click **Customize**, then open **Settings**.
+3. Turn on **Login with the JavaScript SDK** if your website also uses Facebook Login in the browser.
+4. In **Valid OAuth Redirect URIs**, add the URL your website uses for browser sign-in, for example `https://yourdomain.com/auth/facebook/callback`.
+5. In **Allowed Domains for the JavaScript SDK**, add your domain, for example `yourdomain.com`.
+6. Click **Save Changes**.
 
-1. In the left sidebar click on **Use cases**
-2. For **Authenticate and request data from users with Facebook Login**, click on **Customize**
-3. Go to the **Settings** section
-4. Enable **"Login with the JavaScript SDK"** (toggle on)
-5. Add your **Valid OAuth Redirect URIs**:
-   * Example: `https://yourdomain.com/auth/callback`
-6. Add your **Allowed Domains for the JavaScript SDK**:
-   * Example: `yourdomain.com`
-7. Click **Save Changes**.
-
-<Frame caption="Client OAuth Settings, JavaScript SDK, Redirect URLs & Domains">
+<Frame caption="Client OAuth settings, JavaScript SDK, redirect URIs, and domains">
   <img alt="Facebook Login settings with JavaScript SDK toggle, redirect URIs, and allowed domains" src="/images/docs/dac8a1cffeeb2cef4086c8300cef94ba2593ec935909ec809f02661ccbe602f5-image.png" />
 </Frame>
 
-### 2.2 Configure permissions
+Then add the permissions your app requests:
 
-1. In the left sidebar: **App Review** → **Permissions and Features**.
+1. Go to **App Review → Permissions and Features**.
+2. Add `public_profile` and `email`.
 
-2. Add
-
-   * `email` (required for user identification)
-   * `public_profile` (required for basic user info)
-
-<Frame caption="App Permission & Features">
+<Frame caption="Permissions and Features">
   <img alt="Permissions and Features list in App Review with email and public_profile" src="/images/docs/c54f1f217e16fa6427de8fc9694324965e8bf6eb2106d0bfac17ee574981670f-image.png" />
 </Frame>
 
-<Warning>
-  **App Review required**
+<Note>
+**Other permissions need App Review**
 
-  Some permissions require Facebook's approval before going live. [Learn about Facebook App Review](https://developers.facebook.com/docs/app-review).
-</Warning>
+`public_profile` and `email` are enough for sign-in. Any other permission, such as `user_birthday`, needs Meta's approval before it works for the public. See [Meta App Review <Icon icon="arrow-up-right-from-square" size={12} />](https://developers.facebook.com/docs/app-review).
+</Note>
 
-### 2.3 Get your client token
+### Step 3: Get the client token
 
-1. In the left sidebar: **Settings** → **Advanced**.
-2. Scroll to the **Security** section.
-3. Click **Show** next to **Client Token**.
-4. **Copy and save** this token. You'll need it for Median App Studio configuration.
+1. Go to **App settings → Advanced** and scroll to **Security**.
+2. Next to **Client Token**, click **Show** and copy the value.
 
-<Frame caption="Facebook Client Token">
+<Frame caption="Client token in Advanced settings">
   <img alt="Client Token field in the Security section of Advanced settings" src="/images/docs/2a138b81841f34538e5f916843d25932a641b670bb3e225ebf67c5516414e4b2-image.png" />
 </Frame>
 
-## Step 3: Add platform configurations
+### Step 3: Add platform configurations
 
 You need to configure **both iOS and Android** platforms (these are separate, parallel steps).
 
-### 3.1 iOS configuration
+#### 3.1 iOS configuration
 
 1. In left sidebar: **Settings** → **Basic**.
 2. Scroll to bottom → Click **"+ Add Platform"**.
@@ -129,7 +129,7 @@ You need to configure **both iOS and Android** platforms (these are separate, pa
   If you encounter saving issues, try: different browser, incognito mode, or VPN connection. You can skip the "iPhone Store ID" field during initial setup.
 </Warning>
 
-### 3.2 Android configuration
+#### 3.2 Android configuration
 
 1. In left sidebar: **Settings** → **Basic**.
 2. Scroll to bottom → Click **"+ Add Platform"**.
@@ -156,7 +156,7 @@ You need to configure **both iOS and Android** platforms (these are separate, pa
   <img alt="Android platform settings with Package Name, Class Name, and Key Hash fields" src="/images/docs/90f9aced132d1367aa9ff111a3574a44201bc4ee48eb8e4719efb5f7a0139d1f-Screenshot_2025-01-22_at_15.49.31.png" />
 </Frame>
 
-### 3.3 Google Play App Signing
+#### 3.3 Google Play App Signing
 
 1. Go to Google Play Console → **Release** → **Setup** → **App Integrity**.
 2. Copy your **SHA-1 certificate fingerprint**.
@@ -168,7 +168,7 @@ You need to configure **both iOS and Android** platforms (these are separate, pa
   ```
 </CodeGroup>
 
-### 3.4 Local debugging
+#### 3.4 Local debugging
 
 For a local development keystore:
 
@@ -195,19 +195,19 @@ If building debug variants, append `.debug` to your Package Name:
 
 Create separate Facebook platform configurations for production and debug builds.
 
-## Step 4: Review and publish your app
+### Step 4: Review and publish your Meta app
 
-Follow the prompts in the Meta for Developers dashboard to:
+While the Meta app is in development mode, only people with a role on the app can sign in. Before release, follow the prompts in the app dashboard to:
 
-1. Complete Facebook's Business verification
-2. Complete the App Review Submission
-3. Complete all requirements and publish the app.
+1. Complete business verification.
+2. Submit any permissions that need App Review.
+3. Switch the app to **Live**.
 
-<Frame caption="Meta for Developers dashboard">
+<Frame caption="Publishing steps in the Meta app dashboard">
   <img alt="Meta for Developers dashboard showing verification, App Review, and publishing steps" src="/images/docs/0cb396744c269986cf398dbfaa569b23a472798d1341f9c9fb89232b53f276af-image.png" />
 </Frame>
 
-## Step 5: Add credentials to Median App Studio
+### Step 5: Add credentials to Median App Studio
 
 Now that your Facebook app is configured, add these credentials to App Studio:
 
@@ -215,11 +215,11 @@ Now that your Facebook app is configured, add these credentials to App Studio:
 2. Navigate to: **Native Plugins** → **Social Login** → **Settings**.
 3. Enter your **Facebook Configuration**:
 
-| App Studio field   | Value from Facebook   | Where you found it                        |
-| ------------------ | --------------------- | ----------------------------------------- |
-| **Application ID** | Your App ID           | Dashboard top-left (Step 1.2)             |
-| **Client Token**   | Your Client Token     | Settings → Advanced → Security (Step 2.3) |
-| **Display Name**   | Your App Display Name | Dashboard top-left (Step 1.2)             |
+| App Studio field | Value | From |
+| --- | --- | --- |
+| **Facebook Application ID** | App ID | [Step 1](#step-1-create-the-meta-app) |
+| **Facebook Client Token** | Client token | [Step 3](#step-3-get-the-client-token) |
+| **Facebook Application Display Name** | Display name | [Step 1](#step-1-create-the-meta-app) |
 
 <Frame caption="Social Login plugin configuration">
   <img alt="Facebook settings in the Social Login plugin in App Studio" src="/images/docs/5d7581a9d4ab1cd62530b9a800a4592b84075e353ccf79a2c66273d6f5da48fc-Screenshot_2025-07-04_at_11.03.45.png" />
@@ -228,15 +228,15 @@ Now that your Facebook app is configured, add these credentials to App Studio:
 4. Click **Confirm** and **Save**.
 5. **Rebuild your app** for changes to take effect.
 
-## Step 6: Test your configuration
+### Step 6: Test your configuration
 
 Before going live:
 
-* [ ] Test sign-in in your development app
-* [ ] Verify token exchange works
-* [ ] Test with multiple Facebook accounts
-* [ ] Test on both iOS and Android devices
-* [ ] Verify that the user profile data is returned correctly
+- [ ] Test sign-in in your development app
+- [ ] Verify token exchange works
+- [ ] Test with multiple Facebook accounts
+- [ ] Test on both iOS and Android devices
+- [ ] Verify that the user profile data is returned correctly
 
 ## Important notes
 
@@ -250,14 +250,37 @@ On iOS, if users decline App Tracking Transparency (ATT) permission, Facebook au
 * Graph API endpoints are unavailable
 * Requires different token validation
 
-### App Tracking Transparency
+## Facebook Limited Login on iOS
 
-App Tracking Transparency permission is required to use standard Facebook Login on iOS. If users decline ATT, Limited Login is used automatically.
+On iOS, Facebook decides between two modes when the user signs in:
 
-**Implementation:**
+| Mode | When it's used | What your website receives |
+| --- | --- | --- |
+| Standard login | The user allowed tracking through App Tracking Transparency | An `accessToken` that can call the Graph API |
+| Limited Login | The user declined tracking, tracking isn't requested, or you set `forceLimitedLogin` | A signed JWT (`authToken` in callbacks, `accessToken` in redirects) that can't call the Graph API |
 
-1. Request ATT permission in your app.
-2. If the user allows, the standard Facebook Login opens.
-3. If the user declines, the Limited Login version opens automatically.
+To support both modes:
 
-You can also force Limited Login by setting `forceLimitedLogin: true` in your JavaScript Bridge call.
+1. Request tracking permission before sign-in if you want standard login. See [App Tracking Transparency](/docs/apple-att).
+2. On your backend, check the response. Validate a Limited Login JWT with [Meta's Limited Login token guide <Icon icon="arrow-up-right-from-square" size={12} />](https://developers.facebook.com/docs/facebook-login/limited-login/token/validating). Inspect a standard access token with [`debug_token` <Icon icon="arrow-up-right-from-square" size={12} />](https://developers.facebook.com/docs/graph-api/reference/debug_token).
+3. Read the user's name and email from the JWT claims in Limited Login instead of calling the Graph API.
+
+## Troubleshooting
+
+### "App not active" or "App not set up" when users sign in
+
+The Meta app is still in development mode, so only people with a role on the app can sign in. Add your testers under **App roles**, or publish the app as described in [Step 5](#step-5-publish-the-meta-app).
+
+### "Invalid key hash" on Android
+
+The key hash of the build you installed isn't registered in the Android platform settings. The error usually shows the hash it expected. Add that value to **Key Hashes**, or create the right hash as described in [Step 4](#step-4-add-your-ios-android-and-website-platforms). Builds from Google Play use the app signing key, not your upload key.
+
+### The Graph API rejects the token on iOS
+
+The user signed in with Limited Login, so the token is a JWT, not an access token. Validate it as a JWT and read the user details from its claims. See [Facebook Limited Login on iOS](#facebook-limited-login-on-ios).
+
+### The email is missing from the response
+
+The user's Facebook account may not have a confirmed email, or the user declined the email permission. Make sure `email` is in the `scope` you request, and let users enter an email if Facebook doesn't return one.
+
+For problems that affect every provider, see [Test and troubleshoot social login](/docs/social-login-troubleshooting).
