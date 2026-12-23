@@ -129,20 +129,23 @@ Enable or disable all event logging (including automatic app events). Logging is
 
 #### User management
 
-Set a custom user ID (for example, after sign-in when the user is no longer anonymous).
+Set a custom user ID (for example, after sign-in when the user is no longer anonymous). Pass `null` to remove the user ID (for example, on sign-out).
 
 <MedianLogo />
 <CodeGroup>
   ```javascript JavaScript
   median.firebaseAnalytics.event.setUser({ ID: STRING });
+
+  // Remove the user ID
+  median.firebaseAnalytics.event.setUser({ ID: null });
   ```
 </CodeGroup>
 
 **Parameters:**
 
-| Parameter | Type     | Required | Description                    |
-| --------- | -------- | -------- | ------------------------------ |
-| `ID`      | `string` | Yes      | Passed as `'ID'` on the object |
+| Parameter | Type             | Required | Description                                                   |
+| --------- | ---------------- | -------- | ------------------------------------------------------------- |
+| `ID`      | `string \| null` | Yes      | Passed as `'ID'` on the object. `null` removes the user ID.   |
 
 #### Set user property
 
