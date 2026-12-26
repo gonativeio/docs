@@ -29,7 +29,7 @@ This page covers the changes every website needs. The guide for your token metho
 - Guard every Bridge call with `typeof median !== "undefined"`, or `Median.isNativeApp()` with the npm package.
 - Hide the Apple app button when the user agent contains `Android`.
 - Use one token method for every provider: `redirectUri` for server-created sessions, `callback` for page or SDK-created sessions such as Supabase or Firebase.
-- On sign-out, end the backend session, then call `median.socialLogin.google.logout()` and `median.socialLogin.facebook.logout()`. Apple has no sign-out method.
+- On sign-out, end the backend session, then call `median.socialLogin.google.logout({})` and `median.socialLogin.facebook.logout({})`. Always pass `{}` or an object with a `callback`: calling them with no argument throws a `TypeError`. Apple has no sign-out method.
 - Turn off Google One Tap and other scripts that open web sign-in when the page runs in the app.
 </Visibility>
 
@@ -163,14 +163,15 @@ Test in a rebuilt app on a real device, not only in Median's Mobile Device Simul
 
 ## Troubleshooting
 
-### Nothing happens when the user taps an app button
-
+<AccordionGroup>
+<Accordion title="Nothing happens when the user taps an app button" id="nothing-happens-when-the-user-taps-an-app-button">
 - Open the page with [Safari Web Inspector](/docs/ios-debugging) or [Chrome remote debugging](/docs/android-debugging) and check the console for `median is not defined`. If you use a framework such as React, see [JavaScript Bridge](/docs/javascript-bridge#javascript-bridge-library).
 - If you set **Allowed URLs** for the JavaScript Bridge in App Studio, make sure your sign-in page matches. See [Restricting bridge access by URL](/docs/javascript-bridge#restricting-bridge-access-by-url).
 - Check that the provider is enabled in **Native Plugins → Social Login** and that you rebuilt the app afterward.
-
-### The app still shows the web sign-in page or a 403 error
-
+</Accordion>
+<Accordion title="The app still shows the web sign-in page or a 403 error" id="the-app-still-shows-the-web-sign-in-page-or-a-403-error">
 The page showed the browser button inside the app. Check that your app detection runs before the buttons render, and that no other script, such as the Google Identity Services one-tap prompt, opens a web sign-in in the app.
+</Accordion>
+</AccordionGroup>
 
 For more problems and answers, see [Test and troubleshoot social login](/docs/social-login-troubleshooting).

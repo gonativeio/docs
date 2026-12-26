@@ -14,8 +14,10 @@ If your page or an auth SDK such as Supabase creates the session, use [JavaScrip
 <Visibility for="agents">
 **Notes for AI agents**
 
-- The app loads `redirectUri` with a `GET` request. Parameter names are case-sensitive: `idToken`, `accessToken`, `userId`, `code`, `firstName`, `lastName`, `type`, `state`, and `error`.
-- Generate an endpoint that checks `state`, verifies the token with the provider, finds or creates the user by the provider's stable ID (`sub` for Google and Apple), sets the session cookie, and redirects to a page without the token in the URL.
+- The app loads `redirectUri` with a `GET` request. Parameter names are case-sensitive: `idToken`, `accessToken`, `authToken`, `limitedLogin`, `nonce`, `userId`, `userDetails`, `code`, `firstName`, `lastName`, `type`, `state`, and `error`.
+- For Facebook on iOS, set `forceLimitedLogin: true` unless `median.ios.attconsent.status()` returns `granted: true`. Otherwise, Facebook rejects the `accessToken`. With it, the endpoint gets a JWT in `authToken` instead.
+- For Google on Android, errors and some successful sign-ins go to `callback`, not `redirectUri`. Pass a `callback` that sends the response and `state` to the same endpoint, as in Step 2.
+- Generate an endpoint that checks `state` and verifies the token with the provider. It then finds or creates the user by the provider's stable ID (`sub` for Google and Apple), sets the session cookie, and redirects to a page without the token in the URL.
 - Accept all of the app's client IDs as audiences. See the table in Step 4.
 - Never log the full request URL on this endpoint, because it contains tokens.
 - If the user's backend is Supabase, Firebase, or another client-side SDK, use JavaScript callbacks instead.
@@ -33,7 +35,7 @@ If your page or an auth SDK such as Supabase creates the session, use [JavaScrip
   <div className="grid items-stretch gap-x-3 gap-y-1" style={{ gridTemplateColumns: "1fr auto 1fr" }}>
     <div className="flex h-full flex-col items-center justify-center gap-2 rounded-xl border-2 px-4 py-3 text-center" style={{ backgroundColor: "#B5DAFF", borderColor: "#1174D3", color: "#1A100B" }}>
       <span className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold" style={{ backgroundColor: "#1A100B", color: "#FFFFFF" }}>1</span>
-      <p className="font-semibold">Website calls the Bridge with `redirectUri`</p>
+      <p className="font-semibold">Website calls the Bridge with a redirect URI</p>
     </div>
     <div aria-hidden="true" />
     <div className="flex h-full flex-col items-center justify-center gap-2 rounded-xl border-2 px-4 py-3 text-center" style={{ backgroundColor: "#FFEFB4", borderColor: "#EFAC00", color: "#1A100B" }}>
@@ -57,11 +59,11 @@ If your page or an auth SDK such as Supabase creates the session, use [JavaScrip
 
     <div className="text-center text-xl" style={{ color: "#7D7A77" }} aria-hidden="true">↓</div>
     <div aria-hidden="true" />
-    <div className="text-center text-xl" style={{ color: "#7D7A77" }} asria-hidden="true">↑</div>
+    <div className="text-center text-xl" style={{ color: "#7D7A77" }} aria-hidden="true">↑</div>
 
     <div className="flex h-full flex-col items-center justify-center gap-2 rounded-xl border-2 px-4 py-3 text-center" style={{ backgroundColor: "#FEB9FF", borderColor: "#E93EE3", color: "#1A100B" }}>
       <span className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold" style={{ backgroundColor: "#1A100B", color: "#FFFFFF" }}>3</span>
-      <p className="font-semibold">App loads redirectUri with the token</p>
+      <p className="font-semibold">App loads the redirect URI with the token</p>
     </div>
     <div className="flex items-center justify-center text-xl" style={{ color: "#7D7A77" }} aria-hidden="true">→</div>
     <div className="flex h-full flex-col items-center justify-center gap-2 rounded-xl border-2 px-4 py-3 text-center" style={{ backgroundColor: "#FFEFB4", borderColor: "#EFAC00", color: "#1A100B" }}>
@@ -77,7 +79,7 @@ If your page or an auth SDK such as Supabase creates the session, use [JavaScrip
   </div>
 </div>
 
-## Implementation Guide
+## Implementation guide
 
 ### Step 1: Create the redirect endpoint
 
@@ -100,42 +102,75 @@ Call the JavaScript Bridge from your app-only button and pass your endpoint as `
 <CodeGroup>
 
 ```javascript Google
+const redirectUri = "https://yourdomain.com/auth/google/native";
+const state = "random-value-from-your-server";
+
 median.socialLogin.google.login({
-  redirectUri: "https://yourdomain.com/auth/google/native",
-  state: "random-value-from-your-server",
+  redirectUri,
+  state,
+  // On Android, some results come here instead of redirectUri
+  callback: (response) => {
+    const params = new URLSearchParams({ ...response, state });
+    window.location.href = `${redirectUri}?${params}`;
+  },
 });
 ```
 
 ```javascript Facebook
-median.socialLogin.facebook.login({
-  redirectUri: "https://yourdomain.com/auth/facebook/native",
-  scope: "public_profile,email",
-  state: "random-value-from-your-server",
-});
+async function signInWithFacebook() {
+  let forceLimitedLogin = false;
+
+  // Only the iOS app has this function
+  if (median.ios?.attconsent) {
+    const tracking = await median.ios.attconsent.status();
+    forceLimitedLogin = !tracking.granted;
+  }
+
+  median.socialLogin.facebook.login({
+    redirectUri: "https://yourdomain.com/auth/facebook/native",
+    scope: "public_profile,email",
+    state: "random-value-from-your-server",
+    forceLimitedLogin: forceLimitedLogin,
+  });
+}
 ```
 
 ```javascript Apple
 median.socialLogin.apple.login({
   redirectUri: "https://yourdomain.com/auth/apple/native",
-  scope: "name email",
+  scope: "full_name,email",
   state: "random-value-from-your-server",
 });
 ```
 
 </CodeGroup>
 
+<Warning>
+**Facebook on iOS depends on the tracking permission**
+
+If the user hasn't allowed tracking, the example turns on Limited Login, and your endpoint gets an `authToken` instead of an `accessToken`. Without this check, Facebook rejects the token. See [Facebook Limited Login on iOS](/docs/facebook-login-configuration#facebook-limited-login-on-ios).
+</Warning>
+
 **Parameters**
 
 <ParamField body="redirectUri" type="string" required>
-  The HTTPS URL of your endpoint. The app loads it after sign-in, with the token or error added as URL parameters.
+  The HTTPS URL of your endpoint. The app loads it after sign-in, with the token or error added as URL parameters. On Android, some Google results go to `callback` instead.
+</ParamField>
+
+<ParamField body="callback" type="function">
+  Google on Android only. Receives an object with `type` and either `idToken` or `error` when the app doesn't load `redirectUri`. It doesn't include `state`, so add it yourself when you send the result to your endpoint.
 </ParamField>
 
 <ParamField body="scope" type="string">
-  Facebook and Apple only. The user data to request. For Facebook, use a comma-separated list of [permissions <Icon icon="arrow-up-right-from-square" size={12} />](https://developers.facebook.com/docs/permissions), such as `public_profile,email`. For Apple, use `name email`.
+  Facebook and Apple only. The user data to request. For Facebook, use a comma-separated list of [permissions <Icon icon="arrow-up-right-from-square" size={12} />](https://developers.facebook.com/docs/permissions), such as `public_profile,email`. For Apple, use `full_name,email`. Apple's web sign-in uses `name email` instead, which doesn't work here.
 </ParamField>
 
 <ParamField body="state" type="string">
   A random value your server creates for each sign-in attempt. It comes back unchanged, so your endpoint can reject requests it didn't start and prevent cross-site request forgery.
+</ParamField>
+
+<ParamField body="forceLimitedLogin" type="boolean">
+  Facebook on iOS only. Set to `true` to use Limited Login and get an `authToken`. Set it whenever the user hasn't allowed tracking. Defaults to `false`.
 </ParamField>
 
 ### Step 3: Read the parameters
@@ -144,10 +179,11 @@ The app adds these parameters to your `redirectUri`:
 
 | Provider | Result | Parameters |
 | --- | --- | --- |
-| Facebook Login | Success | `accessToken`, `userId`, `type=facebook`, `state` |
+| Facebook Login | Success | `accessToken`, `userId`, `type=facebook`, `state`. On Android, also `userDetails` and `limitedLogin=false`. |
+| Facebook Login with `forceLimitedLogin` on iOS | Success | `authToken`, `limitedLogin=true`, `nonce`, `type=facebook`, `state` |
 | Facebook Login | Error | `error`, `type=facebook` |
 | Google Sign-In | Success | `idToken`, `type=google`, `state` |
-| Google Sign-In | Error | `error`, `type=google` |
+| Google Sign-In on iOS | Error | `error`, `type=google` |
 | Sign in with Apple | Success | `idToken`, `code`, `firstName`, `lastName`, `type=apple`, `state` |
 | Sign in with Apple | Error | `error`, `type=apple` |
 
@@ -160,7 +196,9 @@ https://yourdomain.com/auth/google/native?idToken=eyJhbGciOi...&type=google&stat
 Provider details to handle:
 
 - **Apple** sends `firstName` and `lastName` only the first time a user signs in. Save them then. Read the email from the ID token.
-- **Facebook on iOS** sends a JWT in `accessToken` when the user signs in with Limited Login. It can't call the Graph API. See [Facebook Limited Login on iOS](/docs/facebook-login-configuration#facebook-limited-login-on-ios).
+- **Google on Android** doesn't load `redirectUri` when sign-in fails. On Android 15 and later, it also doesn't load it when the user closes the first Google prompt and signs in on the second. Both results go to `callback`, so send them to your endpoint as in [Step 2](#step-2-start-sign-in-with-a-redirect-uri).
+- **Facebook on Android** also sends `userDetails`, a URL-encoded JSON string with the user's ID and name.
+- **Facebook on iOS** sends a signed JWT in `authToken` when you set `forceLimitedLogin`. It can't call the Graph API, and there's no `userId`, so read the user ID from the `sub` claim after you verify the token. If you don't set `forceLimitedLogin` and the user hasn't allowed tracking, Facebook rejects the `accessToken`. See [Facebook Limited Login on iOS](/docs/facebook-login-configuration#facebook-limited-login-on-ios).
 
 ### Step 4: Verify the token
 
@@ -170,7 +208,7 @@ Verify each token with the provider's official method before you sign the user i
 | --- | --- | --- |
 | Google | [Verify the Google ID token <Icon icon="arrow-up-right-from-square" size={12} />](https://developers.google.com/identity/gsi/web/guides/verify-google-id-token) | Your web, iOS, and Android client IDs |
 | Apple | [Verify the identity token <Icon icon="arrow-up-right-from-square" size={12} />](https://developer.apple.com/documentation/signinwithapple/authenticating-users-with-sign-in-with-apple) | Your iOS Bundle ID, plus your Services ID for web sign-in |
-| Facebook | [`debug_token` <Icon icon="arrow-up-right-from-square" size={12} />](https://developers.facebook.com/docs/graph-api/reference/debug_token) for access tokens, or [Limited Login validation <Icon icon="arrow-up-right-from-square" size={12} />](https://developers.facebook.com/docs/facebook-login/limited-login/token/validating) for JWTs | Your Facebook App ID |
+| Facebook | [`debug_token` <Icon icon="arrow-up-right-from-square" size={12} />](https://developers.facebook.com/docs/graph-api/reference/debug_token) for `accessToken`, or [Limited Login validation <Icon icon="arrow-up-right-from-square" size={12} />](https://developers.facebook.com/docs/facebook-login/limited-login/token/validating) for `authToken` | Your Facebook App ID |
 
 This Node.js example uses Express and Google's `google-auth-library` package:
 
@@ -206,27 +244,30 @@ app.get("/auth/google/native", async (req, res) => {
 });
 ```
 
-Identify users by the provider's stable user ID: `sub` for Google and Apple, and the user ID for Facebook. Emails can change, and Apple users can hide theirs.
+Identify users by the provider's stable user ID: `sub` for Google, Apple, and a Facebook `authToken`, and `userId` for a Facebook `accessToken`. Emails can change, and Apple users can hide theirs.
 
 ## Security checklist
 
-[ ] Use HTTPS for every `redirectUri`.
-[ ] Create a new `state` value for each attempt and check it on your endpoint.
-[ ] Don't log full request URLs on the redirect endpoint, because they contain tokens.
-[ ] Redirect right after you create the session, so the token leaves the address bar.
+- [ ] Use HTTPS for every `redirectUri`.
+- [ ] Create a new `state` value for each attempt and check it on your endpoint.
+- [ ] Don't log full request URLs on the redirect endpoint, because they contain tokens.
+- [ ] Redirect right after you create the session, so the token leaves the address bar.
 
 ## Troubleshooting
 
-### The redirect endpoint never loads
-
+<AccordionGroup>
+<Accordion title="The redirect endpoint never loads" id="the-redirect-endpoint-never-loads">
 Check that `redirectUri` is an absolute HTTPS URL and that your site's link handling in App Studio keeps that URL in the app. If the URL opens in an external browser, the session cookie is set there instead of in the app.
-
-### The user is signed in, then signed out again on the next page
-
+</Accordion>
+<Accordion title="The user is signed in, then signed out again on the next page" id="the-user-is-signed-in-then-signed-out-again-on-the-next-page">
 The session cookie isn't kept by the app's webview. Set the cookie on the same domain your site uses, with `Secure` and `SameSite=Lax`, and redirect within that domain.
-
-### The token is rejected with an audience error
-
+</Accordion>
+<Accordion title="The token is rejected with an audience error" id="the-token-is-rejected-with-an-audience-error">
 Your backend accepts only your website's client ID. Add the app's client IDs as shown in [Step 4](#step-4-verify-the-token).
+</Accordion>
+<Accordion title="Facebook rejects the accessToken from iOS" id="facebook-rejects-the-accesstoken-from-ios">
+The user hasn't allowed tracking, or the app never asked. Set `forceLimitedLogin` for these users and verify the `authToken` you get instead. See [Facebook Limited Login on iOS](/docs/facebook-login-configuration#facebook-limited-login-on-ios).
+</Accordion>
+</AccordionGroup>
 
 For more problems and answers, see [Test and troubleshoot social login](/docs/social-login-troubleshooting).

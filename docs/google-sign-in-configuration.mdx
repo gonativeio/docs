@@ -6,7 +6,7 @@ keywords: ["Google Sign-In", "OAuth", "Google Cloud", "client ID", "SHA-1", "soc
 searchable: true
 ---
 
-Set up a Google Cloud project so the Social Login plugin can show the native Google account picker on iOS and Android. You'll create three OAuth clients, then copy two client IDs into App Studio.
+Set up a Google Cloud project to add a native Google account picker on iOS and Android apps. You'll create three OAuth clients, then copy two client IDs into App Studio.
 
 <Info>
 **Why the app needs native Google Sign-In**
@@ -22,7 +22,7 @@ Google blocks OAuth sign-in in embedded webviews. If your website's Google butto
 - Each Android OAuth client holds one package name and SHA-1 pair. Create one per signing certificate: Median or Google Play app signing, upload key, and debug keystore.
 - `No credentials available` on Android usually means a SHA-1 or package name mismatch, or the wrong Web Client ID in App Studio.
 - When you write backend verification, pass all three client IDs as accepted audiences.
-- With Supabase, list all client IDs under the Google provider and turn on **Skip nonce checks**. Lovable's managed Supabase can't change this setting.
+- With Supabase, list all client IDs under the Google provider. Then turn on **Skip nonce checks**, or send your own `nonce` (needs plugin 1.7.8 or later on iOS). Lovable's managed Supabase can't change this setting.
 - `Error 403: disallowed_useragent` means web Google sign-in ran inside the app. Fix the website code, not the Google Cloud settings.
 </Visibility>
 
@@ -43,7 +43,7 @@ Google Sign-In uses three OAuth clients. You enter only two of them in App Studi
 | A Google Cloud account with permission to edit the project | [Google Cloud Console <Icon icon="arrow-up-right-from-square" size={12} />](https://console.cloud.google.com/) |
 | iOS Bundle ID, for example `co.median.ios.soclogin` | [App identifiers](/docs/app-identifiers) |
 | Android package name, for example `co.median.android.soclogin` | [App identifiers](/docs/app-identifiers) |
-| SHA-1 fingerprint of each Android signing certificate | [Step 3](#step-3-create-the-oauth-clients) lists where to find each one |
+| SHA-1 fingerprint of each Android signing certificate | [Android client](#android-client) in Step 3 lists where to find each one |
 
 ## Implementation guide
 
@@ -209,13 +209,13 @@ Now that your Google Cloud OAuth clients are configured, add these credentials t
 
 | App Studio field  | Value from Google Cloud | Where you found it               |
 | ----------------- | ----------------------- | -------------------------------- |
-| **iOS Client ID** | Your iOS Client ID      | Credentials dashboard (Step 3, iOS client) |
-| **Web Client ID** | Your Web Client ID      | Credentials dashboard (Step 3, Web client) |
+| **iOS Client ID** | Your iOS Client ID      | Credentials dashboard ([Step 3, iOS client](#ios-client)) |
+| **Web Client ID** | Your Web Client ID      | Credentials dashboard ([Step 3, Web client](#web-client)) |
 
 <Info>
   **Multiple Android clients**
 
-  If you created multiple Android OAuth clients (production and debug), use your **production** Android Client ID in App Studio.
+  Don't enter any Android Client ID in App Studio, even if you created more than one. Google matches each Android client to your app by its package name and SHA-1 fingerprint.
 </Info>
 
 4. Click **Confirm** and **Save**.
@@ -225,37 +225,52 @@ Now that your Google Cloud OAuth clients are configured, add these credentials t
   <img alt="Google Sign-In settings in the Social Login plugin in App Studio" src="/images/docs/45689f3ce342af1f29e6918e51f477bb412c85e0e4506b5b3010c95ed81afe0e-Screenshot_2026-07-13_at_10.24.50.png" />
 </Frame>
 
+### Step 6: Accept all your client IDs on your backend
+
+Each token has an audience: the client ID it was issued to. Your backend must accept the audience of every platform you support, not only your website's.
+
+| Where the user signs in | Audience of the token |
+| --- | --- |
+| iOS app | Your iOS Client ID |
+| Android app | Your Web Client ID |
+| Website | Your Web Client ID |
+
+- **Your own backend:** pass all your client IDs as accepted audiences when you [verify the token](/docs/social-login-server-side-redirects#step-4-verify-the-token).
+- **Supabase:** go to **Authentication → Providers → Google** and add your client IDs to **Client IDs**, separated by commas. Put the Web Client ID first. See [Supabase's Google guide <Icon icon="arrow-up-right-from-square" size={12} />](https://supabase.com/docs/guides/auth/social-login/auth-google).
+
 ## Troubleshooting
 
-### Google shows a `disallowed_useragent` error
-
+<AccordionGroup>
+<Accordion title="Google shows a disallowed_useragent error" id="google-shows-a-disallowed_useragent-error">
 Your website's web-based Google button ran inside the app. Google blocks this in webviews. Show a button that calls `median.socialLogin.google.login()` in the app instead. See [Connect your website](/docs/social-login-website-configuration).
-
-### The account picker doesn't open on Android ("No credentials available")
-
+</Accordion>
+<Accordion title="The account picker doesn't open on Android (&quot;No credentials available&quot;)" id="the-account-picker-doesnt-open-on-android-no-credentials-available">
 The Android debug log shows `No credentials available`, and nothing happens when the user taps the button. Check these causes in order:
 
 1. **SHA-1 or package name mismatch.** The installed build is signed with a certificate that has no matching Android OAuth client. Builds from Google Play use the app signing key, not your upload key. Create an Android client for the certificate you're testing with.
 2. **Wrong Web Client ID in App Studio.** The **Web Client ID (Used for Android)** field must hold the web client ID from the same project as the Android client.
 3. **No Google account on the device.** Sign in to a Google account on the test device, and check that Google sign-in prompts are allowed in [Google Account settings <Icon icon="arrow-up-right-from-square" size={12} />](https://myaccount.google.com/connections/settings).
 4. **Old Android Studio emulator image.** If it happens only in the Android Studio emulator, use a system image with API level 35 or higher.
-
-### "Access blocked" or only some users can sign in
-
+</Accordion>
+<Accordion title='"Access blocked" or only some users can sign in' id="access-blocked-or-only-some-users-can-sign-in">
 The OAuth consent screen is still set to **Testing**, so only listed test users can sign in. Set the publishing status to **In production**.
+</Accordion>
+<Accordion title="Sign-in succeeds in the app but Supabase rejects the token" id="sign-in-succeeds-in-the-app-but-supabase-rejects-the-token">
+The account picker works and a token comes back, but Supabase returns a nonce or ID token error. On iOS, Google adds its own nonce to the ID token if you don't send one, and Supabase has nothing to compare it with. Fix it in one of two ways:
 
-### Sign-in succeeds in the app but Supabase rejects the token
+- **Skip the check.** In Supabase, go to **Authentication → Providers → Google** and turn on **Skip nonce checks**.
+- **Send your own nonce.** Create a random value for each sign-in. Pass its SHA-256 hash as `nonce` to `median.socialLogin.google.login()`, and the original value as `nonce` to `signInWithIdToken`. On iOS, this needs Social Login plugin 1.7.8 or later. On Android 14 and earlier, sign-in can fall back to an older Google flow that leaves out your nonce, and Supabase then rejects the token.
 
-The account picker works and a token comes back, but Supabase returns a nonce or ID token error. On iOS, Google adds a nonce to the ID token, and the plugin doesn't return the raw nonce. In Supabase, go to **Authentication → Providers → Google**, turn on **Skip nonce checks**, and make sure all your client IDs are listed.
+Either way, make sure all your client IDs are listed. See [Step 6](#step-6-accept-all-your-client-ids-on-your-backend).
 
 Lovable's managed Supabase doesn't show this setting. Move the project to your own Supabase account first. See [Lovable](/docs/lovable).
-
-### Your backend rejects the token with an audience error
-
-The token was issued for the iOS or web client, but your backend accepts only one client ID. Add all your client IDs as accepted audiences, as described in [Step 5](#step-5-allow-the-apps-client-ids-on-your-backend).
+</Accordion>
+<Accordion title="Your backend rejects the token with an audience error" id="your-backend-rejects-the-token-with-an-audience-error">
+The token was issued for the iOS or web client, but your backend accepts only one client ID. Add all your client IDs as accepted audiences, as described in [Step 6](#step-6-accept-all-your-client-ids-on-your-backend).
+</Accordion>
+</AccordionGroup>
 
 For problems that affect every provider, see [Test and troubleshoot social login](/docs/social-login-troubleshooting).
-
 
 ## Frequently asked questions
 

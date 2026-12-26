@@ -6,7 +6,7 @@ keywords: ["Sign in with Apple", "Service ID", "Apple Developer", "social login"
 searchable: true
 ---
 
-Set up Sign in with Apple so the Social Login plugin can show Apple's native sign-in sheet on iOS. The app uses your iOS Bundle ID, so App Studio needs no credentials. A Services ID is only needed if your website also offers Sign in with Apple in the browser.
+Set up Sign in with Apple to add Apple's native sign-in sheet to your iOS app. The app uses your iOS Bundle ID. Add a Services ID if your website offers Sign in with Apple in the browser.
 
 <Info>
 **iOS only**
@@ -43,9 +43,53 @@ The Social Login plugin supports Sign in with Apple on iOS. On Android, hide the
 
 ## Implementation guide
 
-### Step 1: Register a new service ID
+### Step 1: Confirm Sign in with Apple capability
 
-#### 1.1 Access identifiers
+#### 1.1 Add capability
+
+For App Studio builds using the App Store Connect API workflow, Median can register the Bundle ID with the Sign in with Apple capability and generate the provisioning profiles used by your build. If you manually manage Apple identifiers/provisioning profiles or build from downloaded source, add the capability in Xcode:
+
+1. Open your project in Xcode.
+2. Select your app target.
+3. Click the **Signing & Capabilities** tab.
+4. Click **+ Capability**.
+5. Search for and add **Sign in with Apple**.
+
+   <Frame caption="Xcode - Add the Sign in with Apple capability">
+     <img src="/images/docs/a1d0cc2-Sign-in_WIth_Apple_Capability.png" alt="Xcode Capabilities list with Sign in with Apple selected" />
+   </Frame>
+
+<Warning>
+  **Required for iOS**
+
+  Failing to include the Sign in with Apple capability will result in Error Code 1000: `Error Domain=com.apple.AuthenticationServices.AuthorizationError Code=1000 "(null)"`
+</Warning>
+
+### Step 2: Enable the plugin in Median App Studio
+
+Sign in with Apple requires minimal configuration in Median App Studio.
+
+1. Sign in to [Median App Studio <Icon icon="arrow-up-right-from-square" size={12} />](https://median.co/app).
+2. Navigate to: **Native Plugins** → **Social Login** → **Settings**.
+3. **Enable Sign in with Apple**.
+
+   **Configuration:**
+
+   * **No additional parameters required**
+   * Sign in with Apple uses your app's **Bundle ID** automatically
+
+4. Click **Confirm** and **Save**.
+5. **Rebuild your app** for the changes to take effect.
+
+### Step 3: Set up web sign-in (optional)
+
+<Info>
+**Only for websites that offer Sign in with Apple in the browser**
+
+Native sign-in in your app doesn't use a Services ID. If you only need Sign in with Apple in the app, skip to [Step 4](#step-4-accept-both-client-ids-on-your-backend).
+</Info>
+
+#### 3.1 Access identifiers
 
 1. Sign in to your [Apple Developer account <Icon icon="arrow-up-right-from-square" size={12} />](https://developer.apple.com/account/).
 2. Click **Certificates, Identifiers & Profiles**.
@@ -54,7 +98,7 @@ The Social Login plugin supports Sign in with Apple on iOS. On Android, hide the
      <img src="/images/docs/60c229c-Certificates_Identifiers_and_Profiles.png" alt="Apple Developer Program overview with the Certificates, Identifiers & Profiles card highlighted" />
    </Frame>
 
-#### 1.2 Create new identifier
+#### 3.2 Create new identifier
 
 1. In the left navigation, click **Identifiers**.
 2. Click the **+** button to create a new identifier.
@@ -70,9 +114,7 @@ The Social Login plugin supports Sign in with Apple on iOS. On Android, hide the
      <img src="/images/docs/5dbcf75-Select_Service_IDs.png" alt="Register a new identifier page with Services IDs selected and the Continue button highlighted" />
    </Frame>
 
-### Step 2: Configure service ID
-
-#### 2.1 Add service ID details
+#### 3.3 Add service ID details
 
 1. **Description**: Add a user-friendly description of your app.
 2. **Identifier**: Enter your app identifier (this will be your **Client ID**).
@@ -86,9 +128,7 @@ The Social Login plugin supports Sign in with Apple on iOS. On Android, hide the
 
 **Save your Identifier.** This is your **Client ID** for Sign in with Apple (though no additional parameters are required in Median App Studio, as it uses your Bundle ID automatically).
 
-### Step 3: Configure web authentication
-
-#### 3.1 Select your service ID
+#### 3.4 Select your service ID
 
 1. In the Identifiers list, click the **Service ID you just created**.
 
@@ -103,7 +143,7 @@ The Social Login plugin supports Sign in with Apple on iOS. On Android, hide the
      <img src="/images/docs/6b716d1-Sign_in_with_Apple_and_Configure.png" alt="Edit your Services ID Configuration page with the Sign in with Apple checkbox and Configure button highlighted" />
    </Frame>
 
-#### 3.2 Add domains and return URLs
+#### 3.5 Add domains and return URLs
 
 1. **Primary App ID**: Select your app's primary identifier from the dropdown.
 2. **Domains and Subdomains**: Add your website domains.
@@ -130,46 +170,21 @@ The Social Login plugin supports Sign in with Apple on iOS. On Android, hide the
 5. Click **Continue**.
 6. Click **Save**.
 
-### Step 4: Confirm Sign in with Apple capability
+### Step 4: Accept both client IDs on your backend
 
-#### 4.1 Add capability
+Your backend must accept a different audience for each place users sign in:
 
-For App Studio builds using the App Store Connect API workflow, Median can register the Bundle ID with the Sign in with Apple capability and generate the provisioning profiles used by your build. If you manually manage Apple identifiers/provisioning profiles or build from downloaded source, add the capability in Xcode:
+| Where the user signs in | Audience of the token |
+| --- | --- |
+| iOS app | Your iOS Bundle ID, for example `co.median.ios.soclogin` |
+| Website | Your Services ID, for example `co.median.ios.soclogin.signin` |
 
-1. Open your project in Xcode.
-2. Select your app target.
-3. Click the **Signing & Capabilities** tab.
-4. Click **+ Capability**.
-5. Search for and add **Sign in with Apple**.
+If you don't offer Sign in with Apple on your website, you only need the Bundle ID.
 
-   <Frame caption="Xcode - Add the Sign in with Apple capability">
-     <img src="/images/docs/a1d0cc2-Sign-in_WIth_Apple_Capability.png" alt="Xcode Capabilities list with Sign in with Apple selected" />
-   </Frame>
+- **Your own backend:** pass both values as accepted audiences when you [verify the token](/docs/social-login-server-side-redirects#step-4-verify-the-token).
+- **Supabase:** go to **Authentication → Providers → Apple** and add both values to **Client IDs**. Put the Services ID first. See [Supabase's Apple guide <Icon icon="arrow-up-right-from-square" size={12} />](https://supabase.com/docs/guides/auth/social-login/auth-apple).
 
-<Warning>
-  **Required for iOS**
-
-  Failing to include the Sign in with Apple capability will result in Error Code 1000: `Error Domain=com.apple.AuthenticationServices.AuthorizationError Code=1000 "(null)"`
-</Warning>
-
-### Step 5: Enable the plugin in Median App Studio
-
-Sign in with Apple requires minimal configuration in Median App Studio.
-
-1. Sign in to [Median App Studio <Icon icon="arrow-up-right-from-square" size={12} />](https://median.co/app).
-2. Navigate to: **Native Plugins** → **Social Login** → **Settings**.
-3. **Enable Sign in with Apple**.
-
-   **Configuration:**
-
-   * **No additional parameters required**
-   * Sign in with Apple uses your app's **Bundle ID** automatically
-   * The Service ID you created is for web authentication only
-
-4. Click **Confirm** and **Save**.
-5. **Rebuild your app** for the changes to take effect.
-
-### Step 6: Testing first sign-in again
+### Step 5: Testing first sign-in again
 
 To test the first sign-in again, remove your app from the test Apple Account:
 
@@ -178,3 +193,22 @@ To test the first sign-in again, remove your app from the test Apple Account:
 3. Select your app and choose **Stop using Sign in with Apple**.
 
 The next sign-in counts as a first sign-in and returns the full profile.
+
+## Troubleshooting
+
+<AccordionGroup>
+<Accordion title="Sign-in fails with error 1000" id="sign-in-fails-with-error-1000">
+The build doesn't have the Sign in with Apple capability, or its provisioning profile doesn't include it. Check [Step 1](#step-1-confirm-sign-in-with-apple-capability), then rebuild your app.
+</Accordion>
+<Accordion title="Sign-in returns error 1001" id="sign-in-returns-error-1001">
+The user closed the Apple sign-in sheet. Keep them on your sign-in page and let them try again.
+</Accordion>
+<Accordion title="Your backend rejects the token with an audience error" id="your-backend-rejects-the-token-with-an-audience-error">
+Tokens from the app are issued to your iOS Bundle ID, but your backend accepts only the Services ID. Accept both, as described in [Step 4](#step-4-accept-both-client-ids-on-your-backend).
+</Accordion>
+<Accordion title="The user's name is missing" id="the-users-name-is-missing">
+Apple sends `firstName` and `lastName` only the first time a user signs in to your app. Save them then. To test the first sign-in again, see [Step 5](#step-5-testing-first-sign-in-again).
+</Accordion>
+</AccordionGroup>
+
+For problems that affect every provider, see [Test and troubleshoot social login](/docs/social-login-troubleshooting).

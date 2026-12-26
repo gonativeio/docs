@@ -22,11 +22,11 @@ Don't sign a user in based only on data you decode in the browser. Send the toke
 **Notes for AI agents**
 
 - Pass a function as `callback`, not a function name string. In React and other frameworks, make sure the function is still in scope when it runs.
-- With the npm package (`median-js-bridge`), you can `await Median.socialLogin.google.login()` without a callback. The promise rejects on error.
+- With the npm package (`median-js-bridge`), always pass a `callback` too. `Median.socialLogin.google.login()` returns `undefined` without one, so don't `await` it.
 - Every response has `type` (`google`, `facebook`, or `apple`). Check `error` first.
 - Send the token to a backend or auth SDK that verifies it. Don't create a session from decoded claims in the browser.
-- For Supabase, use `supabase.auth.signInWithIdToken({ provider: response.type, token: response.idToken })` for Google and Apple. Remind the user to turn on **Skip nonce checks** for Google and to list all client IDs.
-- For Facebook on iOS, use `authToken` when `limitedLogin` is `true`, and `accessToken` otherwise.
+- For Supabase, use `supabase.auth.signInWithIdToken({ provider: response.type, token: response.idToken })` for Google and Apple. Remind the user to list all client IDs, and to turn on **Skip nonce checks** for Google or send their own `nonce`.
+- For Facebook on iOS, set `forceLimitedLogin: true` unless the user allowed tracking. Otherwise, Facebook rejects the `accessToken`. Use `authToken` when `limitedLogin` is `true`, and `accessToken` otherwise.
 - Save Apple's `firstName` and `lastName` on the first sign-in. They're `null` afterward.
 </Visibility>
 
@@ -103,22 +103,39 @@ median.socialLogin.google.login({
 ```
 
 ```javascript Facebook
-median.socialLogin.facebook.login({
-  callback: handleSocialLogin,
-  scope: "public_profile,email",
-});
+async function signInWithFacebook() {
+  let forceLimitedLogin = false;
+
+  // Only the iOS app has this function
+  if (median.ios?.attconsent) {
+    const tracking = await median.ios.attconsent.status();
+    forceLimitedLogin = !tracking.granted;
+  }
+
+  median.socialLogin.facebook.login({
+    callback: handleSocialLogin,
+    scope: "public_profile,email",
+    forceLimitedLogin: forceLimitedLogin,
+  });
+}
 ```
 
 ```javascript Apple
 median.socialLogin.apple.login({
   callback: handleSocialLogin,
-  scope: "name email",
+  scope: "full_name,email",
 });
 ```
 
 </CodeGroup>
 
-If you use the [npm package](/docs/npm-package), you can leave out `callback` and await the result instead. The promise rejects when the result contains an error.
+<Warning>
+**Facebook on iOS depends on the tracking permission**
+
+If the user hasn't allowed tracking, the example turns on Limited Login, and you get an `authToken` instead of an `accessToken`. Without this check, Facebook rejects the token. See [Facebook Limited Login on iOS](/docs/facebook-login-configuration#facebook-limited-login-on-ios).
+</Warning>
+
+If you use the [npm package](/docs/npm-package), pass a `callback` the same way. Without one, `login()` returns `undefined`, so you can't `await` the result.
 
 <MedianLogo />
 
@@ -127,14 +144,9 @@ If you use the [npm package](/docs/npm-package), you can leave out `callback` an
 ```javascript JavaScript
 import Median from "median-js-bridge";
 
-async function signInWithGoogle() {
-  try {
-    const result = await Median.socialLogin.google.login();
-    await sendTokenToBackend(result);
-  } catch (error) {
-    console.log("Google sign-in didn't complete", error);
-  }
-}
+Median.socialLogin.google.login({
+  callback: handleSocialLogin,
+});
 ```
 
 </CodeGroup>
@@ -142,23 +154,23 @@ async function signInWithGoogle() {
 **Parameters**
 
 <ParamField body="callback" type="function" required>
-  The function that runs after sign-in. It receives one object with the token or an error. Required unless you use the npm package's promise.
+  The function that runs after sign-in. It receives one object with the token or an error.
 </ParamField>
 
 <ParamField body="scope" type="string">
-  Facebook and Apple only. The user data to request. For Facebook, use a comma-separated list of [permissions <Icon icon="arrow-up-right-from-square" size={12} />](https://developers.facebook.com/docs/permissions), such as `public_profile,email`. For Apple, use `name email`.
+  Facebook and Apple only. The user data to request. For Facebook, use a comma-separated list of [permissions <Icon icon="arrow-up-right-from-square" size={12} />](https://developers.facebook.com/docs/permissions), such as `public_profile,email`. For Apple, use `full_name,email`. Apple's web sign-in uses `name email` instead, which doesn't work here.
 </ParamField>
 
 <ParamField body="state" type="string">
-  A value you create for each attempt. It's returned unchanged in the response, so you can match responses to requests.
+  A value you create for each attempt, so you can match responses to requests. It's returned only for Google on iOS and Facebook on Android.
 </ParamField>
 
 <ParamField body="forceLimitedLogin" type="boolean">
-  Facebook on iOS only. Set to `true` to always use Limited Login, even when the user allowed tracking. Defaults to `false`.
+  Facebook on iOS only. Set to `true` to use Limited Login and get an `authToken`. Set it whenever the user hasn't allowed tracking. Otherwise, Facebook rejects the `accessToken` you get. Defaults to `false`. See [Facebook Limited Login on iOS](/docs/facebook-login-configuration#facebook-limited-login-on-ios).
 </ParamField>
 
 <ParamField body="nonce" type="string">
-  Facebook on iOS only. A value that Facebook includes in the Limited Login JWT, so your backend can check that the token belongs to this request.
+  Facebook and Google only. A value that the provider includes in the signed token, so your backend can check that the token belongs to this request. Google on iOS needs Social Login plugin 1.7.8 or later.
 </ParamField>
 
 ### Step 2: Handle the response
@@ -173,7 +185,7 @@ Every response includes `type`, so one handler can serve all providers. If sign-
   Google ID token (JWT). Verify it on your backend.
 </ResponseField>
 <ResponseField name="state" type="string">
-  The `state` value you sent, if any.
+  The `state` value you sent, if any. Returned on iOS only.
 </ResponseField>
 <ResponseField name="type" type="string">
   Always `google`.
@@ -189,22 +201,28 @@ Every response includes `type`, so one handler can serve all providers. If sign-
 **Response**
 
 <ResponseField name="accessToken" type="string">
-  Facebook access token. Not returned with Limited Login.
+  Facebook access token. Not returned when you set `forceLimitedLogin`. On iOS, Facebook rejects this token unless the user allowed tracking.
 </ResponseField>
 <ResponseField name="authToken" type="string">
-  Limited Login JWT. Returned when `limitedLogin` is `true`. It can't call the Graph API.
+  Signed JWT that can't call the Graph API. On iOS, it replaces `accessToken` when you set `forceLimitedLogin`. On Android, it can come with `accessToken`.
 </ResponseField>
 <ResponseField name="limitedLogin" type="boolean">
-  `true` if the user signed in with Limited Login on iOS.
+  iOS only. `true` when you set `forceLimitedLogin`, and `false` otherwise, even if the user hasn't allowed tracking.
 </ResponseField>
 <ResponseField name="nonce" type="string">
-  The nonce in the Limited Login JWT.
+  The nonce in `authToken`.
 </ResponseField>
 <ResponseField name="userId" type="string">
-  The user's Facebook user ID for your app.
+  The user's Facebook user ID for your app. Not returned when you set `forceLimitedLogin`. Read it from the `sub` claim in the verified `authToken` instead.
 </ResponseField>
 <ResponseField name="userDetails" type="object">
-  Profile data allowed by the requested `scope`, such as `name`, `email`, and `imageURL`. Any key can be missing or `null`.
+  Profile data allowed by the requested `scope`. Any key can be missing or `null`, and the keys depend on the platform:
+
+  - **iOS:** `userID`, `name`, `email`, and `imageURL`, plus others if you request more permissions.
+  - **Android:** `userId`, `name`, `firstName`, `middleName`, and `lastName`. It never includes an email or a profile picture. See [The email is missing from the response](/docs/facebook-login-configuration#the-email-is-missing-from-the-response).
+</ResponseField>
+<ResponseField name="state" type="string">
+  The `state` value you sent, if any. Returned on Android only.
 </ResponseField>
 <ResponseField name="type" type="string">
   Always `facebook`.
@@ -266,7 +284,9 @@ async function handleSocialLogin(response) {
     body: JSON.stringify({
       provider: response.type,
       idToken: response.idToken,
-      accessToken: response.accessToken || response.authToken,
+      accessToken: response.accessToken,
+      authToken: response.authToken, // Facebook JWT
+      limitedLogin: response.limitedLogin, // Facebook only
       code: response.code,
       firstName: response.firstName,
       lastName: response.lastName,
@@ -314,10 +334,12 @@ async function handleSocialLogin(response) {
 
 For your backend, verify tokens as described in [server-side redirects](/docs/social-login-server-side-redirects#step-4-verify-the-token). The same rules apply.
 
+For Facebook, have your backend check `limitedLogin` first. If it's `true`, validate `authToken` as a JWT. Otherwise, verify `accessToken`.
+
 <Note>
 **Supabase settings**
 
-In **Authentication → Providers**, list all your Google client IDs under Google, and your iOS Bundle ID under Apple. For Google, turn on **Skip nonce checks**. Otherwise Supabase rejects the token from iOS. See [Test and troubleshoot social login](/docs/social-login-troubleshooting#google-sign-in-works-but-supabase-returns-a-nonce-error).
+In **Authentication → Providers**, list all your Google client IDs under Google, and your iOS Bundle ID under Apple. For Google, also turn on **Skip nonce checks** or send your own nonce. Otherwise, Supabase rejects the token from iOS. See [how to fix the nonce error](/docs/google-sign-in-configuration#sign-in-succeeds-in-the-app-but-supabase-rejects-the-token).
 </Note>
 
 ### Step 4: Keep browser sign-in working
@@ -330,13 +352,17 @@ Check `response.type` to tell a native response from a web one.
 
 ## Troubleshooting
 
-### The callback never runs
-
+<AccordionGroup>
+<Accordion title="The callback never runs" id="the-callback-never-runs">
 - The page reloaded or navigated away before sign-in finished. Keep the user on the sign-in page until the callback runs.
 - With frameworks such as React, the callback may not be in scope. Pass the function itself, not a string, or attach it to `window`. See [JavaScript Bridge](/docs/javascript-bridge#javascript-bridge-library).
-
-### `accessToken` is missing for Facebook on iOS
-
-The user signed in with Limited Login. Use `authToken` instead and validate it as a JWT. See [Facebook Limited Login on iOS](/docs/facebook-login-configuration#facebook-limited-login-on-ios).
+</Accordion>
+<Accordion title="accessToken is missing for Facebook on iOS" id="accesstoken-is-missing-for-facebook-on-ios">
+You set `forceLimitedLogin`, so the response has an `authToken` instead. Validate it as a JWT. See [Facebook Limited Login on iOS](/docs/facebook-login-configuration#facebook-limited-login-on-ios).
+</Accordion>
+<Accordion title="Facebook rejects the accessToken from iOS" id="facebook-rejects-the-accesstoken-from-ios">
+The user hasn't allowed tracking, or the app never asked. Set `forceLimitedLogin` for these users and use the `authToken` you get instead. See [Facebook Limited Login on iOS](/docs/facebook-login-configuration#facebook-limited-login-on-ios).
+</Accordion>
+</AccordionGroup>
 
 For more problems and answers, see [Test and troubleshoot social login](/docs/social-login-troubleshooting).

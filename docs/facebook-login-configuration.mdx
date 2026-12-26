@@ -6,12 +6,12 @@ keywords: ["Facebook Login", "Meta for Developers", "social login", "app ID", "c
 searchable: true
 ---
 
-Set up a Meta app so the Social Login plugin can show the native Facebook Login screen on iOS and Android. You'll create the app in Meta for Developers, register your iOS and Android apps, and copy three values into App Studio.
+Set up a Meta app to add native Facebook Login on iOS and Android apps. You'll create the app in Meta for Developers, register your iOS and Android apps, and copy three values into App Studio.
 
 <Info>
 **Facebook Login on iOS depends on App Tracking Transparency**
 
-If a user doesn't allow tracking through [App Tracking Transparency](/docs/apple-att), Facebook uses Limited Login. Limited Login returns a signed token (JWT) instead of an access token, and that token can't call the Graph API. Your backend must handle both. See [Facebook Limited Login on iOS](#facebook-limited-login-on-ios).
+Unless the user allows tracking through [App Tracking Transparency](/docs/apple-att), Facebook rejects the `accessToken` your website receives. Set `forceLimitedLogin` for those users to get a signed token (JWT) that your backend can verify. See [Facebook Limited Login on iOS](#facebook-limited-login-on-ios).
 </Info>
 
 <Visibility for="agents">
@@ -22,7 +22,8 @@ If a user doesn't allow tracking through [App Tracking Transparency](/docs/apple
 - Builds installed from Google Play are signed with the Play app signing key. Its key hash must be registered, not only the upload key's.
 - The Android **Class Name** is always `co.median.android.MainActivity`.
 - "App not active" means the Meta app is in development mode. The user must add testers or switch it to **Live**.
-- On iOS, the response can be a Limited Login JWT (`authToken`, `limitedLogin: true`) instead of an `accessToken`. Backend code must handle both and must not call the Graph API with the JWT.
+- On iOS, set `forceLimitedLogin: true` unless `median.ios.attconsent.status()` returns `granted: true`. Without it, the response has an `accessToken` that Facebook rejects, with `limitedLogin: false`.
+- With `forceLimitedLogin`, the response has a JWT (`authToken`, `limitedLogin: true`) instead of an `accessToken`. Backend code must handle both and must not call the Graph API with the JWT.
 </Visibility>
 
 ## Prerequisites
@@ -70,11 +71,14 @@ If a user doesn't allow tracking through [App Tracking Transparency](/docs/apple
 
 Then add the permissions your app requests:
 
-1. Go to **App Review → Permissions and Features**.
-2. Add `public_profile` and `email`.
+1. On the same **Customize** page, open **Permissions and features**.
+2. If `email` or `public_profile` shows **Add**, click it.
+3. For both permissions, click **Actions → Increase access**. The status changes from **Ready for testing** to **Ready to publish**.
 
-<Frame caption="Permissions and Features">
-  <img alt="Permissions and Features list in App Review with email and public_profile" src="/images/docs/c54f1f217e16fa6427de8fc9694324965e8bf6eb2106d0bfac17ee574981670f-image.png" />
+Without increased access, only people with a role on your Meta app or its connected business can sign in. Publishing the app doesn't change this.
+
+<Frame caption="Permissions and features">
+  <img alt="Permissions and features list on the Customize use case page with email and public_profile" src="/images/docs/c54f1f217e16fa6427de8fc9694324965e8bf6eb2106d0bfac17ee574981670f-image.png" />
 </Frame>
 
 <Note>
@@ -92,11 +96,11 @@ Then add the permissions your app requests:
   <img alt="Client Token field in the Security section of Advanced settings" src="/images/docs/2a138b81841f34538e5f916843d25932a641b670bb3e225ebf67c5516414e4b2-image.png" />
 </Frame>
 
-### Step 3: Add platform configurations
+### Step 4: Add your iOS, Android, and website platforms
 
 You need to configure **both iOS and Android** platforms (these are separate, parallel steps).
 
-#### 3.1 iOS configuration
+#### 4.1 iOS configuration
 
 1. In left sidebar: **Settings** → **Basic**.
 2. Scroll to bottom → Click **"+ Add Platform"**.
@@ -129,7 +133,7 @@ You need to configure **both iOS and Android** platforms (these are separate, pa
   If you encounter saving issues, try: different browser, incognito mode, or VPN connection. You can skip the "iPhone Store ID" field during initial setup.
 </Warning>
 
-#### 3.2 Android configuration
+#### 4.2 Android configuration
 
 1. In left sidebar: **Settings** → **Basic**.
 2. Scroll to bottom → Click **"+ Add Platform"**.
@@ -150,13 +154,13 @@ You need to configure **both iOS and Android** platforms (these are separate, pa
 
 2. **Class Name:** Use this exact value: `co.median.android.MainActivity`
 
-3. **Key Hash:** Your Android signing certificate hash. If you are using Median to sign your Android app, contact our team to obtain this value.
+3. **Key Hash:** The hash of the certificate that signs your Android app. Create it from the certificate's SHA-1 fingerprint with the command in [4.3](#4-3-google-play-app-signing). If Median signs your app, copy the SHA-1 from the top of **Native Plugins → Social Login** in App Studio.
 
 <Frame caption="Android configuration">
   <img alt="Android platform settings with Package Name, Class Name, and Key Hash fields" src="/images/docs/90f9aced132d1367aa9ff111a3574a44201bc4ee48eb8e4719efb5f7a0139d1f-Screenshot_2025-01-22_at_15.49.31.png" />
 </Frame>
 
-#### 3.3 Google Play App Signing
+#### 4.3 Google Play App Signing
 
 1. Go to Google Play Console → **Release** → **Setup** → **App Integrity**.
 2. Copy your **SHA-1 certificate fingerprint**.
@@ -168,7 +172,7 @@ You need to configure **both iOS and Android** platforms (these are separate, pa
   ```
 </CodeGroup>
 
-#### 3.4 Local debugging
+#### 4.4 Local debugging
 
 For a local development keystore:
 
@@ -183,7 +187,7 @@ For a local development keystore:
 <Info>
   **Multiple development machines**
 
-  Create a separate OAuth client for each developer's machine using their local SHA-1 fingerprint.
+  Each machine has its own debug keystore, so each one needs its own key hash. Convert the machine's SHA-1 fingerprint with the command in [4.3](#4-3-google-play-app-signing), then add the result to **Key hashes** in the Android platform settings.
 </Info>
 
 **For debug builds:**
@@ -195,7 +199,7 @@ If building debug variants, append `.debug` to your Package Name:
 
 Create separate Facebook platform configurations for production and debug builds.
 
-### Step 4: Review and publish your Meta app
+### Step 5: Review and publish your Meta app
 
 While the Meta app is in development mode, only people with a role on the app can sign in. Before release, follow the prompts in the app dashboard to:
 
@@ -207,7 +211,7 @@ While the Meta app is in development mode, only people with a role on the app ca
   <img alt="Meta for Developers dashboard showing verification, App Review, and publishing steps" src="/images/docs/0cb396744c269986cf398dbfaa569b23a472798d1341f9c9fb89232b53f276af-image.png" />
 </Frame>
 
-### Step 5: Add credentials to Median App Studio
+### Step 6: Add credentials to Median App Studio
 
 Now that your Facebook app is configured, add these credentials to App Studio:
 
@@ -217,9 +221,9 @@ Now that your Facebook app is configured, add these credentials to App Studio:
 
 | App Studio field | Value | From |
 | --- | --- | --- |
-| **Facebook Application ID** | App ID | [Step 1](#step-1-create-the-meta-app) |
+| **Facebook Application ID** | App ID | [Step 1](#step-1-create-your-meta-app) |
 | **Facebook Client Token** | Client token | [Step 3](#step-3-get-the-client-token) |
-| **Facebook Application Display Name** | Display name | [Step 1](#step-1-create-the-meta-app) |
+| **Facebook Application Display Name** | Display name | [Step 1](#step-1-create-your-meta-app) |
 
 <Frame caption="Social Login plugin configuration">
   <img alt="Facebook settings in the Social Login plugin in App Studio" src="/images/docs/5d7581a9d4ab1cd62530b9a800a4592b84075e353ccf79a2c66273d6f5da48fc-Screenshot_2025-07-04_at_11.03.45.png" />
@@ -228,7 +232,7 @@ Now that your Facebook app is configured, add these credentials to App Studio:
 4. Click **Confirm** and **Save**.
 5. **Rebuild your app** for changes to take effect.
 
-### Step 6: Test your configuration
+### Step 7: Test your configuration
 
 Before going live:
 
@@ -238,49 +242,68 @@ Before going live:
 - [ ] Test on both iOS and Android devices
 - [ ] Verify that the user profile data is returned correctly
 
-## Important notes
-
-### Facebook Limited Login (iOS)
-
-On iOS, if users decline App Tracking Transparency (ATT) permission, Facebook automatically uses a "Limited Login" method.
-
-**Key differences with Limited Login:**
-
-* Returns a JWT token instead of an access token
-* Graph API endpoints are unavailable
-* Requires different token validation
-
 ## Facebook Limited Login on iOS
 
-On iOS, Facebook decides between two modes when the user signs in:
+On iOS, the token your website receives depends on whether the user allowed tracking through App Tracking Transparency:
 
-| Mode | When it's used | What your website receives |
+| Tracking | `forceLimitedLogin` | What your website receives |
 | --- | --- | --- |
-| Standard login | The user allowed tracking through App Tracking Transparency | An `accessToken` that can call the Graph API |
-| Limited Login | The user declined tracking, tracking isn't requested, or you set `forceLimitedLogin` | A signed JWT (`authToken` in callbacks, `accessToken` in redirects) that can't call the Graph API |
+| Allowed | Not set | An `accessToken` that can call the Graph API |
+| Declined or never requested | Not set | An `accessToken` that Facebook rejects, with `limitedLogin: false` |
+| Any | `true` | A signed JWT (`authToken`) with `limitedLogin: true`. It can't call the Graph API. |
 
-To support both modes:
+<Warning>
+**Don't rely on `limitedLogin` alone**
 
-1. Request tracking permission before sign-in if you want standard login. See [App Tracking Transparency](/docs/apple-att).
-2. On your backend, check the response. Validate a Limited Login JWT with [Meta's Limited Login token guide <Icon icon="arrow-up-right-from-square" size={12} />](https://developers.facebook.com/docs/facebook-login/limited-login/token/validating). Inspect a standard access token with [`debug_token` <Icon icon="arrow-up-right-from-square" size={12} />](https://developers.facebook.com/docs/graph-api/reference/debug_token).
-3. Read the user's name and email from the JWT claims in Limited Login instead of calling the Graph API.
+If the user hasn't allowed tracking and you don't set `forceLimitedLogin`, the response looks like a standard login. The Graph API then rejects the token with "Invalid OAuth access token - Cannot parse access token".
+</Warning>
+
+To get a token your backend can verify every time:
+
+1. To offer standard login, request tracking permission before sign-in. See [App Tracking Transparency](/docs/apple-att).
+2. Check the permission, and set `forceLimitedLogin` if the user hasn't allowed tracking:
+
+   ```javascript
+   async function signInWithFacebook() {
+     let forceLimitedLogin = false;
+
+     // Only the iOS app has this function
+     if (median.ios?.attconsent) {
+       const tracking = await median.ios.attconsent.status();
+       forceLimitedLogin = !tracking.granted;
+     }
+
+     median.socialLogin.facebook.login({
+       callback: handleSocialLogin,
+       scope: "public_profile,email",
+       forceLimitedLogin: forceLimitedLogin,
+     });
+   }
+   ```
+
+3. On your backend, check `limitedLogin`. If it's `true`, validate `authToken` with [Meta's Limited Login token guide <Icon icon="arrow-up-right-from-square" size={12} />](https://developers.facebook.com/docs/facebook-login/limited-login/token/validating). Otherwise, inspect `accessToken` with [`debug_token` <Icon icon="arrow-up-right-from-square" size={12} />](https://developers.facebook.com/docs/graph-api/reference/debug_token).
+4. With Limited Login, read the user's name and email from the JWT claims instead of calling the Graph API.
 
 ## Troubleshooting
 
-### "App not active" or "App not set up" when users sign in
+<AccordionGroup>
+<Accordion title='"App not active" or "App not set up" when users sign in' id="app-not-active-or-app-not-set-up-when-users-sign-in">
+The Meta app is still in development mode, so only people with a role on the app can sign in. Add your testers under **App roles**, or publish the app as described in [Step 5](#step-5-review-and-publish-your-meta-app).
+</Accordion>
+<Accordion title='"Invalid key hash" on Android' id="invalid-key-hash-on-android">
+The key hash of the build you installed isn't registered in the Android platform settings. The error usually shows the missing hash. Add that value to **Key hashes**, or create it based on how your app is signed:
 
-The Meta app is still in development mode, so only people with a role on the app can sign in. Add your testers under **App roles**, or publish the app as described in [Step 5](#step-5-publish-the-meta-app).
-
-### "Invalid key hash" on Android
-
-The key hash of the build you installed isn't registered in the Android platform settings. The error usually shows the hash it expected. Add that value to **Key Hashes**, or create the right hash as described in [Step 4](#step-4-add-your-ios-android-and-website-platforms). Builds from Google Play use the app signing key, not your upload key.
-
-### The Graph API rejects the token on iOS
-
-The user signed in with Limited Login, so the token is a JWT, not an access token. Validate it as a JWT and read the user details from its claims. See [Facebook Limited Login on iOS](#facebook-limited-login-on-ios).
-
-### The email is missing from the response
-
-The user's Facebook account may not have a confirmed email, or the user declined the email permission. Make sure `email` is in the `scope` you request, and let users enter an email if Facebook doesn't return one.
+- **Median signs your app:** copy the SHA-1 fingerprint at the top of **Native Plugins → Social Login** in App Studio, then convert it with the command in [4.3](#4-3-google-play-app-signing).
+- **Google Play App Signing:** use the SHA-1 of the app signing key, not your upload key. See [4.3](#4-3-google-play-app-signing).
+- **Local debug build:** use the SHA-1 of your debug keystore. See [4.4](#4-4-local-debugging).
+</Accordion>
+<Accordion title="The Graph API rejects the token on iOS" id="the-graph-api-rejects-the-token-on-ios">
+The user hasn't allowed tracking, or the app never asked. Facebook then rejects the `accessToken` with "Invalid OAuth access token - Cannot parse access token", even though `limitedLogin` is `false`. Set `forceLimitedLogin` for these users and validate the `authToken` you get instead. See [Facebook Limited Login on iOS](#facebook-limited-login-on-ios).
+</Accordion>
+<Accordion title="The email is missing from the response" id="the-email-is-missing-from-the-response">
+- **On Android:** the plugin never includes an email in `userDetails`, whatever `scope` you request. Request `email` in `scope`, then have your backend call the Graph API with the `accessToken`: `GET /me?fields=email`.
+- **On iOS and Android:** the user's Facebook account may not have a confirmed email, or the user declined the email permission. Make sure `email` is in the `scope` you request, and let users enter an email if Facebook doesn't return one.
+</Accordion>
+</AccordionGroup>
 
 For problems that affect every provider, see [Test and troubleshoot social login](/docs/social-login-troubleshooting).
