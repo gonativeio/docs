@@ -59,6 +59,8 @@ Follow these steps to integrate native passkey (WebAuthn) authentication into yo
 
 Host a file at `/.well-known/assetlinks.json` publicly on your website. This file must contain your digital certificate information and include the permission `delegate_permission/common.get_login_creds`.
 
+The `assetlinks.json` file that App Studio generates for App Links doesn't include this permission. If you use that file, add `delegate_permission/common.get_login_creds` to its `relation` list before you upload it.
+
 This file allows Android devices to associate your domain with your app during passkey authentication, enabling the passkey flow to work correctly on Android.
 
 **Example:** [https://median.dev/.well-known/assetlinks.json](https://median.dev/.well-known/assetlinks.json)
@@ -143,7 +145,7 @@ The `applinks` object is only included when a domain also uses Universal Links.
 
 <CodeGroup>
   ```json JSON
-  /* Example - /apple-app-site-association with Web Credentials */
+  /* Example - /.well-known/apple-app-site-association with Web Credentials */
   {
     "applinks": {
       "apps": [],
@@ -167,4 +169,4 @@ Download the file from App Studio, replace `<Team ID>` with your [Apple Team ID]
 
 If your site uses multiple subdomains (such as `example.com`, `www.example.com`, and `support.example.com`), add each one in App Studio with **Web Credentials** selected, and host the `apple-app-site-association` file on each.
 
-You must host the /apple-app-site-association file with a Content-Type: application/json HTTP header, using https\:// with a valid SSL certificate, and with a 200 HTTP Status Code with no redirects.
+Host the file at `/.well-known/apple-app-site-association` with a `Content-Type: application/json` HTTP header. Serve it over `https://` with a valid SSL certificate, and return a 200 HTTP status code with no redirects.

@@ -87,19 +87,22 @@ Before submitting your app to the App Store, verify that the file is reachable a
 
 ### Create the Apex controller for Android
 
-Create a separate Apex class for the Android Asset Links payload. Replace the package name and certificate SHA-256 fingerprint with the values from your app:
+Create a separate Apex class for the Android Asset Links payload. Replace the package name and SHA-256 fingerprints with the values from your app:
 
 <CodeGroup>
   ```apex apex
   public class AssetLinksController {
       public String getJson() {
-          return '[{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"android_app","package_name":"com.yourorg.appname","sha256_cert_fingerprints":["YOUR_CERT_SHA256_FINGERPRINT"]}}]';
+          return '[{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"android_app","package_name":"com.yourorg.appname","sha256_cert_fingerprints":["YOUR_APP_SHA256_FINGERPRINT","YOUR_PLAY_APP_SIGNING_SHA256_FINGERPRINT"]}}]';
       }
   }
   ```
 </CodeGroup>
 
-Your SHA-256 certificate fingerprint is available in App Studio (**Link Handling > Universal Links / Deep Links / Web Credentials**, in the Android file), in the Google Play Console under **Setup > App Integrity**, or from your keystore using `keytool -list -v -keystore your.keystore`.
+Include both fingerprints, because Google Play signs your published app with its own key:
+
+- **Your app's fingerprint:** in App Studio, go to **Link Handling → Universal Links / Deep Links / Web Credentials** and open the **Android** tab. The fingerprint is added to the file after your first Android build. You can also get it from your keystore with `keytool -list -v -keystore your.keystore`.
+- **Google Play's fingerprint:** copy the SHA-256 fingerprint from the **App signing** page in Play Console. See [Use Play App Signing](https://support.google.com/googleplay/android-developer/answer/9842756).
 
 ### Create the Visualforce page for Android
 
@@ -128,11 +131,13 @@ Map `/.well-known/assetlinks.json` to the Visualforce page using the same approa
 
 Once both verification files are in place:
 
-1. In Median App Studio, navigate to **Link Handling > Universal Links / Deep Links / Web Credentials**.
-2. Add your custom domain.
+1. In Median App Studio, go to **Link Handling → Universal Links / Deep Links / Web Credentials**.
+2. Add your custom domain and keep **Universal Links** selected.
+3. Set **Android link type** to **App Links**.
+4. Rebuild your app. Your domains are added to your app when it's built.
 
 <Frame caption="App Studio: deep link configuration">
-  <img src="/images/docs/738025c58f1ddded53751019bc3c0cd9bd2e63fb5e37d8891da9c79bc7ec0ad7-Screenshot_2026-07-21_at_06.36.50.png" alt="Universal Links and Deep Links settings under Link Handling in App Studio" />
+  <img src="/images/docs/docs/salesforce-deep-linking/link-handling-domains.png" alt="Universal Links / Deep Links / Web Credentials section in App Studio with Step 1 highlighted, showing a domain with Universal Links selected and Android link type set to App Links" />
 </Frame>
 
 ## Troubleshooting: deep links open the browser instead of the app
