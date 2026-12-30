@@ -59,7 +59,11 @@ Follow these steps to integrate native passkey (WebAuthn) authentication into yo
 
 Host a file at `/.well-known/assetlinks.json` publicly on your website. This file must contain your digital certificate information and include the permission `delegate_permission/common.get_login_creds`.
 
-The `assetlinks.json` file that App Studio generates for App Links doesn't include this permission. If you use that file, add `delegate_permission/common.get_login_creds` to its `relation` list before you upload it.
+<Warning>
+  **Add the passkey permission yourself**
+
+  The `assetlinks.json` file that App Studio generates for App Links doesn't include this permission. If you use that file, add `delegate_permission/common.get_login_creds` to its `relation` list before you upload it.
+</Warning>
 
 This file allows Android devices to associate your domain with your app during passkey authentication, enabling the passkey flow to work correctly on Android.
 
