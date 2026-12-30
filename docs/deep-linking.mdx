@@ -41,13 +41,20 @@ Add both your **root domain** and the **`www`** host (for example, `median.co` a
     | **Universal Links** | iOS and Android | Links to this domain open in your app. |
     | **Web Credentials** | iOS only | Your app offers the passwords and passkeys users saved for this domain. See [Web Credentials configuration](#web-credentials-configuration). |
 
-    For Android, set **Android link type** to **App Links** or **Web Links**. See [App Links configuration](#app-links-configuration).
+    For Android, choose an **Android link type**:
+
+    | Android link type | Link handling behavior | Verification file |
+    | --- | --- | --- |
+    | **App Links** | Links open directly in your app. See [App Links configuration](#app-links-configuration). | Required on each domain |
+    | **Web Links** | On Android 12 and later, links open in the default browser, unless users choose your app in Android settings. On earlier versions, Android may ask users to pick your app or a browser. | Not needed |
   </Step>
-  <Step title="Host the file on your domains">
+  <Step title="Host verification files on each domain">
     Open the **iOS** and **Android** tabs. Copy or download each file and upload it to the path App Studio shows, over HTTPS with no redirects.
 
     - **iOS:** Upload the same `apple-app-site-association` file to every domain. Replace `<Team ID>` with your [Apple Team ID](https://developer.apple.com/help/glossary/team-id/) first.
-    - **Android:** With **App Links**, upload `assetlinks.json` to each domain that uses Universal Links. Your app's signing fingerprint is added to the file after your first Android build. Google Play signs your published app with its own app signing key, so also add the SHA-256 fingerprint from the **App signing** page in Play Console to `sha256_cert_fingerprints`. See [Use Play App Signing](https://support.google.com/googleplay/android-developer/answer/9842756). **Web Links** need no file.
+    - **Android:** With **App Links**, upload `assetlinks.json` to each domain that uses Universal Links. Your app's signing fingerprint is added to the file after your first Android build.
+
+      Google Play signs your published app with its own app signing key, so also add the SHA-256 fingerprint from the **App signing** page in Play Console to `sha256_cert_fingerprints`. See [Use Play App Signing](https://support.google.com/googleplay/android-developer/answer/9842756).
   </Step>
   <Step title="Rebuild your app">
     Your domains are added to your app when it's built, so rebuild after you change them. Then check your setup with the [Deep Linking Validator](/docs/deep-linking-validator).
@@ -66,9 +73,9 @@ Android uses only the domains that have **Universal Links** selected. Domains th
 
 ### App Links configuration
 
-Tapping a deep link on Android may show a **disambiguation** dialog so the user can pick your app or a browser.
+Android opens links directly in your app only after it verifies your domain.
 
-You can enable **App Link verification** so matching links open **directly** in your app. Host a Digital Asset Links file on your site, typically at:
+To verify your domain, select **App Links** in App Studio and host a Digital Asset Links file on your site at:
 
 `/.well-known/assetlinks.json`
 
@@ -76,11 +83,16 @@ That file proves you control the domain. See [Verify Android App Links](https://
 
 Host `assetlinks.json` correctly **before** you publish; otherwise verification can fail. To verify the file, use Google’s [Statement List Generator and Tester](https://developers.google.com/digital-asset-links/tools/generator): enter your app package name and the **SHA-256** fingerprint referenced in `assetlinks.json`, then run **Test Statement**. Repeat for **each hostname** you add in App Studio.
 
+<Note>
+  **Host the file on every domain**
+
+  On Android 11 and earlier, every domain must have a valid file. If one is missing, none of your domains are verified.
+</Note>
+
 #### Example: `assetlinks.json`
 
 <CodeGroup>
-  ```json JSON
-  /* Example - Android assetlinks.json */
+  ```json assetlinks.json
   [
     {
       "relation": ["delegate_permission/common.handle_all_urls"],
@@ -102,7 +114,7 @@ Host `assetlinks.json` correctly **before** you publish; otherwise verification 
 
 On iOS, the user may see a confirmation step to open a Universal Link in your app. You must host an **Apple App Site Association** (AASA) file at:
 
-`/apple-app-site-association` or `/.well-known/apple-app-site-association`
+`/.well-known/apple-app-site-association`
 
 See Apple’s documentation on [Universal Links](https://developer.apple.com/library/archive/documentation/General/Conceptual/AppSearch/UniversalLinks.html) and supporting associated domains in Xcode.
 
@@ -115,8 +127,7 @@ Requirements:
 #### Example: `apple-app-site-association`
 
 <CodeGroup>
-  ```json JSON
-  /* Example - /apple-app-site-association */
+  ```json apple-app-site-association
   {
     "applinks": {
       "apps": [],
@@ -148,8 +159,7 @@ When a domain uses Web Credentials, the `apple-app-site-association` file App St
 #### Example: `apple-app-site-association` with Web Credentials
 
 <CodeGroup>
-  ```json JSON
-  /* Example - /apple-app-site-association with Web Credentials */
+  ```json apple-app-site-association
   {
     "applinks": {
       "apps": [],
@@ -169,7 +179,7 @@ When a domain uses Web Credentials, the `apple-app-site-association` file App St
 
 ## URL scheme protocol
 
-Custom URL schemes are an **advanced** option: app-specific link formats (for example, `youruniquestring://example.com/path`) that open content in your mobile app instead of a browser. They are commonly used for **mobile authentication redirects** and advanced in-app navigation.
+Custom URL schemes are an **advanced** option: app-specific link formats (for example, `youruniquestring.https://example.com/path`) that open content in your mobile app instead of a browser. They are commonly used for **mobile authentication redirects** and advanced in-app navigation.
 
 <Warning>
   **Note**
@@ -180,11 +190,7 @@ Custom URL schemes only work on mobile devices and are not supported in desktop 
 
 ### How URL schemes work on Android and iOS
 
-Define a **unique** scheme string that does not collide with other apps. Standard web URLs use `http://` or `https://`; a custom scheme might look like:
-
-`youruniquestring://`
-
-Once configured, your app can recognize URLs such as:
+Define a **unique** scheme string that does not collide with other apps, such as `youruniquestring`. To link to a page, put your scheme and a dot in front of the page's full URL:
 
 `youruniquestring.https://example.com/path`
 
