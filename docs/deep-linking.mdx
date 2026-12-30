@@ -83,7 +83,11 @@ That file proves you control the domain. See [Verify Android App Links](https://
 
 Host `assetlinks.json` correctly **before** you publish; otherwise verification can fail. To verify the file, use Google’s [Statement List Generator and Tester](https://developers.google.com/digital-asset-links/tools/generator): enter your app package name and the **SHA-256** fingerprint referenced in `assetlinks.json`, then run **Test Statement**. Repeat for **each hostname** you add in App Studio.
 
-On Android 11 and earlier, every domain must have a valid file. If one is missing, none of your domains are verified.
+<Note>
+  **Host the file on every domain**
+
+  On Android 11 and earlier, every domain must have a valid file. If one is missing, none of your domains are verified.
+</Note>
 
 #### Example: `assetlinks.json`
 
