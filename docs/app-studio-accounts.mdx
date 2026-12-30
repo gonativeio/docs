@@ -11,7 +11,7 @@ This guide covers everything you need to get started and keep your organization 
 
 - **[Getting started](#getting-started)**: create your account and bring existing apps under it
 - **[User & access management](#user--access-management)**: invite teammates and control what they can do
-- **[Security](#security)**: SSO and two-factor authentication (2FA)
+- **[Security](#security)**: SSO, two-factor authentication (2FA), and connected AI clients
 - **[App management](#app-management)**: tags, groups, and pinning to manage large app portfolios
 
 <Frame caption="Median App Studio: organization overview">
@@ -104,7 +104,7 @@ Any team member can enable 2FA on their own account:
 2. In your account settings, enable "Two-Factor Authentication".
 
 <Frame caption="App Studio: My Account">
-  ![Two-Factor Authentication setting on the App Studio My Account page](/images/docs/c1639acbe83ed23f64697093f6f053b7c4a1648d37b04fe4ecf130edd089a6d8-Screenshot_2026-09-08_at_12.03.03.png)
+  <img src="/images/docs/docs/app-studio-accounts/two-factor-authentication.png" alt="My Account page in App Studio with My Account highlighted in the sidebar menu and the Two-Factor Authentication section highlighted" />
 </Frame>
 
 #### Organization-wide enforcement
@@ -117,6 +117,14 @@ Organizations on a Business or Enterprise license can require all members to use
 <Frame caption="App Studio: organization-wide 2FA enforcement">
   ![Require two-factor authentication for all members setting in organization settings](/images/docs/96724f8df492d7858315289a518afd9d6dfa0001c4e3baa7b91ce939c3b7e93f-Screenshot_2026-09-08_at_11.59.11.png)
 </Frame>
+
+### MCP connections
+
+AI clients that you connect through the [Median MCP server](/docs/mcp-server) can view and change every app you have access to. To see which clients are signed in to your account, open **My Account** and scroll to **MCP connections**. You can disconnect one client or all of them.
+
+Changing or resetting your password, or turning 2FA on or off, also disconnects every AI client. Sign in again from each client you want to keep using.
+
+For steps and expiry details, see [Manage connected clients](/docs/mcp-server#manage-connected-clients).
 
 ## App management
 
