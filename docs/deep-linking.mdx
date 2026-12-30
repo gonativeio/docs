@@ -46,7 +46,7 @@ Add both your **root domain** and the **`www`** host (for example, `median.co` a
     | Android link type | Link handling behavior | Verification file |
     | --- | --- | --- |
     | **App Links** | Links open directly in your app. See [App Links configuration](#app-links-configuration). | Required on each domain |
-    | **Web Links** | On Android 12 and later, links open in the default browser, unless users choose your app in Android settings. | Not needed |
+    | **Web Links** | On Android 12 and later, links open in the default browser, unless users choose your app in Android settings. On earlier versions, Android may ask users to pick your app or a browser. | Not needed |
   </Step>
   <Step title="Host verification files on each domain">
     Open the **iOS** and **Android** tabs. Copy or download each file and upload it to the path App Studio shows, over HTTPS with no redirects.
@@ -82,6 +82,8 @@ To verify your domain, select **App Links** in App Studio and host a Digital Ass
 That file proves you control the domain. See [Verify Android App Links](https://developer.android.com/training/app-links/verify-site-associations).
 
 Host `assetlinks.json` correctly **before** you publish; otherwise verification can fail. To verify the file, use Google’s [Statement List Generator and Tester](https://developers.google.com/digital-asset-links/tools/generator): enter your app package name and the **SHA-256** fingerprint referenced in `assetlinks.json`, then run **Test Statement**. Repeat for **each hostname** you add in App Studio.
+
+On Android 11 and earlier, every domain must have a valid file. If one is missing, none of your domains are verified.
 
 #### Example: `assetlinks.json`
 
