@@ -269,6 +269,37 @@ Extra colors, for illustrations only: purple `#3F3EDF` and orange `#ED4F06`.
 - Every image needs descriptive `alt` text.
 - Check that logos and screenshots are readable in both light and dark mode.
 
+#### App Studio screenshots
+
+Use this format for full-window screenshots of App Studio, so they all look the same size on the page. It doesn't apply to phone or simulator screenshots.
+
+| Setting | Value |
+| ------- | ----- |
+| Image size | 2032 × 1192 pixels, PNG |
+| Browser window | 1920 × 1080 pixels, in Chrome |
+| Window shadow | Keep the shadow and transparent edges that macOS adds |
+| Highlight | Rounded box, 4 pixels thick, in red (`#F5391B`) |
+| File size | Under 1 MB |
+
+- Highlight only what the step is about, such as one section or one menu item. Leave out the box when the whole screen is the subject.
+- Use a demo account. Don't show real names, organizations, email addresses, or customer apps.
+- Hide the app's private key in the address bar. It's the 26-character code after `median.co/app/`.
+- The caption names the area: `App Studio: MCP connections`.
+- The `alt` text says what the screenshot shows, including what's highlighted.
+- Use a short kebab-case file name, for example `images/docs/docs/mcp-server/mcp-connections.png`.
+
+To take one on macOS, use a display that isn't Retina and fits the whole window:
+
+1. Set the Chrome window to 1920 × 1080 pixels.
+2. Press **Cmd+Shift+4**, press the **Space** bar, and click the window.
+3. Check that the image is 2032 × 1192 pixels. A Retina display doubles the size.
+
+If your display is too small, capture the page and add the browser frame afterward:
+
+1. In Chrome DevTools, turn on the device toolbar, set the page to 1920 × 993 with a device pixel ratio of 1, and choose **Capture screenshot**.
+2. Place the capture over the page area of an existing App Studio screenshot, 56 pixels from the left and 125 pixels from the top. Keep the rounded bottom corners.
+3. Update the tab title and address bar to match the new page.
+
 ### GIFs
 
 Use a GIF to show an App Studio task that takes several clicks, such as adding a logo in the Navigation Editor. Use a screenshot for a single screen.
