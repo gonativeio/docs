@@ -205,14 +205,10 @@ Pages for an App Studio setting that the [Median MCP server](/docs/mcp-server) c
 ### Diagrams
 
 - Use Mermaid in a ` ```mermaid ` code block.
+- Initialize the diagram with `%%{init: {'flowchart': {'defaultRenderer': 'elk'}}}%%` to use the ELK layout engine. It keeps diagrams compact and readable.
 - Prefer `flowchart LR` to keep diagrams short. Use short node labels in sentence case.
 - Keep code and JSON out of diagram nodes. Show them in a code block below the diagram.
 - Don't hide a diagram that explains core behavior inside an accordion.
-- To use brand colors, start the diagram with this line, and check the result in both light and dark mode in the preview:
-
-```text
-%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#F7C406", "primaryTextColor": "#1A100B", "primaryBorderColor": "#1A100B", "secondaryColor": "#F2F0EE", "tertiaryColor": "#F2F0EE", "lineColor": "#4299ED", "edgeLabelBackground": "#F2F0EE", "fontFamily": "DM Sans"}}}%%
-```
 
 ### Tables
 
