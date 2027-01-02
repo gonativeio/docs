@@ -1,15 +1,15 @@
 /*
  * Changelog tag badges (see changelog-tags.js)
  *
- * Colors follow the Median Brand Guidelines (section 3.1):
- * - Release types are filled badges in the three Base colors:
- *   New feature = Blue, Bug fix = Pink, Maintenance = Yellow.
- *   Light mode uses the Lighter tints and dark mode the Base colors,
- *   both with Median Black text (all pairings pass WCAG AA).
- * - Platforms are outlined badges, following the brand's "strokes"
- *   principle: Median Black outline in light mode, Median White in dark.
- * Shape differs as well as color, so the two kinds stay distinguishable
- * without relying on color alone.
+ * Colors follow the Median brand guidelines (https://median.co/brand):
+ * - Release types are filled badges, the same in light and dark mode:
+ *   New feature = Indigo with Median White text (6.2:1)
+ *   Bug fix     = Red with Median Black text (5.1:1)
+ *   Maintenance = Yellow with Median Black text (11.5:1)
+ * - Platforms are outlined badges: Median Black in light mode,
+ *   Median White in dark mode.
+ * All text passes WCAG AA. Shape differs as well as color, so the two kinds
+ * stay distinguishable without relying on color alone.
  */
 
 /* ---------- Badges on each entry ---------- */
@@ -28,30 +28,23 @@
 
 /* Release types (filled) */
 [data-component-part="update-tag"][data-tag="new-feature"] {
-  background: #b5daff;
+  background: #3f3edf;
+  border-color: #3f3edf;
+  color: #f2f0ee;
 }
 [data-component-part="update-tag"][data-tag="bug-fix"] {
-  background: #feb9ff;
+  background: #ed4f06;
+  border-color: #ed4f06;
 }
 [data-component-part="update-tag"][data-tag="maintenance"] {
-  background: #ffefb4;
+  background: #f7c406;
+  border-color: #f7c406;
 }
 
 /* Platforms (outlined) */
 [data-component-part="update-tag"][data-tag-kind="platform"] {
   background: transparent;
   border-color: #1a100b;
-}
-
-/* Dark mode */
-.dark [data-component-part="update-tag"][data-tag="new-feature"] {
-  background: #4299ed;
-}
-.dark [data-component-part="update-tag"][data-tag="bug-fix"] {
-  background: #f567f0;
-}
-.dark [data-component-part="update-tag"][data-tag="maintenance"] {
-  background: #f7c406;
 }
 .dark [data-component-part="update-tag"][data-tag-kind="platform"] {
   color: #f2f0ee;
@@ -70,10 +63,10 @@
   vertical-align: middle;
 }
 #changelog-filters [data-tag="new-feature"]::before {
-  background: #4299ed;
+  background: #3f3edf;
 }
 #changelog-filters [data-tag="bug-fix"]::before {
-  background: #f567f0;
+  background: #ed4f06;
 }
 #changelog-filters [data-tag="maintenance"]::before {
   background: #f7c406;

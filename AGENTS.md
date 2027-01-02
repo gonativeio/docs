@@ -12,13 +12,13 @@
 - This repository is **public**. Anything committed here, including hidden pages and Git history, is readable on GitHub.
 - Use the Mintlify MCP server, `https://mcp.mintlify.com`, to edit content and settings via MCP.
 - Use the Mintlify docs MCP server, `https://www.mintlify.com/docs/mcp`, to look up how Mintlify works.
-- The writing and visual rules below follow the Median Brand Guidelines (version 1.0, December 2023). When this file and the brand guidelines disagree, ask the user instead of guessing.
+- The logo and color rules below follow the [Median brand guidelines](https://median.co/brand). That page doesn't cover voice, typography, or icons, so those rules still follow the earlier guidelines (version 1.0, December 2023). When this file and the brand guidelines disagree, ask the user instead of guessing.
 - Many of the writing rules below are enforced by Vale. See [Spelling and style checks](#spelling-and-style-checks-vale).
 
 ## Files you must not edit by hand
 
 - `docs/changelog.mdx` and `docs/changelog-archive.mdx` are generated daily from a Google Sheet by a GitHub Action in a separate private repository. Manual edits are overwritten on the next sync. Change the sync script's template instead.
-- `changelog-tags.js` and `changelog-tags.css` style the changelog tags. Keep the tag list in `changelog-tags.js` in sync with the release types and products in the sync script.
+- `changelog-tags.js` and `changelog-tags.css` style the changelog tags. Keep the tag list in `changelog-tags.js` in sync with the release types and products in the sync script. For the tag colors, see [Changelog tags](#changelog-tags).
 
 ## Voice
 
@@ -205,14 +205,10 @@ Pages for an App Studio setting that the [Median MCP server](/docs/mcp-server) c
 ### Diagrams
 
 - Use Mermaid in a ` ```mermaid ` code block.
+- Initialize the diagram with `%%{init: {'flowchart': {'defaultRenderer': 'elk'}}}%%` to use the ELK layout engine. It keeps diagrams compact and readable.
 - Prefer `flowchart LR` to keep diagrams short. Use short node labels in sentence case.
 - Keep code and JSON out of diagram nodes. Show them in a code block below the diagram.
 - Don't hide a diagram that explains core behavior inside an accordion.
-- To use brand colors, start the diagram with this line, and check the result in both light and dark mode in the preview:
-
-```text
-%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#B5DAFF", "primaryTextColor": "#1A100B", "primaryBorderColor": "#1174D3", "secondaryColor": "#FEB9FF", "tertiaryColor": "#FFEFB4", "lineColor": "#7D7A77", "fontFamily": "DM Sans"}}}%%
-```
 
 ### Tables
 
@@ -225,32 +221,49 @@ These rules apply to images, snippets, custom CSS, and anything else that shows 
 
 ### Logo
 
-- Use only the official logo files from the Median Brand Kit. Never recreate, recolor, rotate, stretch, outline, or add shadows, gradients, or other effects to the logo.
-- Use the classic logo (dark text) on light backgrounds and the dark-background version (light text) on dark backgrounds. In `docs.json`, these are the `light` and `dark` logo and favicon entries.
-- On a colored background or a photo, use the monochrome logo, or place the logo in a contained light or black box. Never put the full-color logo directly on a photo.
+- Use only the official logo files from the [brand guidelines](https://median.co/brand). Never recreate, recolor, rotate, stretch, outline, or add shadows, gradients, or other effects to the logo.
+- Use the full-color logo whenever possible. Use the light version (dark text) on light backgrounds and the dark version (light text) on dark backgrounds. In `docs.json`, these are the `light` and `dark` logo and favicon entries.
+- When the logo must appear in one color, use the official monochrome line version. Never convert the full-color logo to monochrome.
+- On a colored background, use the version with enough contrast. Don't place the logo on a busy photo or pattern.
 - The logo is never shorter than 24px on screen. Keep clear space around it at least as wide as one unit of the logomark grid.
-- Use the logomark on its own only where space is square and small, such as the favicon or an app icon.
-- For partner lockups, use the format `Median × Partner`, match the visual weight of both logos, and use each partner's official logo unchanged.
+- Use the logomark on its own only where the context already identifies Median, such as the favicon or an app icon.
+- For partner lockups, use the format `Median × Partner`, match the visual weight of both logos, and use each partner's official logo unchanged. Ask the user before you create any other logo arrangement.
 
 ### Colors
 
-Use only the brand palette. Don't introduce other colors, such as Tailwind's default greens, reds, or grays, in custom CSS, snippets, or inline styles. Mintlify's built-in callouts (`<Tip>`, `<Note>`, `<Warning>`, and so on) keep their default styling; don't override it.
+Use only these eight colors, exactly as written. The palette has no lighter tints, darker shades, or grays, so don't create any. Don't introduce other colors, such as Tailwind's default greens, reds, or grays, in custom CSS, snippets, or inline styles. Mintlify's built-in callouts (`<Tip>`, `<Note>`, `<Warning>`, and so on) keep their default styling; don't override it.
 
-| Name         | Base      | Darker                                                   | Lighter   |
-| ------------ | --------- | -------------------------------------------------------- | --------- |
-| Blue         | `#4299ED` | `#1174D3`                                                | `#B5DAFF` |
-| Pink         | `#F567F0` | `#E93EE3`                                                | `#FEB9FF` |
-| Yellow       | `#F7C406` | `#EFAC00`                                                | `#FFEFB4` |
-| Median Black | `#1A100B` | `#0E0D08`                                                | `#181817` |
-| Median White | `#F2F0EE` | Light gray `#E2DFDD`, medium `#B5B3B1`, darker `#7D7A77` |           |
+| Name              | Hex       | Use                                               | Text on this color |
+| ----------------- | --------- | ------------------------------------------------- | ------------------ |
+| Median Blue       | `#4299ED` | Primary logomark color                            | Median Black       |
+| Median Pink       | `#F567F0` | Primary logomark color                            | Median Black       |
+| Median Yellow     | `#F7C406` | Primary logomark color                            | Median Black       |
+| Median Indigo     | `#3F3EDF` | Logomark overlap color and supporting brand color | Median White       |
+| Median Red        | `#ED4F06` | Logomark overlap color and supporting brand color | Median Black       |
+| Median Black      | `#1A100B` | Text, logo artwork, and foreground elements       | Median White       |
+| Median Deep Black | `#0E0D08` | Dark backgrounds                                  | Median White       |
+| Median White      | `#F2F0EE` | Light surfaces, and text on dark backgrounds      | Median Black       |
 
-Extra colors, for illustrations only: purple `#3F3EDF` and orange `#ED4F06`.
+The text colors below meet the WCAG AA contrast minimum for normal text (4.5:1).
 
-- Colored text on a white background uses **Darker Blue** (`#1174D3`). It's the only Base or Darker color that meets the WCAG AA contrast minimum for normal text on white (4.7:1). Don't use pink or yellow for text on light backgrounds.
-- Colored text on a dark background uses the **Base** colors.
-- For tinted backgrounds, such as badges or highlighted boxes, use the **Lighter** colors with Median Black text in light mode, and the **Base** colors with Median Black text in dark mode.
-- Dark surfaces use Darker Black (`#0E0D08`) with Median White text.
-- Keep at least one brand color in otherwise black-and-white compositions.
+- **Text on a colored background:** Use the color in the last column of the table. Indigo is the only bright color that takes light text. Don't put white text on red: it's only 3.2:1.
+- **Colored text on a light background:** Use Median Indigo. It's the only bright color that passes (7.1:1 on white).
+- **Colored text on a dark background:** Use Median Blue, Pink, Yellow, or Red. Don't use Median Indigo (2.8:1).
+- **Badges and highlighted boxes:** Use the same solid color and text color in light and dark mode.
+- **Outlines:** Use Median Black in light mode and Median White in dark mode.
+- Don't rely on color alone. Add a text label or a different shape.
+- Keep at least one bright brand color in otherwise black-and-white compositions.
+
+#### Changelog tags
+
+`changelog-tags.css` sets these colors. When you change one, update this table in the same change.
+
+| Tag         | Style    | Light mode                           | Dark mode                     |
+| ----------- | -------- | ------------------------------------ | ----------------------------- |
+| New feature | Filled   | Median Indigo with Median White text | Same as light mode            |
+| Bug fix     | Filled   | Median Red with Median Black text    | Same as light mode            |
+| Maintenance | Filled   | Median Yellow with Median Black text | Same as light mode            |
+| Platforms   | Outlined | Median Black outline and text        | Median White outline and text |
 
 ### Typography
 
@@ -435,5 +448,5 @@ Keep exceptions as small as possible. Don't use `{/* vale off */}` or turn off a
 - Don't invent App Studio menu paths, setting names, default values, or plugin behavior. If something isn't confirmed by an existing page or the user, add it as an open question for the user instead of guessing.
 - Don't invent prices, plan names, guarantees, or service terms. Link to the pricing page instead of copying prices.
 - Don't document internal tools or the private release notes sync repository.
-- Don't change the logo, brand colors, or fonts. Those come from the Median Brand Kit.
+- Don't change the logo, brand colors, or fonts. The logo and colors come from the [Median brand guidelines](https://median.co/brand).
 - When a change affects behavior described on other pages (for example a parameter like `persist`), find and update those pages in the same change.
